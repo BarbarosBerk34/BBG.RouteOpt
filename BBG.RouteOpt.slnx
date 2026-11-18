@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="BBG.RouteOpt.Application/BBG.RouteOpt.Application.csproj" />
+  <Project Path="BBG.RouteOpt.Domain/BBG.RouteOpt.Domain.csproj" />
+  <Project Path="BBG.RouteOpt.Infrastructure/BBG.RouteOpt.Infrastructure.csproj" />
+  <Project Path="BBG.RouteOpt.Persistence/BBG.RouteOpt.Persistence.csproj" />
+  <Project Path="BBG.RouteOpt.WebUI/BBG.RouteOpt.WebUI.csproj" />
+</Solution>
