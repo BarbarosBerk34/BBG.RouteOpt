@@ -1,0 +1,208 @@
+@model BBG.RouteOpt.WebUI.Models.PickingLocations.PickingLocationDetailsViewModel
+@{
+    ViewData["Title"] = $"Toplama Noktası Detayı: {Model.Location.LocationCode}";
+}
+
+<section class="section">
+    <div class="section-header d-flex justify-content-between align-items-center">
+        <h1>Toplama Noktası Detayı</h1>
+        <div class="section-header-breadcrumb">
+            <div class="breadcrumb-item"><a asp-controller="Home" asp-action="Index">Dashboard</a></div>
+            <div class="breadcrumb-item"><a asp-action="Index">Toplama Noktaları</a></div>
+            <div class="breadcrumb-item active">@Model.Location.LocationCode</div>
+        </div>
+    </div>
+
+    <div class="section-body">
+        <div class="row">
+            <!-- Sol Kolon: Lokasyon Kartı -->
+            <div class="col-lg-5 col-md-12">
+                <div class="card card-primary shadow-sm">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <h4>
+                            <i class="fas fa-map-pin mr-2 text-primary"></i>
+                            <code>@Model.Location.LocationCode</code>
+                        </h4>
+                        <div>
+                            @if (Model.Location.IsActive)
+                            {
+                                <span class="badge badge-success"><i class="fas fa-check-circle mr-1"></i>Aktif</span>
+                            }
+                            else
+                            {
+                                <span class="badge badge-danger"><i class="fas fa-times-circle mr-1"></i>Pasif</span>
+                            }
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <ul class="list-group list-group-flush">
+                            <li class="list-group-item d-flex justify-content-between align-items-center px-0">
+                                <span class="text-muted"><i class="fas fa-warehouse mr-2"></i>Depo</span>
+                                <span class="font-weight-bold">
+                                    <a asp-controller="Warehouses" asp-action="Details" asp-route-id="@Model.Location.WarehouseId">
+                                        @Model.Location.WarehouseCode — @Model.Location.WarehouseName
+                                    </a>
+                                </span>
+                            </li>
+                            <li class="list-group-item d-flex justify-content-between align-items-center px-0">
+                                <span class="text-muted"><i class="fas fa-th mr-2"></i>Hücre Koordinatı</span>
+                                <span class="badge badge-info">
+                                    Satır: @Model.Location.CellRow, Sütun: @Model.Location.CellColumn
+                                </span>
+                            </li>
+                            <li class="list-group-item d-flex justify-content-between align-items-center px-0">
+                                <span class="text-muted"><i class="fas fa-cube mr-2"></i>Hücre Tipi</span>
+                                <span class="badge badge-primary">@Model.Location.CellType</span>
+                            </li>
+                            <li class="list-group-item d-flex justify-content-between align-items-center px-0">
+                                <span class="text-muted"><i class="fas fa-layer-group mr-2"></i>Fiziki Adres</span>
+                                <span class="font-weight-600">
+                                    Koridor: @(string.IsNullOrEmpty(Model.Location.Aisle) ? "-" : Model.Location.Aisle) | 
+                                    Raf: @(string.IsNullOrEmpty(Model.Location.Rack) ? "-" : Model.Location.Rack) | 
+                                    Göz: @(string.IsNullOrEmpty(Model.Location.Shelf) ? "-" : Model.Location.Shelf)
+                                </span>
+                            </li>
+                            <li class="list-group-item d-flex justify-content-between align-items-center px-0">
+                                <span class="text-muted"><i class="fas fa-arrows-alt-h mr-2"></i>Cephe / Yön</span>
+                                <span>
+                                    @switch (Model.Location.Side)
+                                    {
+                                        case LocationSide.Left:
+                                            <span class="badge badge-light text-primary border"><i class="fas fa-arrow-left mr-1"></i>Sol</span>
+                                            break;
+                                        case LocationSide.Right:
+                                            <span class="badge badge-light text-info border">Sağ<i class="fas fa-arrow-right ml-1"></i></span>
+                                            break;
+                                        default:
+                                            <span class="badge badge-light text-muted border">Yönsüz</span>
+                                            break;
+                                    }
+                                </span>
+                            </li>
+                            <li class="list-group-item d-flex justify-content-between align-items-center px-0">
+                                <span class="text-muted"><i class="fas fa-calendar mr-2"></i>Oluşturulma</span>
+                                <span>@Model.Location.CreatedAt.ToString("dd.MM.yyyy HH:mm")</span>
+                            </li>
+                            @if (Model.Location.UpdatedAt.HasValue)
+                            {
+                                <li class="list-group-item d-flex justify-content-between align-items-center px-0">
+                                    <span class="text-muted"><i class="fas fa-clock mr-2"></i>Son Güncelleme</span>
+                                    <span>@Model.Location.UpdatedAt.Value.ToString("dd.MM.yyyy HH:mm")</span>
+                                </li>
+                            }
+                            <li class="list-group-item d-flex justify-content-between align-items-center px-0">
+                                <span class="text-muted"><i class="fas fa-shopping-cart mr-2"></i>Sipariş Satırı Kullanımı</span>
+                                <span class="badge badge-secondary">@Model.Location.OrderLineCount Satır</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="card-footer bg-whitesmoke d-flex justify-content-between align-items-center">
+                        <a asp-action="Index" asp-route-warehouseId="@Model.Location.WarehouseId" class="btn btn-outline-secondary">
+                            <i class="fas fa-arrow-left mr-1"></i> Listeye Dön
+                        </a>
+                        <div>
+                            @if (Model.CanManage)
+                            {
+                                <a asp-action="Edit" asp-route-id="@Model.Location.Id" class="btn btn-warning mr-1">
+                                    <i class="fas fa-edit mr-1"></i> Düzenle
+                                </a>
+                                <form asp-action="ToggleStatus" asp-route-id="@Model.Location.Id" method="post" class="d-inline">
+                                    @Html.AntiForgeryToken()
+                                    <button type="submit" class="btn btn-info">
+                                        @if (Model.Location.IsActive)
+                                        {
+                                            <i class="fas fa-ban mr-1"></i><span>Pasifleştir</span>
+                                        }
+                                        else
+                                        {
+                                            <i class="fas fa-check mr-1"></i><span>Aktifleştir</span>
+                                        }
+                                    </button>
+                                </form>
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sağ Kolon: Bu Noktaya Bağlı Ürünler -->
+            <div class="col-lg-7 col-md-12">
+                <div class="card shadow-sm">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <h4>
+                            <i class="fas fa-boxes mr-2 text-info"></i>
+                            Bağlı Ürünler (@Model.Location.Products.Count)
+                        </h4>
+                        <a asp-controller="Products" asp-action="Create" asp-route-warehouseId="@Model.Location.WarehouseId" class="btn btn-sm btn-outline-primary">
+                            <i class="fas fa-plus mr-1"></i> Bu Noktaya Ürün Ekle
+                        </a>
+                    </div>
+                    <div class="card-body p-0">
+                        <div class="table-responsive">
+                            <table class="table table-striped table-hover mb-0">
+                                <thead class="thead-light">
+                                    <tr>
+                                        <th>SKU</th>
+                                        <th>Ürün Adı</th>
+                                        <th>Kategori</th>
+                                        <th class="text-center">Ağırlık</th>
+                                        <th class="text-center">Durum</th>
+                                        <th class="text-right">İşlem</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @if (!Model.Location.Products.Any())
+                                    {
+                                        <tr>
+                                            <td colspan="6" class="text-center py-4 text-muted">
+                                                <i class="fas fa-box-open fa-2x mb-2 d-block text-secondary"></i>
+                                                Bu toplama noktasına atanmış ürün bulunmuyor.
+                                            </td>
+                                        </tr>
+                                    }
+                                    @foreach (var prod in Model.Location.Products)
+                                    {
+                                        <tr>
+                                            <td class="font-weight-600">
+                                                <a asp-controller="Products" asp-action="Details" asp-route-id="@prod.Id" class="text-dark">
+                                                    <code>@prod.Sku</code>
+                                                </a>
+                                            </td>
+                                            <td>@prod.Name</td>
+                                            <td>
+                                                @if (!string.IsNullOrEmpty(prod.Category))
+                                                {
+                                                    <span class="badge badge-light border">@prod.Category</span>
+                                                }
+                                                else
+                                                {
+                                                    <span class="text-muted">-</span>
+                                                }
+                                            </td>
+                                            <td class="text-center text-muted">@prod.Weight.ToString("F2") kg</td>
+                                            <td class="text-center">
+                                                @if (prod.IsActive)
+                                                {
+                                                    <span class="badge badge-success"><i class="fas fa-check mr-1"></i>Aktif</span>
+                                                }
+                                                else
+                                                {
+                                                    <span class="badge badge-danger"><i class="fas fa-times mr-1"></i>Pasif</span>
+                                                }
+                                            </td>
+                                            <td class="text-right">
+                                                <a asp-controller="Products" asp-action="Details" asp-route-id="@prod.Id" class="btn btn-sm btn-outline-info" title="Ürün Detayı">
+                                                    <i class="fas fa-eye"></i>
+                                                </a>
+                                            </td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

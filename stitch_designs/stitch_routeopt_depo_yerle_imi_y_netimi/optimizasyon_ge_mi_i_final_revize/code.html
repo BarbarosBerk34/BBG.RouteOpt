@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+
+<html lang="tr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>RouteOpt - Optimizasyon Geçmişi</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:ital,opsz,wght@0,6..12,200..1000;1,6..12,200..1000&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-background": "#141d23",
+            "on-tertiary-fixed-variant": "#00531e",
+            "on-error-container": "#93000a",
+            "tertiary-container": "#008736",
+            "on-secondary-fixed": "#001e2c",
+            "primary-container": "#5969e0",
+            "on-surface": "#141d23",
+            "surface-container-highest": "#dbe4ed",
+            "secondary-container": "#49c4ff",
+            "on-secondary": "#ffffff",
+            "secondary-fixed": "#c4e7ff",
+            "surface-variant": "#dbe4ed",
+            "surface-container-low": "#ecf5fe",
+            "on-secondary-container": "#004f6d",
+            "surface-container": "#e6eff8",
+            "background": "#f6faff",
+            "inverse-primary": "#bcc2ff",
+            "on-tertiary-fixed": "#002108",
+            "surface-bright": "#f6faff",
+            "inverse-surface": "#293138",
+            "on-primary-fixed-variant": "#2637b0",
+            "primary-fixed-dim": "#bcc2ff",
+            "surface-container-lowest": "#ffffff",
+            "surface-container-high": "#e0e9f2",
+            "on-surface-variant": "#454653",
+            "secondary-fixed-dim": "#7cd0ff",
+            "on-primary": "#ffffff",
+            "tertiary-fixed": "#81fc94",
+            "error-container": "#ffdad6",
+            "on-tertiary": "#ffffff",
+            "outline-variant": "#c6c5d6",
+            "on-primary-container": "#fffbff",
+            "on-primary-fixed": "#000b62",
+            "on-secondary-fixed-variant": "#004c69",
+            "on-error": "#ffffff",
+            "error": "#ba1a1a",
+            "primary": "#6777ef",
+            "primary-dark": "#3f4fc6",
+            "surface-dim": "#d2dbe4",
+            "primary-fixed": "#dfe0ff",
+            "tertiary-fixed-dim": "#64df7b",
+            "tertiary": "#006b29",
+            "surface-tint": "#4151c8",
+            "outline": "#757685",
+            "inverse-on-surface": "#e9f2fb",
+            "secondary": "#00668a",
+            "on-tertiary-container": "#f7fff2",
+            "surface": "#f6faff"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.375rem",
+            "xl": "0.5rem",
+            "2xl": "0.75rem",
+            "full": "9999px"
+          },
+          "fontFamily": {
+            "sans": ["Nunito Sans", "sans-serif"]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    body {
+      font-family: 'Nunito Sans', sans-serif;
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      display: inline-block;
+      vertical-align: middle;
+      line-height: 1;
+    }
+    /* Custom scrollbars */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+  </style>
+</head>
+<body class="bg-[#f8f9fc] text-on-surface antialiased flex h-screen overflow-hidden">
+<!-- ========================================================================= -->
+<!-- 1. MANDATORY SIDEBAR -->
+<!-- ========================================================================= -->
+<aside class="w-64 bg-white border-r border-[#e7e9f3] flex flex-col shrink-0 select-none z-20 transition-all duration-200">
+<!-- Sidebar Header (Side-by-side centered icon & wordmark) -->
+<div class="h-16 border-b border-[#e7e9f3] flex items-center justify-center px-4">
+<div class="flex items-center gap-3 justify-center">
+<div class="size-7 text-primary flex items-center justify-center">
+<svg class="w-7 h-7" fill="none" viewbox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+<g clip-path="url(#clip0_logo)">
+<path clip-rule="evenodd" d="M24 0.757355L47.2426 24L24 47.2426L0.757355 24L24 0.757355ZM21 35.7574V12.2426L9.24264 24L21 35.7574Z" fill="currentColor" fill-rule="evenodd"></path>
+</g>
+<defs>
+<clippath id="clip0_logo"><rect fill="white" height="48" width="48"></rect></clippath>
+</defs>
+</svg>
+</div>
+<span class="text-xl font-bold tracking-tight text-[#0e0f1b]">RouteOpt</span>
+</div>
+</div>
+<!-- Sidebar Navigation -->
+<nav class="flex-1 overflow-y-auto px-3 py-4 space-y-6 text-sm">
+<!-- Grup: Genel -->
+<div>
+<div class="px-3 pb-2 text-[11px] font-bold uppercase tracking-wider text-outline">Genel</div>
+<a class="flex items-center gap-3 px-3 py-2 text-[#4e5797] hover:bg-surface-container-low hover:text-primary rounded-lg transition-colors font-medium" href="#">
+<span class="material-symbols-outlined text-lg">dashboard</span>
+<span>Dashboard</span>
+</a>
+</div>
+<!-- Grup: Depo ve Sipariş -->
+<div>
+<div class="px-3 pb-2 text-[11px] font-bold uppercase tracking-wider text-outline">Depo ve Sipariş</div>
+<div class="space-y-1">
+<a class="flex items-center gap-3 px-3 py-2 text-[#4e5797] hover:bg-surface-container-low hover:text-primary rounded-lg transition-colors font-medium" href="#">
+<span class="material-symbols-outlined text-lg">warehouse</span>
+<span>Depo Yerleşimi</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-[#4e5797] hover:bg-surface-container-low hover:text-primary rounded-lg transition-colors font-medium" href="#">
+<span class="material-symbols-outlined text-lg">category</span>
+<span>Ürünler ve Noktalar</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-[#4e5797] hover:bg-surface-container-low hover:text-primary rounded-lg transition-colors font-medium" href="#">
+<span class="material-symbols-outlined text-lg">order_approve</span>
+<span>Sipariş Yönetimi</span>
+</a>
+</div>
+</div>
+<!-- Grup: Optimizasyon -->
+<div>
+<div class="px-3 pb-2 text-[11px] font-bold uppercase tracking-wider text-outline">Optimizasyon</div>
+<div class="space-y-1">
+<a class="flex items-center gap-3 px-3 py-2 text-[#4e5797] hover:bg-surface-container-low hover:text-primary rounded-lg transition-colors font-medium" href="#">
+<span class="material-symbols-outlined text-lg">route</span>
+<span>Rota Optimizasyonu</span>
+</a>
+<!-- ACTIVE ITEM -->
+<a class="flex items-center gap-3 px-3 py-2 bg-primary text-white font-semibold rounded-lg shadow-sm shadow-primary/30" href="#">
+<span class="material-symbols-outlined text-lg">history_toggle_off</span>
+<span>Optimizasyon Geçmişi</span>
+</a>
+</div>
+</div>
+<!-- Grup: Deneysel Analiz -->
+<div>
+<div class="px-3 pb-2 text-[11px] font-bold uppercase tracking-wider text-outline">Deneysel Analiz</div>
+<div class="space-y-1">
+<a class="flex items-center gap-3 px-3 py-2 text-[#4e5797] hover:bg-surface-container-low hover:text-primary rounded-lg transition-colors font-medium" href="#">
+<span class="material-symbols-outlined text-lg">science</span>
+<span>Deney Senaryoları</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-[#4e5797] hover:bg-surface-container-low hover:text-primary rounded-lg transition-colors font-medium" href="#">
+<span class="material-symbols-outlined text-lg">analytics</span>
+<span>Deney Sonuçları</span>
+</a>
+</div>
+</div>
+<!-- Grup: Yönetim -->
+<div>
+<div class="px-3 pb-2 text-[11px] font-bold uppercase tracking-wider text-outline">Yönetim</div>
+<div class="space-y-1">
+<a class="flex items-center gap-3 px-3 py-2 text-[#4e5797] hover:bg-surface-container-low hover:text-primary rounded-lg transition-colors font-medium" href="#">
+<span class="material-symbols-outlined text-lg">group</span>
+<span>Kullanıcı Yönetimi</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-[#4e5797] hover:bg-surface-container-low hover:text-primary rounded-lg transition-colors font-medium" href="#">
+<span class="material-symbols-outlined text-lg">admin_panel_settings</span>
+<span>Rol ve Yetkiler</span>
+</a>
+</div>
+</div>
+</nav>
+</aside>
+<!-- ========================================================================= -->
+<!-- MAIN WORKSPACE -->
+<!-- ========================================================================= -->
+<div class="flex-1 flex flex-col min-w-0 overflow-hidden">
+<!-- Top Header -->
+<header class="h-16 bg-white border-b border-[#e7e9f3] px-6 flex items-center justify-between shrink-0 z-10">
+<!-- Left: Hamburger, Search, Role Badge -->
+<div class="flex items-center gap-4 flex-1 max-w-2xl">
+<button class="p-2 hover:bg-surface-container-high rounded text-[#4e5797] focus:outline-none" title="Menü">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<!-- Search bar -->
+<div class="relative w-80">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-lg">search</span>
+<input class="w-full h-9 pl-9 pr-4 text-xs bg-surface-container-low border border-transparent focus:border-primary focus:bg-white rounded-lg transition-all focus:outline-none text-[#0e0f1b] placeholder:text-outline" placeholder="Depo, sipariş veya çalıştırma ara... [Ctrl+K]" type="text"/>
+</div>
+<!-- Role Badge -->
+<div class="hidden xl:flex items-center gap-1.5 px-3 py-1 bg-green-50 border border-green-200 text-green-800 text-xs font-semibold rounded-full shadow-2xs">
+<span class="size-2 bg-green-500 rounded-full animate-pulse"></span>
+<span>Yetki: İnceleme ve Çalıştırma Aktif (Sistem Yöneticisi)</span>
+</div>
+</div>
+<!-- Right: Actions & User profile -->
+<div class="flex items-center gap-3">
+<button class="p-2 text-[#4e5797] hover:text-[#0e0f1b] hover:bg-surface-container-high rounded-lg transition-colors" title="Tam Ekran">
+<span class="material-symbols-outlined text-xl">fullscreen</span>
+</button>
+<button class="p-2 text-[#4e5797] hover:text-[#0e0f1b] hover:bg-surface-container-high rounded-lg transition-colors" title="Bildirimler">
+<span class="material-symbols-outlined text-xl">notifications</span>
+</button>
+<div class="h-6 w-px bg-[#e7e9f3] mx-1"></div>
+<!-- User Profile -->
+<div class="flex items-center gap-3 pl-1">
+<div class="size-9 rounded-full bg-primary text-white flex items-center justify-center font-bold text-xs tracking-wider shadow-sm">
+            BG
+          </div>
+<div class="hidden md:flex flex-col text-left">
+<span class="text-xs font-bold text-[#0e0f1b] leading-tight">Berk Gelenbe</span>
+<span class="text-[11px] font-medium text-outline leading-tight">Sistem Yöneticisi</span>
+</div>
+</div>
+</div>
+</header>
+<!-- Scrollable Main Content -->
+<main class="flex-1 overflow-y-auto p-6 space-y-6">
+<!-- 2. PAGE HEADER & PURPOSE -->
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+<div>
+<!-- Breadcrumb -->
+<div class="flex items-center gap-1.5 text-xs text-[#4e5797] mb-1 font-medium">
+<span>Optimizasyon</span>
+<span class="material-symbols-outlined text-xs">chevron_right</span>
+<span class="text-[#0e0f1b] font-semibold">Optimizasyon Geçmişi</span>
+</div>
+<h1 class="text-2xl font-black text-[#0e0f1b] tracking-tight">Optimizasyon Geçmişi</h1>
+<p class="text-xs text-[#4e5797] mt-0.5">Gerçekleştirilen rota hesaplamalarını, sonuçlarını ve işlem durumlarını inceleyin.</p>
+</div>
+<!-- Actions -->
+<div class="flex items-center gap-2.5">
+<button class="h-9 px-3.5 bg-white border border-[#d0d3e7] text-[#0e0f1b] hover:bg-surface-container-low text-xs font-bold rounded-lg transition-colors flex items-center gap-1.5 shadow-2xs">
+<span class="material-symbols-outlined text-base">ios_share</span>
+<span>Dışa Aktar</span>
+</button>
+<button class="h-9 px-4 bg-primary hover:bg-primary-dark text-white text-xs font-bold rounded-lg transition-colors flex items-center gap-1.5 shadow-sm shadow-primary/30">
+<span class="material-symbols-outlined text-base">add</span>
+<span>Yeni Optimizasyon Başlat</span>
+</button>
+</div>
+</div>
+<!-- 3. SUMMARY CARDS (Strictly calculated from the 4 dataset records) -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+<!-- Card 1 -->
+<div class="bg-white border border-[#e7e9f3] rounded-xl p-4 shadow-2xs flex flex-col justify-between">
+<div class="flex items-center justify-between text-[#4e5797]">
+<span class="text-xs font-bold tracking-wide uppercase">Toplam Çalıştırma</span>
+<div class="p-1.5 bg-surface-container-low rounded-lg text-primary">
+<span class="material-symbols-outlined text-base">calculate</span>
+</div>
+</div>
+<div class="mt-2 flex items-baseline justify-between">
+<div class="text-2xl font-black text-[#0e0f1b]">4</div>
+<span class="text-[11px] font-semibold text-outline">Kayıtlı Çalıştırma</span>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="bg-white border border-[#e7e9f3] rounded-xl p-4 shadow-2xs flex flex-col justify-between">
+<div class="flex items-center justify-between text-[#4e5797]">
+<span class="text-xs font-bold tracking-wide uppercase">Tamamlanan</span>
+<div class="p-1.5 bg-green-50 rounded-lg text-green-600">
+<span class="material-symbols-outlined text-base">task_alt</span>
+</div>
+</div>
+<div class="mt-2 flex items-baseline justify-between">
+<div class="text-2xl font-black text-[#0e0f1b]">2</div>
+<span class="px-2 py-0.5 bg-green-100 text-green-800 rounded text-[11px] font-bold">%50,0 Başarı</span>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="bg-white border border-[#e7e9f3] rounded-xl p-4 shadow-2xs flex flex-col justify-between">
+<div class="flex items-center justify-between text-[#4e5797]">
+<span class="text-xs font-bold tracking-wide uppercase">Devam Eden</span>
+<div class="p-1.5 bg-blue-50 rounded-lg text-blue-600">
+<span class="material-symbols-outlined text-base">sync</span>
+</div>
+</div>
+<div class="mt-2 flex items-baseline justify-between">
+<div class="text-2xl font-black text-[#0e0f1b]">1</div>
+<span class="px-2 py-0.5 bg-blue-100 text-blue-800 rounded text-[11px] font-bold">Aktif İşlemde</span>
+</div>
+</div>
+<!-- Card 4 -->
+<div class="bg-white border border-[#e7e9f3] rounded-xl p-4 shadow-2xs flex flex-col justify-between">
+<div class="flex items-center justify-between text-[#4e5797]">
+<span class="text-xs font-bold tracking-wide uppercase">Başarısız</span>
+<div class="p-1.5 bg-red-50 rounded-lg text-red-600">
+<span class="material-symbols-outlined text-base">error_outline</span>
+</div>
+</div>
+<div class="mt-2 flex items-baseline justify-between">
+<div class="text-2xl font-black text-[#0e0f1b]">1</div>
+<span class="px-2 py-0.5 bg-red-100 text-red-800 rounded text-[11px] font-bold">Kısıt / Model Hatası</span>
+</div>
+</div>
+</div>
+<!-- 4. FILTER BAR -->
+<div class="bg-white border border-[#e7e9f3] rounded-xl p-3 shadow-2xs flex flex-wrap items-center gap-2.5">
+<!-- Search input -->
+<div class="relative flex-1 min-w-[200px]">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-base">search</span>
+<input class="w-full h-8 pl-8 pr-3 text-xs bg-[#f8f9fc] border border-[#d0d3e7] rounded-lg focus:outline-none focus:border-primary text-[#0e0f1b]" placeholder="Çalıştırma no veya sipariş ara..." type="text"/>
+</div>
+<!-- Depo filter -->
+<div class="relative">
+<select class="h-8 pl-8 pr-7 text-xs bg-[#f8f9fc] border border-[#d0d3e7] rounded-lg font-medium text-[#0e0f1b] appearance-none focus:outline-none focus:border-primary cursor-pointer">
+<option>Depo: Merkez Depo (Kat 1)</option>
+</select>
+<span class="material-symbols-outlined absolute left-2 top-1/2 -translate-y-1/2 text-outline text-base pointer-events-none">warehouse</span>
+<span class="material-symbols-outlined absolute right-1.5 top-1/2 -translate-y-1/2 text-outline text-base pointer-events-none">arrow_drop_down</span>
+</div>
+<!-- Durum filter -->
+<div class="relative">
+<select class="h-8 pl-8 pr-7 text-xs bg-[#f8f9fc] border border-[#d0d3e7] rounded-lg font-medium text-[#0e0f1b] appearance-none focus:outline-none focus:border-primary cursor-pointer">
+<option>Durum: Tümü (Tamamlandı, Çalışıyor, Bekliyor, Başarısız)</option>
+<option>Tamamlandı</option>
+<option>Çalışıyor</option>
+<option>Bekliyor</option>
+<option>Başarısız</option>
+</select>
+<span class="material-symbols-outlined absolute left-2 top-1/2 -translate-y-1/2 text-outline text-base pointer-events-none">check_circle</span>
+<span class="material-symbols-outlined absolute right-1.5 top-1/2 -translate-y-1/2 text-outline text-base pointer-events-none">arrow_drop_down</span>
+</div>
+<!-- Yöntem filter -->
+<div class="relative">
+<select class="h-8 pl-8 pr-7 text-xs bg-[#f8f9fc] border border-[#d0d3e7] rounded-lg font-medium text-[#0e0f1b] appearance-none focus:outline-none focus:border-primary cursor-pointer">
+<option>Yöntem: Tüm Yöntemler (NN, NN + 2-opt)</option>
+<option>En Yakın Komşu + 2-opt</option>
+<option>En Yakın Komşu (NN)</option>
+</select>
+<span class="material-symbols-outlined absolute left-2 top-1/2 -translate-y-1/2 text-outline text-base pointer-events-none">tune</span>
+<span class="material-symbols-outlined absolute right-1.5 top-1/2 -translate-y-1/2 text-outline text-base pointer-events-none">arrow_drop_down</span>
+</div>
+<!-- Date filter -->
+<div class="relative">
+<select class="h-8 pl-8 pr-7 text-xs bg-[#f8f9fc] border border-[#d0d3e7] rounded-lg font-medium text-[#0e0f1b] appearance-none focus:outline-none focus:border-primary cursor-pointer">
+<option>Tarih: Son 7 Gün</option>
+<option>Bugün</option>
+<option>Son 30 Gün</option>
+</select>
+<span class="material-symbols-outlined absolute left-2 top-1/2 -translate-y-1/2 text-outline text-base pointer-events-none">calendar_today</span>
+<span class="material-symbols-outlined absolute right-1.5 top-1/2 -translate-y-1/2 text-outline text-base pointer-events-none">arrow_drop_down</span>
+</div>
+<!-- Reset Button -->
+<button class="h-8 px-3 text-xs text-[#4e5797] hover:text-[#0e0f1b] hover:bg-surface-container-high rounded-lg font-bold flex items-center gap-1 transition-colors">
+<span class="material-symbols-outlined text-base">restart_alt</span>
+<span>Filtreleri Sıfırla</span>
+</button>
+</div>
+<!-- 5 & 6. DATA TABLE + SELECTED DETAILS DRAWER -->
+<div class="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
+<!-- Enterprise History Table (7 cols wide on xl) -->
+<div class="xl:col-span-7 bg-white border border-[#e7e9f3] rounded-xl shadow-2xs overflow-hidden flex flex-col">
+<div class="px-4 py-3 border-b border-[#e7e9f3] flex items-center justify-between bg-surface-container-lowest">
+<div class="flex items-center gap-2">
+<span class="font-bold text-xs text-[#0e0f1b] tracking-wide uppercase">Çalıştırma Kayıtları (4 Sonuç)</span>
+<span class="text-[11px] bg-surface-container-low text-primary px-2 py-0.5 rounded-full font-bold">Gerçek Zamanlı</span>
+</div>
+<span class="text-[11px] text-outline">Seçim yapmak için satıra tıklayın</span>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-[#f8f9fc] border-b border-[#e7e9f3] text-[11px] font-bold uppercase tracking-wider text-outline">
+<th class="py-2.5 px-3">Çalıştırma No &amp; Tarih</th>
+<th class="py-2.5 px-3">Sipariş No</th>
+<th class="py-2.5 px-3">Durum</th>
+<th class="py-2.5 px-3">Yöntem</th>
+<th class="py-2.5 px-3 text-center">Ayrık Durak</th>
+<th class="py-2.5 px-3 text-right">Toplam Adım</th>
+<th class="py-2.5 px-3 text-right">İşlemler</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-[#e7e9f3] text-xs font-medium">
+<!-- Row 1 (SELECTED ROW) -->
+<tr class="bg-primary/5 border-l-4 border-l-primary cursor-pointer transition-colors">
+<td class="py-3 px-3">
+<div class="flex items-center gap-2">
+<span class="size-2 rounded-full bg-primary ring-2 ring-primary/20"></span>
+<div>
+<span class="font-bold text-[#0e0f1b] block">OPT-2024-0006</span>
+<span class="text-[10px] text-outline">24.10.2026 • 14:32</span>
+</div>
+</div>
+</td>
+<td class="py-3 px-3">
+<span class="font-semibold text-[#0e0f1b] block">SIP-2024-0841</span>
+<span class="text-[10px] text-outline">Merkez Depo (K1)</span>
+</td>
+<td class="py-3 px-3">
+<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[11px] font-bold bg-green-50 text-green-700 border border-green-200">
+<span class="size-1.5 rounded-full bg-green-500"></span>
+                      Tamamlandı
+                    </span>
+</td>
+<td class="py-3 px-3 text-[#0e0f1b] font-medium">
+                    En Yakın Komşu + 2-opt
+                  </td>
+<td class="py-3 px-3 text-center">
+<span class="inline-block px-1.5 py-0.5 rounded bg-surface-container font-bold text-[#0e0f1b]">3 Durak</span>
+</td>
+<td class="py-3 px-3 text-right font-black text-primary text-sm">
+                    44 Adım
+                  </td>
+<td class="py-3 px-3 text-right">
+<div class="flex items-center justify-end gap-1">
+<button class="p-1 hover:bg-white rounded text-primary border border-primary/30" title="Detay İncele">
+<span class="material-symbols-outlined text-base">visibility</span>
+</button>
+<button class="p-1 hover:bg-white rounded text-[#4e5797] border border-[#d0d3e7]" title="Rotayı Aç">
+<span class="material-symbols-outlined text-base">alt_route</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-[#f8f9fc] border-l-4 border-l-transparent cursor-pointer transition-colors">
+<td class="py-3 px-3">
+<div class="flex items-center gap-2">
+<span class="size-2 rounded-full bg-slate-300"></span>
+<div>
+<span class="font-bold text-[#0e0f1b] block">OPT-2024-0005</span>
+<span class="text-[10px] text-outline">24.10.2026 • 14:15</span>
+</div>
+</div>
+</td>
+<td class="py-3 px-3">
+<span class="font-semibold text-[#0e0f1b] block">SIP-2024-0841</span>
+<span class="text-[10px] text-outline">Merkez Depo (K1)</span>
+</td>
+<td class="py-3 px-3">
+<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[11px] font-bold bg-green-50 text-green-700 border border-green-200">
+<span class="size-1.5 rounded-full bg-green-500"></span>
+                      Tamamlandı
+                    </span>
+</td>
+<td class="py-3 px-3 text-[#4e5797]">
+                    En Yakın Komşu (NN)
+                  </td>
+<td class="py-3 px-3 text-center">
+<span class="inline-block px-1.5 py-0.5 rounded bg-surface-container font-bold text-[#0e0f1b]">3 Durak</span>
+</td>
+<td class="py-3 px-3 text-right font-bold text-[#0e0f1b]">
+                    48 Adım
+                  </td>
+<td class="py-3 px-3 text-right">
+<div class="flex items-center justify-end gap-1">
+<button class="p-1 hover:bg-surface-container-high rounded text-[#4e5797]" title="Detay İncele">
+<span class="material-symbols-outlined text-base">visibility</span>
+</button>
+<button class="p-1 hover:bg-surface-container-high rounded text-[#4e5797]" title="Rotayı Aç">
+<span class="material-symbols-outlined text-base">alt_route</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-[#f8f9fc] border-l-4 border-l-transparent cursor-pointer transition-colors">
+<td class="py-3 px-3">
+<div class="flex items-center gap-2">
+<span class="size-2 rounded-full bg-blue-500 animate-pulse"></span>
+<div>
+<span class="font-bold text-[#0e0f1b] block">OPT-2024-0004</span>
+<span class="text-[10px] text-outline">24.10.2026 • 13:58</span>
+</div>
+</div>
+</td>
+<td class="py-3 px-3">
+<span class="font-semibold text-[#0e0f1b] block">SIP-2024-0842</span>
+<span class="text-[10px] text-outline">Merkez Depo (K1)</span>
+</td>
+<td class="py-3 px-3">
+<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[11px] font-bold bg-blue-50 text-blue-700 border border-blue-200">
+<span class="size-1.5 rounded-full bg-blue-500 animate-ping"></span>
+                      Çalışıyor
+                    </span>
+</td>
+<td class="py-3 px-3 text-[#4e5797]">
+                    En Yakın Komşu + 2-opt
+                  </td>
+<td class="py-3 px-3 text-center">
+<span class="inline-block px-1.5 py-0.5 rounded bg-surface-container font-bold text-[#0e0f1b]">2 Durak</span>
+</td>
+<td class="py-3 px-3 text-right text-blue-600 font-semibold italic">
+                    — (Hesaplanıyor...)
+                  </td>
+<td class="py-3 px-3 text-right">
+<button class="p-1 hover:bg-surface-container-high rounded text-[#4e5797]" title="Detay">
+<span class="material-symbols-outlined text-base">visibility</span>
+</button>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-[#f8f9fc] border-l-4 border-l-transparent cursor-pointer transition-colors">
+<td class="py-3 px-3">
+<div class="flex items-center gap-2">
+<span class="size-2 rounded-full bg-red-400"></span>
+<div>
+<span class="font-bold text-[#0e0f1b] block">OPT-2024-0003</span>
+<span class="text-[10px] text-outline">24.10.2026 • 11:20</span>
+</div>
+</div>
+</td>
+<td class="py-3 px-3">
+<span class="font-semibold text-[#0e0f1b] block">SIP-2024-0843</span>
+<span class="text-[10px] text-outline">Merkez Depo (K1)</span>
+</td>
+<td class="py-3 px-3">
+<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[11px] font-bold bg-red-50 text-red-700 border border-red-200">
+<span class="size-1.5 rounded-full bg-red-500"></span>
+                      Başarısız
+                    </span>
+</td>
+<td class="py-3 px-3 text-[#4e5797]">
+                    En Yakın Komşu (NN)
+                  </td>
+<td class="py-3 px-3 text-center text-outline font-bold">
+                    —
+                  </td>
+<td class="py-3 px-3 text-right text-red-600 font-medium">
+                    — (Hata: Geçersiz Durak)
+                  </td>
+<td class="py-3 px-3 text-right">
+<button class="px-2 py-1 bg-red-50 hover:bg-red-100 text-red-700 rounded text-[11px] font-bold border border-red-200">
+                      Hata İncele
+                    </button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Table Footer Pagination simulation -->
+<div class="p-3 border-t border-[#e7e9f3] bg-surface-container-lowest flex items-center justify-between text-xs text-outline">
+<span>Toplam 4 kayıttan 1 - 4 arası gösteriliyor</span>
+<div class="flex items-center gap-1">
+<button class="p-1 rounded text-outline opacity-40 cursor-not-allowed" disabled="">
+<span class="material-symbols-outlined text-base">chevron_left</span>
+</button>
+<button class="px-2 py-0.5 rounded bg-primary text-white font-bold text-xs">1</button>
+<button class="p-1 rounded text-outline opacity-40 cursor-not-allowed" disabled="">
+<span class="material-symbols-outlined text-base">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+<!-- 6. SELECTED EXECUTION DETAIL DRAWER / RIGHT PANEL (5 cols wide on xl) -->
+<div class="xl:col-span-5 space-y-4">
+<div class="bg-white border border-[#e7e9f3] rounded-xl shadow-2xs overflow-hidden">
+<!-- Header -->
+<div class="p-4 border-b border-[#e7e9f3] flex items-center justify-between bg-surface-container-lowest">
+<div>
+<div class="flex items-center gap-2">
+<h3 class="font-bold text-sm text-[#0e0f1b]">Seçili Çalıştırma Detayı</h3>
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-green-50 text-green-700 border border-green-200">
+<span class="size-1.5 rounded-full bg-green-500"></span>
+                    Tamamlandı
+                  </span>
+</div>
+<div class="text-xs text-primary font-bold mt-0.5">OPT-2024-0006</div>
+</div>
+<div class="flex items-center gap-1.5">
+<button class="p-1.5 hover:bg-surface-container rounded text-outline hover:text-[#0e0f1b]" title="Yazdır">
+<span class="material-symbols-outlined text-base">print</span>
+</button>
+</div>
+</div>
+<!-- Content Area -->
+<div class="p-4 space-y-4">
+<!-- Meta Grid -->
+<div class="grid grid-cols-2 gap-3 text-xs bg-surface-container-low p-3 rounded-lg border border-[#e7e9f3]">
+<div>
+<span class="text-outline block text-[11px]">Sipariş No &amp; Depo</span>
+<span class="font-bold text-[#0e0f1b]">SIP-2024-0841</span>
+<span class="text-[10px] text-outline block">Merkez Depo Kat 1 (18×12 Izgara)</span>
+</div>
+<div>
+<span class="text-outline block text-[11px]">Tarih / Zaman</span>
+<span class="font-semibold text-[#0e0f1b]">24.10.2026 • 14:32:09</span>
+<span class="text-[10px] text-outline block">Hesaplama: 184 ms</span>
+</div>
+<div class="col-span-2 pt-1 border-t border-[#dbe4ed]">
+<span class="text-outline block text-[11px]">Optimizasyon Algoritması</span>
+<span class="font-semibold text-primary">En Yakın Komşu + 2-opt</span>
+<span class="text-[10px] text-outline block">Ortogonal Manhattan Grafı (Dört Yönlü Serbest Dolaşım)</span>
+</div>
+<div class="col-span-2">
+<span class="text-outline block text-[11px]">Sipariş Kapsamı</span>
+<span class="font-semibold text-[#0e0f1b]">4 Ürün Satırı • 3 Ayrık Toplama Noktası (C5, G8, P10)</span>
+</div>
+</div>
+<!-- Segment Breakdown -->
+<div>
+<div class="flex items-center justify-between mb-2">
+<h4 class="text-xs font-bold uppercase tracking-wider text-[#4e5797]">Doğrulanmış Rota Segmentleri</h4>
+<span class="text-xs font-black text-primary">44 Adım (Kapalı Tur)</span>
+</div>
+<div class="space-y-1.5 text-xs">
+<div class="flex items-center justify-between p-2 rounded bg-[#f8f9fc] border border-[#e7e9f3]">
+<div class="flex items-center gap-2">
+<span class="size-5 rounded-full bg-primary/10 text-primary font-bold text-[10px] flex items-center justify-center">1</span>
+<span class="font-semibold text-[#0e0f1b]">L2 (Başlangıç Kapısı) → P10</span>
+</div>
+<span class="font-mono font-bold text-[#0e0f1b]">12 adım</span>
+</div>
+<div class="flex items-center justify-between p-2 rounded bg-[#f8f9fc] border border-[#e7e9f3]">
+<div class="flex items-center gap-2">
+<span class="size-5 rounded-full bg-primary/10 text-primary font-bold text-[10px] flex items-center justify-center">2</span>
+<span class="font-semibold text-[#0e0f1b]">P10 → G8</span>
+</div>
+<span class="font-mono font-bold text-[#0e0f1b]">13 adım</span>
+</div>
+<div class="flex items-center justify-between p-2 rounded bg-[#f8f9fc] border border-[#e7e9f3]">
+<div class="flex items-center gap-2">
+<span class="size-5 rounded-full bg-primary/10 text-primary font-bold text-[10px] flex items-center justify-center">3</span>
+<span class="font-semibold text-[#0e0f1b]">G8 → C5</span>
+</div>
+<span class="font-mono font-bold text-[#0e0f1b]">7 adım</span>
+</div>
+<div class="flex items-center justify-between p-2 rounded bg-[#f8f9fc] border border-[#e7e9f3]">
+<div class="flex items-center gap-2">
+<span class="size-5 rounded-full bg-primary/10 text-primary font-bold text-[10px] flex items-center justify-center">4</span>
+<span class="font-semibold text-[#0e0f1b]">C5 → L2 (Bitiş Kapısı)</span>
+</div>
+<span class="font-mono font-bold text-[#0e0f1b]">12 adım</span>
+</div>
+</div>
+</div>
+<!-- 18x12 Depo Anlık Görüntüsü (Snapshot Mini Map) -->
+<div>
+<div class="flex items-center justify-between mb-1.5">
+<h4 class="text-xs font-bold uppercase tracking-wider text-[#4e5797]">18×12 Depo Topoloji Anlık Görüntüsü</h4>
+<span class="text-[10px] text-outline">Dondurulmuş Snapshot</span>
+</div>
+<!-- Mini Grid Display -->
+<div class="p-2.5 bg-[#f8f9fc] border border-[#d0d3e7] rounded-lg">
+<div class="relative w-full aspect-[18/12] bg-white border border-[#e7e9f3] rounded flex flex-col justify-between p-1.5 overflow-hidden">
+<!-- SVG Overlay representing the topology snapshot -->
+<svg class="absolute inset-0 w-full h-full pointer-events-none" preserveaspectratio="none" viewbox="0 0 180 120">
+<!-- Grid lines background -->
+<defs>
+<pattern height="10" id="miniGrid" patternunits="userSpaceOnUse" width="10">
+<path d="M 10 0 L 0 0 0 10" fill="none" stroke="#f1f5f9" stroke-width="0.5"></path>
+</pattern>
+</defs>
+<rect fill="url(#miniGrid)" height="120" width="180"></rect>
+<!-- 45 Shelf Obstacles (D3-F5, H3-J5, N3-P5, D8-F10, J8-L10) -->
+<!-- Block 1: D3–F5 -> cols 3-5, rows 2-4 (0-indexed: x=30, y=20, w=30, h=30) -->
+<rect fill="#cbd5e1" height="30" rx="2" stroke="#94a3b8" stroke-width="0.5" width="30" x="30" y="20"></rect>
+<!-- Block 2: H3–J5 -> cols 7-9, rows 2-4 (x=70, y=20, w=30, h=30) -->
+<rect fill="#cbd5e1" height="30" rx="2" stroke="#94a3b8" stroke-width="0.5" width="30" x="70" y="20"></rect>
+<!-- Block 3: N3–P5 -> cols 13-15, rows 2-4 (x=130, y=20, w=30, h=30) -->
+<rect fill="#cbd5e1" height="30" rx="2" stroke="#94a3b8" stroke-width="0.5" width="30" x="130" y="20"></rect>
+<!-- Block 4: D8–F10 -> cols 3-5, rows 7-9 (x=30, y=70, w=30, h=30) -->
+<rect fill="#cbd5e1" height="30" rx="2" stroke="#94a3b8" stroke-width="0.5" width="30" x="30" y="70"></rect>
+<!-- Block 5: J8–L10 -> cols 9-11, rows 7-9 (x=90, y=70, w=30, h=30) -->
+<rect fill="#cbd5e1" height="30" rx="2" stroke="#94a3b8" stroke-width="0.5" width="30" x="90" y="70"></rect>
+<!-- Orthogonal Route Path (44 Adım Kapalı Tur) -->
+<!-- L2 (x=115, y=15) -> P10 (x=155, y=95) -> G8 (x=65, y=75) -> C5 (x=25, y=45) -> L2 (x=115, y=15) -->
+<polyline fill="none" points="115,15 165,15 165,95 155,95 155,65 65,65 65,75 25,75 25,45 25,15 115,15" stroke="#6777ef" stroke-dasharray="3 2" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"></polyline>
+<!-- Depot Marker L2 -->
+<circle cx="115" cy="15" fill="#006b29" r="4" stroke="#ffffff" stroke-width="1.5"></circle>
+<text fill="#006b29" font-size="7" font-weight="bold" text-anchor="middle" x="115" y="11">L2 Kapı</text>
+<!-- Stop P10 -->
+<circle cx="155" cy="95" fill="#6777ef" r="3.5" stroke="#ffffff" stroke-width="1.2"></circle>
+<text fill="#0e0f1b" font-size="6" font-weight="bold" text-anchor="middle" x="155" y="108">P10</text>
+<!-- Stop G8 -->
+<circle cx="65" cy="75" fill="#6777ef" r="3.5" stroke="#ffffff" stroke-width="1.2"></circle>
+<text fill="#0e0f1b" font-size="6" font-weight="bold" text-anchor="middle" x="65" y="87">G8</text>
+<!-- Stop C5 -->
+<circle cx="25" cy="45" fill="#6777ef" r="3.5" stroke="#ffffff" stroke-width="1.2"></circle>
+<text fill="#0e0f1b" font-size="6" font-weight="bold" text-anchor="middle" x="25" y="41">C5</text>
+</svg>
+<!-- Overlay Axis labels -->
+<div class="flex justify-between text-[8px] text-outline font-mono px-1">
+<span>A1</span>
+<span>H1</span>
+<span>R1</span>
+</div>
+<div class="flex justify-between text-[8px] text-outline font-mono px-1">
+<span>A12</span>
+<span>H12</span>
+<span>R12</span>
+</div>
+</div>
+<p class="text-[10px] text-outline mt-1.5 leading-snug">
+<span class="font-bold text-[#0e0f1b]">Not:</span> Bu harita çalıştırma anındaki depo topolojisi dondurulmuş halidir (Snapshot). Harita düzenlemeleri geçmiş çalıştırma kayıtlarını değiştirmez.
+                  </p>
+</div>
+</div>
+<!-- Action CTAs -->
+<div class="flex items-center gap-2 pt-1">
+<button class="flex-1 h-9 bg-primary hover:bg-primary-dark text-white rounded-lg text-xs font-bold transition-colors flex items-center justify-center gap-1.5 shadow-sm shadow-primary/30">
+<span class="material-symbols-outlined text-base">alt_route</span>
+<span>Rota Detaylarını Görüntüle</span>
+</button>
+<button class="h-9 px-3 bg-white border border-[#d0d3e7] hover:bg-surface-container-low text-[#0e0f1b] rounded-lg text-xs font-bold transition-colors flex items-center gap-1">
+<span class="material-symbols-outlined text-base">download</span>
+<span>Kayıt Raporu İndir</span>
+</button>
+</div>
+</div>
+</div>
+<!-- OPT-2024-0003 Başarısız Çalıştırma Notu / Validation Card -->
+<div class="bg-red-50/70 border border-red-200 rounded-xl p-3.5 text-xs text-red-900">
+<div class="flex items-center gap-2 mb-1.5">
+<span class="material-symbols-outlined text-red-600 text-lg">report_problem</span>
+<span class="font-bold text-xs text-red-950">Başarısız Çalıştırma Notu (OPT-2024-0003)</span>
+</div>
+<p class="text-[11px] leading-relaxed text-red-800">
+              Siparişteki ürün konumu raf blokajı veya yürünemez alanda kaldığından graf kısıtı tetiklendi ve çalıştırma durduruldu. Raf kodları ile sipariş eşleşmesini kontrol ediniz.
+            </p>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="h-10 bg-white border-t border-[#e7e9f3] px-6 flex items-center justify-between text-xs text-outline shrink-0">
+<div>© 2026 RouteOpt</div>
+<div>
+<a class="hover:underline font-medium text-primary" href="https://www.linkedin.com/in/barbarosberk34" rel="noopener noreferrer" target="_blank">Barbaros Berk Gelenbe</a> tarafından tasarlandı.
+      </div>
+</footer>
+</div>
+</body></html>

@@ -1,0 +1,93 @@
+@model BBG.RouteOpt.WebUI.Models.Account.LoginViewModel
+@{
+    Layout = null;
+    var returnUrl = ViewData["ReturnUrl"] as string;
+}
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta content="width=device-width, initial-scale=1, maximum-scale=1, shrink-to-fit=no" name="viewport">
+    <title>Giriş Yap - RouteOpt</title>
+
+    <partial name="_Styles" />
+</head>
+
+<body class="light theme-white">
+    <div class="loader"></div>
+    <div id="app">
+        <section class="section">
+            <div class="container mt-5">
+                <div class="row">
+                    <div class="col-12 col-sm-8 offset-sm-2 col-md-6 offset-md-3 col-lg-6 offset-lg-3 col-xl-4 offset-xl-4">
+                        <div class="login-brand mb-4">
+                            <img src="~/assets/otika/img/logo.png" alt="RouteOpt" width="70" class="shadow-light rounded-circle">
+                            <h4 class="mt-2 text-dark font-weight-bold">RouteOpt</h4>
+                            <p class="text-muted text-small mb-0">Depo Sipariş Toplama Optimizasyon Sistemi</p>
+                        </div>
+                        <div class="card card-primary shadow-sm">
+                            <div class="card-header">
+                                <h4>Sisteme Giriş</h4>
+                            </div>
+                            <div class="card-body">
+                                <form asp-controller="Account" asp-action="Login" asp-route-returnurl="@returnUrl" method="post" class="needs-validation" novalidate="">
+                                    @Html.AntiForgeryToken()
+
+                                    <div asp-validation-summary="ModelOnly" class="alert alert-danger p-2 text-small mb-3" role="alert"></div>
+
+                                    <div class="form-group">
+                                        <label asp-for="UserName" class="control-label font-weight-600">Kullanıcı Adı</label>
+                                        <div class="input-group">
+                                            <div class="input-group-prepend">
+                                                <div class="input-group-text">
+                                                    <i class="fas fa-user"></i>
+                                                </div>
+                                            </div>
+                                            <input asp-for="UserName" class="form-control" autofocus required placeholder="Örn: admin" />
+                                        </div>
+                                        <span asp-validation-for="UserName" class="text-danger text-small"></span>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <div class="d-block">
+                                            <label asp-for="Password" class="control-label font-weight-600">Parola</label>
+                                        </div>
+                                        <div class="input-group">
+                                            <div class="input-group-prepend">
+                                                <div class="input-group-text">
+                                                    <i class="fas fa-lock"></i>
+                                                </div>
+                                            </div>
+                                            <input asp-for="Password" class="form-control" type="password" required placeholder="••••••••" />
+                                        </div>
+                                        <span asp-validation-for="Password" class="text-danger text-small"></span>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <div class="custom-control custom-checkbox">
+                                            <input asp-for="RememberMe" class="custom-control-input" id="remember-me">
+                                            <label class="custom-control-label" for="remember-me">Beni Hatırla</label>
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <button type="submit" class="btn btn-primary btn-lg btn-block font-weight-bold" tabindex="4">
+                                            <i class="fas fa-sign-in-alt mr-1"></i> Giriş Yap
+                                        </button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                        <div class="simple-footer text-muted text-center mt-3">
+                            &copy; 2026 RouteOpt — Akademik Rota Optimizasyon Platformu
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <partial name="_Scripts" />
+</body>
+</html>

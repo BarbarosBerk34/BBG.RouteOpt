@@ -1,0 +1,140 @@
+@model BBG.RouteOpt.WebUI.Models.Warehouses.CreateWarehouseViewModel
+@{
+    ViewData["Title"] = "Yeni Depo Tanımla";
+}
+
+<section class="section">
+    <div class="section-header">
+        <h1>Yeni Depo Tanımla</h1>
+        <div class="section-header-breadcrumb">
+            <div class="breadcrumb-item"><a asp-controller="Home" asp-action="Index">Dashboard</a></div>
+            <div class="breadcrumb-item"><a asp-action="Index">Depolar</a></div>
+            <div class="breadcrumb-item active">Yeni Depo</div>
+        </div>
+    </div>
+
+    <div class="section-body">
+        <div class="row">
+            <div class="col-12 col-md-10 col-lg-8">
+                <div class="card card-primary shadow-sm">
+                    <div class="card-header">
+                        <h4>Depo ve Izgara Parametreleri</h4>
+                    </div>
+                    <div class="card-body">
+                        <form asp-action="Create" method="post">
+                            @Html.AntiForgeryToken()
+
+                            <div asp-validation-summary="ModelOnly" class="alert alert-danger p-2 text-small mb-3"></div>
+
+                            <div class="row">
+                                <div class="col-md-6 form-group">
+                                    <label asp-for="Code" class="control-label font-weight-600"></label>
+                                    <input asp-for="Code" class="form-control" placeholder="Örn: WH-01" required autofocus />
+                                    <small class="form-text text-muted">Sistem genelinde benzersiz tekil depo kodu.</small>
+                                    <span asp-validation-for="Code" class="text-danger text-small"></span>
+                                </div>
+
+                                <div class="col-md-6 form-group">
+                                    <label asp-for="Name" class="control-label font-weight-600"></label>
+                                    <input asp-for="Name" class="form-control" placeholder="Örn: Ana Dağıtım Deposu" required />
+                                    <span asp-validation-for="Name" class="text-danger text-small"></span>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label asp-for="WarehouseTemplateId" class="control-label font-weight-600"></label>
+                                <select asp-for="WarehouseTemplateId" asp-items="Model.AvailableTemplates" class="form-control">
+                                    <option value="">-- Serbest Tasarım (Şablonsuz) --</option>
+                                </select>
+                                <small class="form-text text-muted">Akademik veya standart bir yerleşim şablonunu temel almak için seçebilirsiniz.</small>
+                                <span asp-validation-for="WarehouseTemplateId" class="text-danger text-small"></span>
+                            </div>
+
+                            <div class="form-group">
+                                <label asp-for="Description" class="control-label font-weight-600"></label>
+                                <textarea asp-for="Description" class="form-control" rows="2" placeholder="Depo konumu, operasyonel amacı vb."></textarea>
+                                <span asp-validation-for="Description" class="text-danger text-small"></span>
+                            </div>
+
+                            <h6 class="text-muted border-bottom pb-2 mt-4 mb-3">Izgara (Topolojik) Boyutları</h6>
+
+                            <div class="row">
+                                <div class="col-md-6 form-group">
+                                    <label asp-for="RowCount" class="control-label font-weight-600"></label>
+                                    <input asp-for="RowCount" type="number" min="1" max="200" class="form-control" required />
+                                    <small class="form-text text-muted">Izgaradaki dikey ayrık hücre sayısı (Satır).</small>
+                                    <span asp-validation-for="RowCount" class="text-danger text-small"></span>
+                                </div>
+
+                                <div class="col-md-6 form-group">
+                                    <label asp-for="ColumnCount" class="control-label font-weight-600"></label>
+                                    <input asp-for="ColumnCount" type="number" min="1" max="200" class="form-control" required />
+                                    <small class="form-text text-muted">Izgaradaki yatay ayrık hücre sayısı (Sütun).</small>
+                                    <span asp-validation-for="ColumnCount" class="text-danger text-small"></span>
+                                </div>
+                            </div>
+
+                            <h6 class="text-muted border-bottom pb-2 mt-4 mb-3">Fiziki (Metrik) Ölçüler</h6>
+
+                            <div class="row">
+                                <div class="col-md-6 form-group">
+                                    <label asp-for="Width" class="control-label font-weight-600"></label>
+                                    <div class="input-group">
+                                        <input asp-for="Width" type="number" step="0.1" min="0.1" class="form-control" required />
+                                        <div class="input-group-append">
+                                            <span class="input-group-text">metre</span>
+                                        </div>
+                                    </div>
+                                    <small class="form-text text-muted">Deponun toplam X ekseni genişliği.</small>
+                                    <span asp-validation-for="Width" class="text-danger text-small"></span>
+                                </div>
+
+                                <div class="col-md-6 form-group">
+                                    <label asp-for="Length" class="control-label font-weight-600"></label>
+                                    <div class="input-group">
+                                        <input asp-for="Length" type="number" step="0.1" min="0.1" class="form-control" required />
+                                        <div class="input-group-append">
+                                            <span class="input-group-text">metre</span>
+                                        </div>
+                                    </div>
+                                    <small class="form-text text-muted">Deponun toplam Y ekseni uzunluğu.</small>
+                                    <span asp-validation-for="Length" class="text-danger text-small"></span>
+                                </div>
+                            </div>
+
+                            <div class="form-group mt-3">
+                                <div class="custom-control custom-checkbox">
+                                    <input asp-for="InitializeDefaultGrid" type="checkbox" class="custom-control-input" id="initDefaultGrid" />
+                                    <label class="custom-control-label font-weight-600" for="initDefaultGrid">
+                                        Varsayılan ızgarayı otomatik üret
+                                    </label>
+                                </div>
+                                <small class="form-text text-muted">İşaretlendiğinde, tüm hücreler koridor (Walkway) ve (0,0) koordinatı tek başlangıç noktası (Depot) olarak otomatik oluşturulur.</small>
+                            </div>
+
+                            <div class="form-group">
+                                <div class="custom-control custom-checkbox">
+                                    <input asp-for="IsActive" type="checkbox" class="custom-control-input" id="isActive" />
+                                    <label class="custom-control-label font-weight-600" for="isActive">
+                                        Depo Aktif
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div class="form-group text-right mb-0 mt-4">
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="fas fa-save mr-1"></i> Depoyu Kaydet
+                                </button>
+                                <a asp-action="Index" class="btn btn-outline-secondary ml-2">İptal</a>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

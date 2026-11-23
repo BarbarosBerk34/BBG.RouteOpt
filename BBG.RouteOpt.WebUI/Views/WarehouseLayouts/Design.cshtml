@@ -1,0 +1,773 @@
+@model BBG.RouteOpt.WebUI.Models.WarehouseLayouts.WarehouseLayoutDesignViewModel
+@using BBG.RouteOpt.Domain.Enums
+@{
+    var layout = Model.Layout;
+    ViewData["Title"] = $"Depo Yerleşimi - {layout.WarehouseCode}";
+}
+
+@section Styles {
+    <style>
+        .layout-grid-container {
+            overflow: auto;
+            max-height: 75vh;
+            background: #f8f9fa;
+            border: 1px solid #e4e6fc;
+            border-radius: 4px;
+            padding: 15px;
+        }
+
+        .layout-table {
+            border-collapse: separate;
+            border-spacing: 3px;
+            margin: 0 auto;
+        }
+
+        .layout-header-cell {
+            font-size: 11px;
+            font-weight: 700;
+            color: #6c757d;
+            text-align: center;
+            min-width: 48px;
+            height: 24px;
+            user-select: none;
+        }
+
+        .grid-cell {
+            width: 52px;
+            height: 52px;
+            min-width: 52px;
+            min-height: 52px;
+            text-align: center;
+            vertical-align: middle;
+            font-size: 11px;
+            font-weight: 600;
+            border-radius: 4px;
+            cursor: pointer;
+            position: relative;
+            user-select: none;
+            transition: all 0.15s ease-in-out;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+        }
+
+        .grid-cell:hover {
+            opacity: 0.85;
+            transform: scale(1.06);
+            z-index: 10;
+        }
+
+        .grid-cell.readonly {
+            cursor: default;
+        }
+        .grid-cell.readonly:hover {
+            transform: none;
+            opacity: 1;
+        }
+
+        /* Hücre Tipi Renkleri */
+        .cell-walkway {
+            background-color: #ffffff;
+            border: 1px solid #ced4da;
+            color: #495057;
+        }
+
+        .cell-storagerack {
+            background-color: #394eea;
+            border: 1px solid #2b3dc7;
+            color: #ffffff;
+        }
+
+        .cell-obstacle {
+            background-color: #fc544b;
+            border: 1px solid #e03e35;
+            color: #ffffff;
+        }
+
+        .cell-depot {
+            background-color: #47c363;
+            border: 2px solid #28a745;
+            color: #ffffff;
+            box-shadow: 0 0 6px rgba(40, 167, 69, 0.5);
+        }
+
+        .cell-packingstation {
+            background-color: #ffa426;
+            border: 1px solid #e58c14;
+            color: #ffffff;
+        }
+
+        .cell-icon {
+            font-size: 14px;
+            display: block;
+            margin-bottom: 2px;
+        }
+
+        .cell-coord {
+            font-size: 9px;
+            opacity: 0.85;
+            display: block;
+        }
+
+        .picking-badge {
+            position: absolute;
+            top: -4px;
+            right: -4px;
+            background: #ffc107;
+            color: #212529;
+            font-size: 9px;
+            padding: 1px 4px;
+            border-radius: 6px;
+            font-weight: bold;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+            z-index: 5;
+        }
+
+        .palette-btn {
+            min-width: 130px;
+            text-align: left;
+            margin-right: 8px;
+            margin-bottom: 8px;
+            border-radius: 4px;
+            font-weight: 600;
+        }
+
+        .palette-btn.active {
+            box-shadow: 0 0 0 3px rgba(103, 119, 239, 0.4);
+            border-color: #6777ef !important;
+        }
+
+        .palette-swatch {
+            display: inline-block;
+            width: 14px;
+            height: 14px;
+            border-radius: 2px;
+            margin-right: 6px;
+            vertical-align: middle;
+        }
+    </style>
+}
+
+<section class="section">
+    <div class="section-header d-flex justify-content-between align-items-center">
+        <h1>Depo Yerleşim Tasarımı: @layout.WarehouseCode</h1>
+        <div class="section-header-breadcrumb">
+            <div class="breadcrumb-item"><a asp-controller="Home" asp-action="Index">Dashboard</a></div>
+            <div class="breadcrumb-item"><a asp-action="Index">Depo Yerleşimleri</a></div>
+            <div class="breadcrumb-item active">@layout.WarehouseCode Haritası</div>
+        </div>
+    </div>
+
+    <div class="section-body">
+        @if (TempData["SuccessMessage"] != null)
+        {
+            <div class="alert alert-success alert-dismissible show fade">
+                <div class="alert-body">
+                    <button class="close" data-dismiss="alert"><span>&times;</span></button>
+                    <i class="fas fa-check-circle mr-2"></i>@TempData["SuccessMessage"]
+                </div>
+            </div>
+        }
+
+        @if (TempData["ErrorMessage"] != null)
+        {
+            <div class="alert alert-danger alert-dismissible show fade">
+                <div class="alert-body">
+                    <button class="close" data-dismiss="alert"><span>&times;</span></button>
+                    <i class="fas fa-exclamation-triangle mr-2"></i>@TempData["ErrorMessage"]
+                </div>
+            </div>
+        }
+
+        <div id="ajaxAlertArea"></div>
+
+        <!-- Kontrol ve Palet Kartı -->
+        <div class="card shadow-sm mb-3">
+            <div class="card-body py-3">
+                <div class="row align-items-center">
+                    <div class="col-12 col-xl-8 mb-2 mb-xl-0">
+                        <div class="d-flex flex-wrap align-items-center">
+                            <span class="font-weight-600 mr-3 text-muted">Hücre Fırçası:</span>
+                            @if (Model.CanManage)
+                            {
+                                <button type="button" class="btn btn-outline-secondary palette-btn active" data-celltype="@((int)WarehouseCellType.Walkway)" id="btn-brush-1">
+                                    <span class="palette-swatch" style="background:#ffffff; border:1px solid #ced4da;"></span> Koridor
+                                </button>
+                                <button type="button" class="btn btn-outline-primary palette-btn" data-celltype="@((int)WarehouseCellType.StorageRack)" id="btn-brush-2">
+                                    <span class="palette-swatch" style="background:#394eea;"></span> Raf (Storage)
+                                </button>
+                                <button type="button" class="btn btn-outline-danger palette-btn" data-celltype="@((int)WarehouseCellType.Obstacle)" id="btn-brush-3">
+                                    <span class="palette-swatch" style="background:#fc544b;"></span> Engel (Wall)
+                                </button>
+                                <button type="button" class="btn btn-outline-success palette-btn" data-celltype="@((int)WarehouseCellType.Depot)" id="btn-brush-4">
+                                    <span class="palette-swatch" style="background:#47c363;"></span> Depot (Tek)
+                                </button>
+                                <button type="button" class="btn btn-outline-warning palette-btn" data-celltype="@((int)WarehouseCellType.PackingStation)" id="btn-brush-5">
+                                    <span class="palette-swatch" style="background:#ffa426;"></span> Paketleme
+                                </button>
+                                <div class="border-left pl-2 ml-2 d-inline-block">
+                                    <button type="button" class="btn btn-outline-info palette-btn" id="btn-mode-inspect" title="Hücreyi seçerek toplama noktası ve ürün detaylarını incele">
+                                        <i class="fas fa-search-plus mr-1"></i> Hücreyi İncele
+                                    </button>
+                                </div>
+                            }
+                            else
+                            {
+                                <div class="badge badge-light border p-2">
+                                    <i class="fas fa-lock mr-1"></i> Salt Okunur İnceleme Modu
+                                </div>
+                            }
+                        </div>
+                    </div>
+                    <div class="col-12 col-xl-4 text-xl-right">
+                        @if (Model.CanManage)
+                        {
+                            <button type="button" class="btn btn-primary mr-1" id="btnSaveLayout">
+                                <i class="fas fa-save mr-1"></i> Yerleşimi Kaydet
+                            </button>
+                            <button type="button" class="btn btn-outline-warning mr-1" data-toggle="modal" data-target="#resetModal" title="Izgarayı Varsayılana Sıfırla">
+                                <i class="fas fa-undo mr-1"></i> Sıfırla
+                            </button>
+                        }
+                        <a asp-controller="Warehouses" asp-action="Details" asp-route-id="@layout.WarehouseId" class="btn btn-outline-secondary">
+                            <i class="fas fa-arrow-left mr-1"></i> Depo Detayı
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Canlı İstatistik ve Doğrulama Barı -->
+        <div class="card shadow-sm mb-3">
+            <div class="card-body py-2">
+                <div class="row text-center">
+                    <div class="col-6 col-md-2 border-right py-1">
+                        <small class="text-muted d-block">Matris Boyutu</small>
+                        <span class="font-weight-600">@layout.RowCount x @layout.ColumnCount</span>
+                    </div>
+                    <div class="col-6 col-md-2 border-right py-1">
+                        <small class="text-muted d-block">Başlangıç (Depot)</small>
+                        <span id="statDepotBadge" class="badge @(layout.DepotCount == 1 ? "badge-success" : "badge-danger")">
+                            <span id="statDepotCount">@layout.DepotCount</span> / 1
+                        </span>
+                    </div>
+                    <div class="col-6 col-md-2 border-right py-1">
+                        <small class="text-muted d-block">Depolama Rafı</small>
+                        <span class="font-weight-bold text-primary" id="statRackCount">@layout.StorageRackCount</span>
+                    </div>
+                    <div class="col-6 col-md-2 border-right py-1">
+                        <small class="text-muted d-block">Koridor</small>
+                        <span class="font-weight-bold text-secondary" id="statWalkwayCount">@layout.WalkwayCount</span>
+                    </div>
+                    <div class="col-6 col-md-2 border-right py-1">
+                        <small class="text-muted d-block">Engel / Kolon</small>
+                        <span class="font-weight-bold text-danger" id="statObstacleCount">@layout.ObstacleCount</span>
+                    </div>
+                    <div class="col-6 col-md-2 py-1">
+                        <small class="text-muted d-block">Paketleme İst.</small>
+                        <span class="font-weight-bold text-warning" id="statPackingCount">@layout.PackingStationCount</span>
+                    </div>
+                </div>
+
+                <div id="validationWarning" class="alert alert-danger p-2 text-small mb-0 mt-2 @(layout.IsValid ? "d-none" : "")">
+                    <i class="fas fa-exclamation-triangle mr-1"></i>
+                    <span id="validationWarningText">
+                        @(layout.ValidationErrors.FirstOrDefault() ?? "Depo yerleşiminde tam olarak bir Depot (Başlangıç/Bitiş) bulunmalıdır.")
+                    </span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 2D Izgara Haritası -->
+        <div class="card shadow-sm">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h4>2D Hücre Haritası (@layout.WarehouseName)</h4>
+                <div class="text-small text-muted">
+                    Hücre Boyutu: @layout.CellWidth.ToString("F2") m x @layout.CellLength.ToString("F2") m
+                </div>
+            </div>
+            <div class="card-body p-2">
+                <div class="layout-grid-container">
+                    @{
+                        // Var olan hücreleri lookup yap
+                        var cellLookup = layout.Cells.ToDictionary(c => (c.Row, c.Column));
+                    }
+
+                    <table class="layout-table" id="layoutGridTable">
+                        <thead>
+                            <tr>
+                                <th class="layout-header-cell">R \ C</th>
+                                @for (int c = 0; c < layout.ColumnCount; c++)
+                                {
+                                    <th class="layout-header-cell">@c</th>
+                                }
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @for (int r = 0; r < layout.RowCount; r++)
+                            {
+                                <tr>
+                                    <th class="layout-header-cell">@r</th>
+                                    @for (int c = 0; c < layout.ColumnCount; c++)
+                                    {
+                                        cellLookup.TryGetValue((r, c), out var cell);
+                                        var cellType = cell?.CellType ?? WarehouseCellType.Walkway;
+                                        var pickingCount = cell?.PickingLocationCount ?? 0;
+                                        var hasPicking = pickingCount > 0;
+
+                                        string cellClass = cellType switch
+                                        {
+                                            WarehouseCellType.Walkway => "cell-walkway",
+                                            WarehouseCellType.StorageRack => "cell-storagerack",
+                                            WarehouseCellType.Obstacle => "cell-obstacle",
+                                            WarehouseCellType.Depot => "cell-depot",
+                                            WarehouseCellType.PackingStation => "cell-packingstation",
+                                            _ => "cell-walkway"
+                                        };
+
+                                        string cellIcon = cellType switch
+                                        {
+                                            WarehouseCellType.Walkway => "fa-shoe-prints text-muted",
+                                            WarehouseCellType.StorageRack => "fa-boxes",
+                                            WarehouseCellType.Obstacle => "fa-ban",
+                                            WarehouseCellType.Depot => "fa-flag",
+                                            WarehouseCellType.PackingStation => "fa-box-open",
+                                            _ => ""
+                                        };
+
+                                        <td class="grid-cell @cellClass @(!Model.CanManage ? "readonly" : "")"
+                                            data-row="@r"
+                                            data-col="@c"
+                                            data-cellid="@(cell?.Id.ToString() ?? "")"
+                                            data-celltype="@((int)cellType)"
+                                            data-celltypename="@WarehouseCellDto.GetCellTypeDisplayName(cellType)"
+                                            data-haspicking="@(hasPicking ? "true" : "false")"
+                                            data-pickingcount="@pickingCount"
+                                            title="(@r, @c) - @WarehouseCellDto.GetCellTypeDisplayName(cellType) @(hasPicking ? $"({pickingCount} toplama noktası)" : "")">
+
+                                            @if (hasPicking)
+                                            {
+                                                <span class="picking-badge" title="@pickingCount Adres">
+                                                    <i class="fas fa-lock mr-1"></i>@pickingCount
+                                                </span>
+                                            }
+
+                                            <i class="fas @cellIcon cell-icon"></i>
+                                            <span class="cell-coord">@r,@c</span>
+                                        </td>
+                                    }
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@if (Model.CanManage)
+{
+    <!-- Sıfırlama Onay Modalı -->
+    <div class="modal fade" id="resetModal" tabindex="-1" role="dialog" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title text-warning">
+                        <i class="fas fa-undo mr-2"></i> Yerleşimi Varsayılana Sıfırla
+                    </h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Kapat">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <p>Bu deponun ızgara yerleşimini varsayılana sıfırlamak istediğinize emin misiniz?</p>
+                    <div class="alert alert-info text-small mb-0">
+                        Bu işlem; (0,0) koordinatını tek <strong>Depot</strong>, diğer tüm hücreleri <strong>Koridor</strong> yapacaktır. Üzerinde aktif toplama noktası bulunan raflar korunur.
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">İptal</button>
+                    <form asp-action="ResetDefault" method="post">
+                        @Html.AntiForgeryToken()
+                        <input type="hidden" name="warehouseId" value="@layout.WarehouseId" />
+                        <button type="submit" class="btn btn-warning">
+                            <i class="fas fa-undo mr-1"></i> Evet, Sıfırla
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+
+<!-- Hücre Detay ve Toplama Noktaları Modalı (Stitch & Layout Entegrasyonu) -->
+<div class="modal fade" id="cellInspectorModal" tabindex="-1" role="dialog" aria-labelledby="cellInspectorModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="cellInspectorModalLabel">
+                    <i class="fas fa-search-location mr-2 text-primary"></i>Hücre İnceleme: <span id="inspectorCoordBadge" class="badge badge-info">R:0, C:0</span>
+                </h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="d-flex justify-content-between align-items-center mb-3 p-3 bg-light rounded">
+                    <div>
+                        <span class="text-muted mr-2">Hücre Tipi:</span>
+                        <span id="inspectorCellTypeBadge" class="badge badge-primary font-weight-bold">Depolama Rafı</span>
+                    </div>
+                    <div id="inspectorAddPickingArea" class="d-none">
+                        <a id="inspectorAddPickingLink" href="#" class="btn btn-sm btn-primary">
+                            <i class="fas fa-plus-circle mr-1"></i> Bu Hücreye Yeni Toplama Noktası Ekle
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Uyarı Alanı: Raf Değilse -->
+                <div id="inspectorNonRackAlert" class="alert alert-warning d-none">
+                    <div class="d-flex">
+                        <i class="fas fa-ban fa-2x mr-3 text-warning"></i>
+                        <div>
+                            <strong>Toplama Noktası Bağlanamaz!</strong>
+                            <p class="mb-0 text-small">
+                                İş kuralları gereği (<strong>PL-02</strong>) toplama noktaları yalnızca <strong>Depolama Rafı (StorageRack)</strong> hücrelerine bağlanabilir.
+                                Koridor, Engel, Depot ve Paketleme İstasyonlarına toplama noktası veya ürün atanamaz.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Toplama Noktaları Listesi (Raf ise) -->
+                <div id="inspectorRackContent">
+                    <h6 class="font-weight-bold text-dark mb-2">
+                        <i class="fas fa-map-marker-alt mr-1 text-primary"></i> Bağlı Toplama Noktaları (<span id="inspectorLocationCount">0</span>)
+                    </h6>
+                    <div id="inspectorLocationsLoading" class="text-center py-4">
+                        <i class="fas fa-spinner fa-spin fa-2x text-primary"></i>
+                        <p class="text-muted text-small mt-2">Toplama noktaları yükleniyor...</p>
+                    </div>
+                    <div id="inspectorLocationsEmpty" class="alert alert-light border text-center py-4 d-none">
+                        <i class="fas fa-box-open fa-2x text-secondary mb-2 d-block"></i>
+                        Bu raf hücresine henüz herhangi bir toplama noktası atanmamıştır.
+                    </div>
+                    <div class="table-responsive d-none" id="inspectorLocationsTableWrapper">
+                        <table class="table table-sm table-striped table-hover mb-0">
+                            <thead class="thead-light">
+                                <tr>
+                                    <th>Adres Kodu</th>
+                                    <th>Fiziki Yer (K/R/G/P)</th>
+                                    <th>Cephe</th>
+                                    <th class="text-center">Durum</th>
+                                    <th class="text-center">Bağlı Ürün</th>
+                                    <th class="text-right">İşlemler</th>
+                                </tr>
+                            </thead>
+                            <tbody id="inspectorLocationsTableBody">
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer bg-whitesmoke">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Kapat</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<form id="antiforgeryForm">
+    @Html.AntiForgeryToken()
+</form>
+
+@section Scripts {
+    <script>
+        $(function () {
+            const canManage = @(Model.CanManage ? "true" : "false");
+            const warehouseId = "@layout.WarehouseId";
+            let activeBrushType = 1; // Varsayılan: Walkway (1)
+            let isInspectMode = false;
+
+            // Fırça Seçimi
+            $(".palette-btn[data-celltype]").on("click", function () {
+                $(".palette-btn").removeClass("active");
+                $(this).addClass("active");
+                activeBrushType = parseInt($(this).data("celltype"));
+                isInspectMode = false;
+            });
+
+            // İnceleme Modu Butonu
+            $("#btn-mode-inspect").on("click", function () {
+                $(".palette-btn").removeClass("active");
+                $(this).addClass("active");
+                isInspectMode = true;
+            });
+
+            // Hücre Detay İnceleme (Stitch & Layout Entegrasyonu)
+            function openCellInspector($cell) {
+                const row = parseInt($cell.data("row"));
+                const col = parseInt($cell.data("col"));
+                const cellType = parseInt($cell.attr("data-celltype"));
+                const cellTypeName = $cell.attr("data-celltypename") || "Bilinmiyor";
+                const cellId = $cell.data("cellid");
+
+                $("#inspectorCoordBadge").text(`R:${row}, C:${col}`);
+                $("#inspectorCellTypeBadge").text(cellTypeName);
+
+                if (cellType === 2) { // StorageRack
+                    $("#inspectorNonRackAlert").addClass("d-none");
+                    $("#inspectorRackContent").removeClass("d-none");
+                    $("#inspectorAddPickingArea").removeClass("d-none");
+                    $("#inspectorAddPickingLink").attr("href", `@Url.Action("Create", "PickingLocations")?warehouseId=${warehouseId}&cellId=${cellId || ''}`);
+
+                    $("#inspectorLocationsLoading").removeClass("d-none");
+                    $("#inspectorLocationsEmpty").addClass("d-none");
+                    $("#inspectorLocationsTableWrapper").addClass("d-none");
+                    $("#inspectorLocationsTableBody").empty();
+
+                    $.getJSON('@Url.Action("GetCellLocations", "PickingLocations")', { warehouseId: warehouseId, row: row, col: col })
+                        .done(function (data) {
+                            $("#inspectorLocationsLoading").addClass("d-none");
+                            $("#inspectorLocationCount").text(data ? data.length : 0);
+                            if (!data || data.length === 0) {
+                                $("#inspectorLocationsEmpty").removeClass("d-none");
+                            } else {
+                                $("#inspectorLocationsTableWrapper").removeClass("d-none");
+                                $.each(data, function (i, loc) {
+                                    const aisleText = `${loc.aisle || '-'} / ${loc.rack || '-'} / ${loc.shelf || '-'}`;
+                                    const statusBadge = loc.isActive
+                                        ? '<span class="badge badge-success"><i class="fas fa-check mr-1"></i>Aktif</span>'
+                                        : '<span class="badge badge-danger"><i class="fas fa-times mr-1"></i>Pasif</span>';
+                                    const prodLink = loc.productCount > 0
+                                        ? `<a href="@Url.Action("Index", "Products")?locationId=${loc.id}" class="badge badge-primary"><i class="fas fa-box mr-1"></i>${loc.productCount} Ürün</a>`
+                                        : '<span class="badge badge-secondary">0 Ürün</span>';
+
+                                    const rowHtml = `
+                                        <tr>
+                                            <td class="font-weight-bold"><code>${loc.code}</code></td>
+                                            <td>${aisleText}</td>
+                                            <td>${loc.side}</td>
+                                            <td class="text-center">${statusBadge}</td>
+                                            <td class="text-center">${prodLink}</td>
+                                            <td class="text-right">
+                                                <a href="@Url.Action("Details", "PickingLocations")/${loc.id}" class="btn btn-sm btn-outline-info" title="Detay">
+                                                    <i class="fas fa-eye"></i>
+                                                </a>
+                                                <a href="@Url.Action("Edit", "PickingLocations")/${loc.id}" class="btn btn-sm btn-outline-warning ml-1" title="Düzenle">
+                                                    <i class="fas fa-edit"></i>
+                                                </a>
+                                            </td>
+                                        </tr>`;
+                                    $("#inspectorLocationsTableBody").append(rowHtml);
+                                });
+                            }
+                        })
+                        .fail(function () {
+                            $("#inspectorLocationsLoading").addClass("d-none");
+                            $("#inspectorLocationsEmpty").removeClass("d-none").text("Toplama noktaları yüklenirken hata oluştu.");
+                        });
+                } else {
+                    $("#inspectorNonRackAlert").removeClass("d-none");
+                    $("#inspectorRackContent").addClass("d-none");
+                    $("#inspectorAddPickingArea").addClass("d-none");
+                }
+
+                $("#cellInspectorModal").modal("show");
+            }
+
+            // Hücre İkon ve Stil Eşleştiricisi
+            function getCellVisuals(cellType) {
+                switch (cellType) {
+                    case 1: // Walkway
+                        return { className: "cell-walkway", icon: "fa-shoe-prints text-muted", name: "Koridor" };
+                    case 2: // StorageRack
+                        return { className: "cell-storagerack", icon: "fa-boxes", name: "Depolama Rafı" };
+                    case 3: // Obstacle
+                        return { className: "cell-obstacle", icon: "fa-ban", name: "Engel" };
+                    case 4: // Depot
+                        return { className: "cell-depot", icon: "fa-flag", name: "Depot (Başlangıç/Bitiş)" };
+                    case 5: // PackingStation
+                        return { className: "cell-packingstation", icon: "fa-box-open", name: "Paketleme İstasyonu" };
+                    default:
+                        return { className: "cell-walkway", icon: "fa-shoe-prints text-muted", name: "Koridor" };
+                }
+            }
+
+            // Canlı Sayaçları ve Doğrulamaları Güncelle
+            function updateLiveStats() {
+                let walkwayCount = 0;
+                let rackCount = 0;
+                let obstacleCount = 0;
+                let depotCount = 0;
+                let packingCount = 0;
+
+                $(".grid-cell").each(function () {
+                    const type = parseInt($(this).attr("data-celltype"));
+                    if (type === 1) walkwayCount++;
+                    else if (type === 2) rackCount++;
+                    else if (type === 3) obstacleCount++;
+                    else if (type === 4) depotCount++;
+                    else if (type === 5) packingCount++;
+                });
+
+                $("#statWalkwayCount").text(walkwayCount);
+                $("#statRackCount").text(rackCount);
+                $("#statObstacleCount").text(obstacleCount);
+                $("#statDepotCount").text(depotCount);
+                $("#statPackingCount").text(packingCount);
+
+                if (depotCount === 1) {
+                    $("#statDepotBadge").removeClass("badge-danger").addClass("badge-success");
+                    $("#validationWarning").addClass("d-none");
+                } else {
+                    $("#statDepotBadge").removeClass("badge-success").addClass("badge-danger");
+                    $("#validationWarningText").text("Depo yerleşiminde tam olarak bir (1) adet başlangıç noktası (Depot) bulunmalıdır. Mevcut: " + depotCount);
+                    $("#validationWarning").removeClass("d-none");
+                }
+            }
+
+            // Hücre Tıklama İşlemi
+            if (canManage) {
+                let isMouseDown = false;
+
+                $(document).on("mousedown", function () {
+                    isMouseDown = true;
+                }).on("mouseup", function () {
+                    isMouseDown = false;
+                });
+
+                function applyBrushToCell($cell) {
+                    const row = $cell.data("row");
+                    const col = $cell.data("col");
+                    const hasPicking = $cell.attr("data-haspicking") === "true";
+                    const currentType = parseInt($cell.attr("data-celltype"));
+
+                    // Kural: Toplama noktası olan hücre sadece StorageRack olabilir
+                    if (hasPicking && activeBrushType !== 2) {
+                        showAlert("danger", `(${row}, ${col}) hücresinde aktif toplama noktası tanımlıdır. Bu hücre Raf (StorageRack) dışında bir tipe dönüştürülemez!`);
+                        return;
+                    }
+
+                    // Kural: Eğer fırça Depot ise ve başka bir yerde Depot varsa, o Depot'u Walkway yap (otomatik tekil depot kolaylığı)
+                    if (activeBrushType === 4 && currentType !== 4) {
+                        $(".grid-cell[data-celltype='4']").each(function () {
+                            const $oldDepot = $(this);
+                            const oldHasPicking = $oldDepot.attr("data-haspicking") === "true";
+                            const fallbackType = oldHasPicking ? 2 : 1;
+                            const fallbackVisual = getCellVisuals(fallbackType);
+
+                            $oldDepot.removeClass("cell-walkway cell-storagerack cell-obstacle cell-depot cell-packingstation")
+                                     .addClass(fallbackVisual.className)
+                                     .attr("data-celltype", fallbackType);
+                            $oldDepot.find(".cell-icon").attr("class", `fas ${fallbackVisual.icon} cell-icon`);
+                        });
+                    }
+
+                    const visuals = getCellVisuals(activeBrushType);
+                    $cell.removeClass("cell-walkway cell-storagerack cell-obstacle cell-depot cell-packingstation")
+                         .addClass(visuals.className)
+                         .attr("data-celltype", activeBrushType);
+                    $cell.find(".cell-icon").attr("class", `fas ${visuals.icon} cell-icon`);
+
+                    const pickingCount = $cell.data("pickingcount");
+                    $cell.attr("title", `(${row}, ${col}) - ${visuals.name} ${hasPicking ? `(${pickingCount} toplama noktası)` : ""}`);
+
+                    updateLiveStats();
+                }
+
+                $(".grid-cell").on("click", function () {
+                    if (isInspectMode) {
+                        openCellInspector($(this));
+                    } else {
+                        applyBrushToCell($(this));
+                    }
+                });
+
+                $(".grid-cell").on("mouseenter", function () {
+                    if (isMouseDown && activeBrushType !== 4 && !isInspectMode) {
+                        applyBrushToCell($(this));
+                    }
+                });
+            } else {
+                $(".grid-cell").on("click", function () {
+                    openCellInspector($(this));
+                });
+            }
+
+            $(".grid-cell").on("dblclick", function () {
+                openCellInspector($(this));
+            });
+
+            function showAlert(type, message) {
+                const html = `
+                    <div class="alert alert-${type} alert-dismissible show fade">
+                        <div class="alert-body">
+                            <button class="close" data-dismiss="alert"><span>&times;</span></button>
+                            <i class="fas ${type === 'success' ? 'fa-check-circle' : 'fa-exclamation-triangle'} mr-2"></i>
+                            ${message}
+                        </div>
+                    </div>`;
+                $("#ajaxAlertArea").html(html);
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+
+            // Yerleşimi Kaydet (AJAX POST)
+            $("#btnSaveLayout").on("click", function () {
+                const cells = [];
+                let depotCount = 0;
+
+                $(".grid-cell").each(function () {
+                    const row = parseInt($(this).data("row"));
+                    const col = parseInt($(this).data("col"));
+                    const cellType = parseInt($(this).attr("data-celltype"));
+
+                    if (cellType === 4) depotCount++;
+
+                    cells.push({
+                        row: row,
+                        column: col,
+                        cellType: cellType
+                    });
+                });
+
+                if (depotCount !== 1) {
+                    showAlert("danger", `Depo yerleşiminde tam olarak bir (1) adet Depot bulunmalıdır. Şu anki sayı: ${depotCount}. Lütfen düzenleyiniz.`);
+                    return;
+                }
+
+                const token = $('input[name="__RequestVerificationToken"]', '#antigalleryForm, #antiforgeryForm').val();
+                const $btn = $(this);
+                $btn.prop("disabled", true).html('<i class="fas fa-spinner fa-spin mr-1"></i> Kaydediliyor...');
+
+                $.ajax({
+                    url: '@Url.Action("Save", "WarehouseLayouts")',
+                    type: 'POST',
+                    contentType: 'application/json',
+                    headers: {
+                        'RequestVerificationToken': token
+                    },
+                    data: JSON.stringify({
+                        warehouseId: warehouseId,
+                        cells: cells
+                    }),
+                    success: function (response) {
+                        $btn.prop("disabled", false).html('<i class="fas fa-save mr-1"></i> Yerleşimi Kaydet');
+                        if (response.success) {
+                            showAlert("success", response.message);
+                        } else {
+                            let msg = response.message || "Kaydetme sırasında bir hata oluştu.";
+                            if (response.errors && response.errors.length > 0) {
+                                msg += "<ul class='mb-0 mt-1 pl-3'>" + response.errors.map(e => `<li>${e}</li>`).join("") + "</ul>";
+                            }
+                            showAlert("danger", msg);
+                        }
+                    },
+                    error: function (xhr) {
+                        $btn.prop("disabled", false).html('<i class="fas fa-save mr-1"></i> Yerleşimi Kaydet');
+                        showAlert("danger", "Sunucu ile iletişim kurulurken bir hata meydana geldi (" + xhr.status + ").");
+                    }
+                });
+            });
+        });
+    </script>
+}

@@ -1,0 +1,885 @@
+<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0" name="viewport"><meta content="web_dashboard" name="shell-type"><link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"><style>@layer base { html, body { margin: 0; padding: 0; } body { overscroll-behavior: none; } main > :first-child { margin-top: 0 !important; } main > :last-child { margin-bottom: 0 !important; } } ::-webkit-scrollbar { display: none; }</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "secondary": "#00668a", "error": "#ba1a1a", "surface-dim": "#d2dbe4", "surface-container-lowest": "#ffffff", "secondary-fixed": "#c4e7ff", "primary-fixed": "#dfe0ff", "secondary-fixed-dim": "#7cd0ff", "tertiary-fixed": "#81fc94", "surface-container-high": "#e0e9f2", "surface-container": "#e6eff8", "on-surface": "#141d23", "tertiary-container": "#008736", "error-container": "#ffdad6", "outline-variant": "#c6c5d6", "surface-bright": "#f6faff", "on-background": "#141d23", "on-secondary-fixed-variant": "#004c69", "surface-container-low": "#ecf5fe", "primary-fixed-dim": "#bcc2ff", "primary": "#3f4fc6", "tertiary": "#006b29", "on-tertiary-fixed": "#002108", "surface-variant": "#dbe4ed", "surface": "#f6faff", "tertiary-fixed-dim": "#64df7b", "secondary-container": "#49c4ff", "inverse-primary": "#bcc2ff", "surface-tint": "#4151c8", "on-primary-fixed": "#000b62", "on-tertiary-container": "#f7fff2", "inverse-on-surface": "#e9f2fb", "on-error": "#ffffff", "on-primary": "#ffffff", "background": "#f6faff", "on-secondary-container": "#004f6d", "on-surface-variant": "#454653", "on-primary-container": "#fffbff", "on-secondary": "#ffffff", "outline": "#757685", "on-error-container": "#93000a", "on-primary-fixed-variant": "#2637b0", "surface-container-highest": "#dbe4ed", "inverse-surface": "#293138", "on-tertiary": "#ffffff", "on-secondary-fixed": "#001e2c", "on-tertiary-fixed-variant": "#00531e", "primary-container": "#5969e0" }, "borderRadius": { "DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem" }, "spacing": { "space-md": "1rem", "space-sm": "0.5rem", "space-xs": "0.25rem", "gutter-mobile": "0.75rem", "space-lg": "1.5rem", "gutter": "1.5rem", "space-xl": "2rem", "margin": "1.875rem", "margin-mobile": "1rem" }, "fontFamily": { "headline-xl": [ "Nunito Sans" ], "body-lg": [ "Nunito Sans" ], "headline-sm": [ "Nunito Sans" ], "headline-lg": [ "Nunito Sans" ], "label-sm": [ "Nunito Sans" ], "label-md": [ "Nunito Sans" ], "headline-md": [ "Nunito Sans" ], "body-md": [ "Nunito Sans" ], "label-lg": [ "Nunito Sans" ], "body-sm": [ "Nunito Sans" ] }, "fontSize": { "headline-xl": [ "30px", { "lineHeight": "38px", "fontWeight": "700" } ], "body-lg": [ "15px", { "lineHeight": "24px", "fontWeight": "400" } ], "headline-sm": [ "16px", { "lineHeight": "24px", "fontWeight": "600" } ], "headline-lg": [ "24px", { "lineHeight": "32px", "fontWeight": "700" } ], "label-sm": [ "10px", { "lineHeight": "14px", "letterSpacing": "0.5px", "fontWeight": "700" } ], "label-md": [ "12px", { "lineHeight": "16px", "letterSpacing": "0.3px", "fontWeight": "600" } ], "headline-md": [ "20px", { "lineHeight": "28px", "fontWeight": "600" } ], "body-md": [ "13px", { "lineHeight": "20px", "fontWeight": "400" } ], "label-lg": [ "14px", { "lineHeight": "20px", "fontWeight": "600" } ], "body-sm": [ "12px", { "lineHeight": "18px", "fontWeight": "400" } ] } } } };</script></head><body class="bg-surface font-body-md text-on-surface antialiased"><aside class="fixed left-0 top-0 h-full w-64 bg-surface-container-lowest shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-50 flex flex-col justify-between select-none"><div class="flex flex-col"><div class="h-16 px-space-md flex items-center justify-center bg-surface-container-lowest shadow-[0_1px_4px_rgba(0,0,0,0.02)]"><div class="flex items-center gap-space-sm"><div class="w-9 h-9 rounded-xl bg-primary flex items-center justify-center shadow-[0_2px_6px_rgba(63,79,198,0.25)]"><span class="material-symbols-outlined text-on-primary text-[20px]">hub</span></div><span class="font-headline-sm text-headline-sm text-primary tracking-tight font-bold leading-tight">RouteOpt</span></div></div><div class="overflow-y-auto max-h-[calc(100vh-80px)] py-space-sm px-space-sm"><nav data-active-classes="bg-primary-container text-on-primary-container font-bold shadow-sm"><div class="px-space-sm pt-space-sm pb-space-xs font-label-sm text-label-sm text-outline tracking-wider uppercase">GENEL BAKIŞ</div><a class="flex items-center px-space-sm py-2 rounded-lg font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all mb-0.5" data-path="dashboard" href="#">Dashboard</a><div class="px-space-sm pt-space-md pb-space-xs font-label-sm text-label-sm text-outline tracking-wider uppercase">DEPO VE SİPARİŞ</div><a class="flex items-center px-space-sm py-2 rounded-lg font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all mb-0.5" data-path="depolar" href="#">Depolar</a><a class="flex items-center px-space-sm py-2 rounded-lg font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all mb-0.5" data-path="urunler-ve-toplama-noktalari" href="#">Ürünler ve Toplama Noktaları</a><a class="flex items-center px-space-sm py-2 rounded-lg font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all mb-0.5" data-path="siparis-yonetimi" href="#">Sipariş Yönetimi</a><div class="px-space-sm pt-space-md pb-space-xs font-label-sm text-label-sm text-outline tracking-wider uppercase">OPTİMİZASYON</div><a class="flex items-center px-space-sm py-2 rounded-lg font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all mb-0.5" data-path="rota-optimizasyonu" href="#">Rota Optimizasyonu</a><a class="flex items-center px-space-sm py-2 rounded-lg font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all mb-0.5" data-path="optimizasyon-gecmisi" href="#">Optimizasyon Geçmişi</a><div class="px-space-sm pt-space-md pb-space-xs font-label-sm text-label-sm text-outline tracking-wider uppercase">DENEYSEL ANALİZ</div><a class="flex items-center px-space-sm py-2 rounded-lg font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all mb-0.5" data-path="deney-senaryolari" href="#">Deney Senaryoları</a><a class="flex items-center px-space-sm py-2 rounded-lg font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all mb-0.5" data-path="deney-sonuclari" href="#">Deney Sonuçları</a><div class="px-space-sm pt-space-md pb-space-xs font-label-sm text-label-sm text-outline tracking-wider uppercase">YÖNETİM</div><a class="flex items-center px-space-sm py-2 rounded-lg font-label-lg text-label-lg bg-primary-container text-on-primary-container font-bold shadow-sm transition-all mb-0.5" data-path="kullanici-yonetimi" href="#">Kullanıcı Yönetimi</a><a class="flex items-center px-space-sm py-2 rounded-lg font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all mb-0.5" data-path="rol-ve-yetki-yonetimi" href="#">Rol ve Yetki Yönetimi</a></nav></div></div></aside><div class="pl-64 flex flex-col min-h-screen"><header class="fixed top-0 left-64 right-0 h-16 bg-surface-container-lowest/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-40 flex items-center justify-between px-space-lg"><div class="flex items-center gap-space-md flex-1 max-w-xl"><div class="relative w-full"><span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-[19px]">search</span><input class="w-full h-10 pl-10 pr-4 rounded-lg bg-surface-container-low text-on-surface placeholder:text-outline text-body-md font-body-md border-0 focus:outline-none focus:ring-2 focus:ring-primary/20 transition-all" placeholder="Sistem genelinde ara... [Ctrl+K]" type="text"></div></div><div class="flex items-center gap-space-md"><div class="hidden md:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-label-sm font-label-sm bg-tertiary-fixed/30 text-tertiary font-semibold border border-tertiary/20"><span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span><span>Yetki: Tam Yetkili Yönetim (Sistem Yöneticisi)</span></div><div class="flex items-center gap-space-xs"><button class="w-9 h-9 rounded-lg flex items-center justify-center text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" title="Tam Ekran" type="button"><span class="material-symbols-outlined text-[20px]">fullscreen</span></button><button class="relative w-9 h-9 rounded-lg flex items-center justify-center text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" title="Bildirimler" type="button"><span class="material-symbols-outlined text-[20px]">notifications</span></button></div><div class="h-7 w-[1px] bg-surface-container-highest"></div><div class="flex items-center gap-space-sm pl-space-xs cursor-pointer group"><div class="w-9 h-9 rounded-full bg-primary flex items-center justify-center shadow-sm shrink-0"><span class="font-label-md text-label-md text-on-primary font-bold">BG</span></div><div class="hidden xl:flex flex-col text-left"><span class="font-label-lg text-label-lg text-on-surface font-semibold group-hover:text-primary transition-colors leading-tight">Berk Gelenbe</span><span class="font-label-sm text-[11px] text-on-surface-variant font-normal leading-snug">Sistem Yöneticisi</span></div></div></div></header><main class="flex-1 pt-16 w-full px-space-lg py-space-lg bg-surface"><div class="flex flex-col w-full">
+<!-- Breadcrumbs & Dynamic Operational Header -->
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-space-md mb-space-lg">
+<div class="flex flex-col">
+<nav aria-label="Breadcrumb" class="flex items-center gap-space-xs text-body-sm font-body-sm text-outline mb-1.5">
+<span class="hover:text-primary transition-colors cursor-pointer">Yönetim</span>
+<span class="text-outline-variant text-[11px] font-bold">/</span>
+<span class="text-on-surface font-semibold">Kullanıcı Yönetimi</span>
+</nav>
+<h1 class="text-headline-lg font-headline-lg text-on-surface tracking-tight">Kullanıcı Yönetimi</h1>
+<p class="text-body-md font-body-md text-on-surface-variant mt-0.5">
+Sistem kullanıcılarını, rollerini ve hesap durumlarını yönetin.
+</p>
+</div>
+<!-- Header Actions -->
+<div class="flex items-center gap-space-sm shrink-0">
+<a class="inline-flex items-center gap-1.5 px-space-md py-2 rounded-lg bg-surface-container-lowest text-on-surface hover:bg-surface-container-high transition-colors shadow-sm font-label-lg text-label-lg group" data-path="rol-ve-yetki-yonetimi" href="#">
+<span class="material-symbols-outlined text-[18px] text-primary group-hover:scale-105 transition-transform">admin_panel_settings</span>
+<span>Rol ve Yetki Yönetimine Git</span>
+<span class="material-symbols-outlined text-[16px] text-outline group-hover:translate-x-0.5 transition-transform">arrow_forward</span>
+</a>
+<button class="inline-flex items-center gap-1.5 px-space-md py-2 rounded-lg bg-primary text-on-primary hover:bg-primary-container shadow-sm font-label-lg text-label-lg transition-all active:scale-[0.98]" id="btn-open-create-modal" type="button">
+<span class="material-symbols-outlined text-[18px]">person_add</span>
+<span>+ Yeni Kullanıcı Davet Et</span>
+</button>
+</div>
+</div>
+<!-- Four Summary Metric Cards (Derived strictly from the 3 established users) -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-space-md mb-space-lg"><!-- Card 1: Toplam Kullanıcı -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex items-center justify-between transition-transform hover:-translate-y-0.5 duration-200">
+<div class="flex flex-col">
+<span class="text-label-md font-label-md text-outline tracking-wider uppercase">TOPLAM KULLANICI</span>
+<div class="flex items-baseline gap-2 mt-1">
+<span class="text-headline-xl font-headline-xl text-on-surface" id="kpi-total">7</span>
+<span class="text-body-sm font-body-sm text-on-surface-variant">Kayıtlı Hesap</span>
+</div>
+<span class="text-body-sm font-body-sm text-outline mt-0.5">Sistemde kayıtlı kullanıcı</span>
+</div>
+<div class="w-12 h-12 rounded-xl bg-surface-container-low flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-primary text-[26px]">group</span>
+</div>
+</div>
+<!-- Card 2: Aktif Kullanıcı -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex items-center justify-between transition-transform hover:-translate-y-0.5 duration-200">
+<div class="flex flex-col">
+<span class="text-label-md font-label-md text-outline tracking-wider uppercase">AKTİF KULLANICI</span>
+<div class="flex items-baseline gap-2 mt-1">
+<span class="text-headline-xl font-headline-xl text-on-surface" id="kpi-active">6</span>
+<span class="inline-flex items-center px-1.5 py-0.5 rounded text-[11px] font-bold bg-tertiary-fixed text-on-tertiary-fixed leading-none">%85,7 Aktif</span>
+</div>
+<span class="text-body-sm font-body-sm text-tertiary mt-0.5 font-semibold">Erişimi açık hesaplar</span>
+</div>
+<div class="w-12 h-12 rounded-xl bg-tertiary-fixed/30 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-tertiary text-[26px]" style="font-variation-settings: &quot;FILL&quot; 1;">check_circle</span>
+</div>
+</div>
+<!-- Card 3: Pasif Kullanıcı -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex items-center justify-between transition-transform hover:-translate-y-0.5 duration-200">
+<div class="flex flex-col">
+<span class="text-label-md font-label-md text-outline tracking-wider uppercase">PASİF KULLANICI</span>
+<div class="flex items-baseline gap-2 mt-1">
+<span class="text-headline-xl font-headline-xl text-on-surface" id="kpi-passive">1</span>
+<span class="inline-flex items-center px-1.5 py-0.5 rounded text-[11px] font-semibold bg-surface-container-high text-on-surface-variant leading-none">%14,3 Askıda</span>
+</div>
+<span class="text-body-sm font-body-sm text-outline mt-0.5">Pasif / Askıda hesap</span>
+</div>
+<div class="w-12 h-12 rounded-xl bg-surface-container flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-outline text-[26px]">person_off</span>
+</div>
+</div>
+<!-- Card 4: Toplam Rol Dağılımı -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex items-center justify-between transition-transform hover:-translate-y-0.5 duration-200">
+<div class="flex flex-col">
+<span class="text-label-md font-label-md text-outline tracking-wider uppercase">TOPLAM ROL</span>
+<div class="flex items-baseline gap-2 mt-1">
+<span class="text-headline-xl font-headline-xl text-primary font-bold">5</span>
+<span class="inline-flex items-center px-1.5 py-0.5 rounded text-[11px] font-semibold bg-primary-fixed text-on-primary-fixed-variant leading-none">5 Sistem Rolü</span>
+</div>
+<span class="text-body-sm font-body-sm text-outline mt-0.5">Admin 1 • Depo 1 • Arş. 2 • Top. 2 • Gör. 1</span>
+</div>
+<div class="w-12 h-12 rounded-xl bg-primary-fixed/40 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-primary text-[26px]" style="font-variation-settings: &quot;FILL&quot; 1;">admin_panel_settings</span>
+</div>
+</div></div>
+<!-- Search and Filters Toolbar -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm mb-space-lg flex flex-col lg:flex-row items-center justify-between gap-space-md">
+<div class="flex flex-col sm:flex-row items-center gap-space-md w-full lg:w-auto flex-1">
+<div class="relative w-full sm:w-80">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-[18px]">search</span>
+<input class="w-full h-10 pl-9 pr-3 rounded-lg bg-surface-container-low text-on-surface placeholder:text-outline text-body-md font-body-md border-0 focus:outline-none focus:ring-2 focus:ring-primary/20 transition-all" id="user-search-input" placeholder="Ad, soyad veya e-posta ile ara..." type="text">
+</div>
+<div class="w-full sm:w-56">
+<div class="relative">
+<select class="w-full h-10 pl-3 pr-8 rounded-lg bg-surface-container-low text-on-surface text-body-md font-body-md border-0 focus:outline-none focus:ring-2 focus:ring-primary/20 appearance-none cursor-pointer" id="user-role-filter">
+<option value="ALL">Tüm Roller</option>
+<option value="Sistem Yöneticisi">Sistem Yöneticisi</option>
+<option value="Araştırmacı">Araştırmacı</option>
+<option value="Depo Yöneticisi">Depo Yöneticisi</option>
+<option value="Toplama Personeli">Toplama Personeli</option>
+<option value="Görüntüleyici">Görüntüleyici</option>
+</select>
+<span class="material-symbols-outlined absolute right-2.5 top-1/2 -translate-y-1/2 text-outline text-[18px] pointer-events-none">expand_more</span>
+</div>
+</div>
+<div class="w-full sm:w-44">
+<div class="relative">
+<select class="w-full h-10 pl-3 pr-8 rounded-lg bg-surface-container-low text-on-surface text-body-md font-body-md border-0 focus:outline-none focus:ring-2 focus:ring-primary/20 appearance-none cursor-pointer" id="user-status-filter">
+<option value="ALL">Tüm Durumlar</option>
+<option value="Aktif">Aktif</option>
+<option value="Pasif">Pasif</option>
+</select>
+<span class="material-symbols-outlined absolute right-2.5 top-1/2 -translate-y-1/2 text-outline text-[18px] pointer-events-none">expand_more</span>
+</div>
+</div>
+</div>
+<div class="w-full lg:w-auto flex justify-end shrink-0">
+<button class="inline-flex items-center gap-1.5 px-space-md py-2 rounded-lg bg-surface text-on-surface-variant hover:bg-surface-container-high transition-colors font-label-md text-label-md" id="btn-reset-filters" type="button">
+<span class="material-symbols-outlined text-[16px]">restart_alt</span>
+<span>Filtreleri Temizle</span>
+</button>
+</div>
+</div>
+<!-- Main Layout: Table (68%) + Detail Panel (32%) -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg items-start">
+<div class="lg:col-span-8 flex flex-col bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden">
+<div class="px-space-md py-space-sm bg-surface-container-lowest flex items-center justify-between border-b border-surface-container"><div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-primary text-[18px]">manage_accounts</span>
+<span class="text-label-lg font-label-lg text-on-surface">Kullanıcı Listesi</span>
+<span class="ml-1 text-label-sm font-label-sm px-1.5 py-0.5 rounded bg-surface-container-high text-on-surface-variant" id="user-count-badge">7 Kayıt</span>
+
+</div>
+<div class="flex items-center gap-1 text-outline font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[14px]">swap_vert</span>
+<span>Sıralama: Ad Soyad (A→Z)</span>
+</div></div>
+<div class="overflow-x-auto w-full">
+<table class="w-full text-left border-collapse select-none" id="users-table">
+<thead>
+<tr class="bg-surface-container-low/60 text-outline text-label-sm font-label-sm uppercase tracking-wider h-11 border-b border-surface-container">
+<th class="pl-space-md pr-space-sm py-2" scope="col">
+<div class="flex items-center gap-1 cursor-pointer hover:text-on-surface">
+<span>Ad Soyad</span>
+<span class="material-symbols-outlined text-[14px] text-primary">arrow_upward</span>
+</div>
+</th>
+<th class="px-space-sm py-2" scope="col">E-posta</th>
+<th class="px-space-sm py-2" scope="col">Rol</th>
+<th class="px-space-sm py-2" scope="col">Durum</th>
+<th class="px-space-sm py-2" scope="col">Son Giriş</th>
+<th class="pr-space-md pl-space-sm py-2 text-right" scope="col">İşlemler</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-container text-body-md font-body-md" id="users-tbody"><!-- Row 1: Berk Gelenbe -->
+<tr class="user-row hover:bg-surface-container-low cursor-pointer transition-colors duration-150" data-created="Sistem Kurulum Kaydı" data-email="Belirtilmedi" data-guid="usr-bg-001-sec-admin" data-id="1" data-initials="BG" data-is-admin="true" data-last-login="Belirtilmedi" data-name="Berk Gelenbe" data-role="Sistem Yöneticisi" data-status="Aktif">
+<td class="pl-space-md pr-space-sm py-2.5">
+<div class="flex items-center gap-space-sm">
+<div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center text-on-primary font-bold text-label-sm shrink-0">BG</div>
+<div class="flex flex-col">
+<span class="font-semibold text-on-surface flex items-center gap-1.5">Berk Gelenbe </span>
+</div>
+</div>
+</td>
+<td class="px-space-sm py-2.5 text-outline font-mono text-[12px] italic">berk.gelenbe@rotueopt.com</td>
+<td class="px-space-sm py-2.5">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-bold bg-primary-fixed text-on-primary-fixed-variant border border-primary-fixed-dim/40">Sistem Yöneticisi (Admin)</span>
+</td>
+<td class="px-space-sm py-2.5">
+<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-[11px] font-semibold bg-tertiary-fixed/30 text-tertiary">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>Aktif</span>
+</td>
+<td class="px-space-sm py-2.5 text-outline text-[12px] italic">Belirtilmedi</td>
+<td class="pr-space-md pl-space-sm py-2.5 text-right whitespace-nowrap">
+<div class="inline-flex items-center gap-1">
+<button class="btn-row-inspect w-7 h-7 rounded flex items-center justify-center text-primary hover:bg-primary/10 transition-colors" title="Detayları Gör" type="button">
+<span class="material-symbols-outlined text-[17px]">visibility</span>
+</button>
+<button class="btn-row-edit w-7 h-7 rounded flex items-center justify-center text-on-surface-variant hover:bg-surface-container-high transition-colors" title="Düzenle" type="button">
+<span class="material-symbols-outlined text-[17px]">edit</span>
+</button>
+<button class="w-7 h-7 rounded flex items-center justify-center text-outline/40 cursor-not-allowed" disabled="" title="Güvenlik Kilidi: Yönetici hesabı pasifleştirilemez" type="button">
+<span class="material-symbols-outlined text-[17px]">lock</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 2: Efe Uzunkaya -->
+<tr class="user-row hover:bg-surface-container-low cursor-pointer transition-colors duration-150" data-created="28.09.2026" data-email="Belirtilmedi" data-guid="usr-eu-002-res-staff" data-id="2" data-initials="EU" data-is-admin="false" data-last-login="Belirtilmedi" data-name="Efe Uzunkaya" data-role="Araştırmacı" data-status="Aktif">
+<td class="pl-space-md pr-space-sm py-2.5">
+<div class="flex items-center gap-space-sm">
+<div class="w-8 h-8 rounded-full bg-secondary-fixed text-on-secondary-fixed-variant flex items-center justify-center font-bold text-label-sm shrink-0">EU</div>
+<span class="font-medium text-on-surface">Efe Uzunkaya</span>
+</div>
+</td>
+<td class="px-space-sm py-2.5 text-outline font-mono text-[12px] italic">efe.uzunkaya@rotueopt.com</td>
+<td class="px-space-sm py-2.5">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-semibold bg-secondary-fixed text-on-secondary-fixed-variant">Araştırmacı (Researcher)</span>
+</td>
+<td class="px-space-sm py-2.5">
+<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-[11px] font-semibold bg-tertiary-fixed/30 text-tertiary">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>Aktif</span>
+</td>
+<td class="px-space-sm py-2.5 text-outline text-[12px] italic">Belirtilmedi</td>
+<td class="pr-space-md pl-space-sm py-2.5 text-right whitespace-nowrap">
+<div class="inline-flex items-center gap-1">
+<button class="btn-row-inspect w-7 h-7 rounded flex items-center justify-center text-primary hover:bg-primary/10 transition-colors" title="Detayları Gör" type="button">
+<span class="material-symbols-outlined text-[17px]">visibility</span>
+</button>
+<button class="btn-row-edit w-7 h-7 rounded flex items-center justify-center text-on-surface-variant hover:bg-surface-container-high transition-colors" title="Düzenle" type="button">
+<span class="material-symbols-outlined text-[17px]">edit</span>
+</button>
+<button class="btn-row-toggle w-7 h-7 rounded flex items-center justify-center text-outline hover:text-error hover:bg-error-container/40 transition-colors" title="Durumu Değiştir" type="button">
+<span class="material-symbols-outlined text-[17px]">sync_alt</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 3: Sude Yılmaz -->
+<tr class="user-row bg-primary-fixed/20 hover:bg-primary-fixed/30 cursor-pointer transition-colors duration-150" data-created="14.10.2026" data-email="Belirtilmedi" data-guid="usr-sy-003-res-staff" data-id="3" data-initials="SY" data-is-admin="false" data-last-login="Belirtilmedi" data-name="Sude Yılmaz" data-role="Araştırmacı" data-status="Aktif">
+<td class="pl-space-md pr-space-sm py-2.5">
+<div class="flex items-center gap-space-sm">
+<div class="w-8 h-8 rounded-full bg-secondary-fixed text-on-secondary-fixed-variant flex items-center justify-center font-bold text-label-sm shrink-0">SY</div>
+<span class="font-medium text-on-surface">Sude Yılmaz</span>
+</div>
+</td>
+<td class="px-space-sm py-2.5 text-outline font-mono text-[12px] italic">sude.yilmaz@rotueopt.com</td>
+<td class="px-space-sm py-2.5">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-semibold bg-secondary-fixed text-on-secondary-fixed-variant">Araştırmacı (Researcher)</span>
+</td>
+<td class="px-space-sm py-2.5">
+<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-[11px] font-semibold bg-tertiary-fixed/30 text-tertiary">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>Aktif</span>
+</td>
+<td class="px-space-sm py-2.5 text-outline text-[12px] italic">Belirtilmedi</td>
+<td class="pr-space-md pl-space-sm py-2.5 text-right whitespace-nowrap">
+<div class="inline-flex items-center gap-1">
+<button class="btn-row-inspect w-7 h-7 rounded flex items-center justify-center text-primary hover:bg-primary/10 transition-colors" title="Detayları Gör" type="button">
+<span class="material-symbols-outlined text-[17px]">visibility</span>
+</button>
+<button class="btn-row-edit w-7 h-7 rounded flex items-center justify-center text-on-surface-variant hover:bg-surface-container-high transition-colors" title="Düzenle" type="button">
+<span class="material-symbols-outlined text-[17px]">edit</span>
+</button>
+<button class="btn-row-toggle w-7 h-7 rounded flex items-center justify-center text-outline hover:text-error hover:bg-error-container/40 transition-colors" title="Durumu Değiştir" type="button">
+<span class="material-symbols-outlined text-[17px]">sync_alt</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 4: Deniz Hançer -->
+<tr class="user-row hover:bg-surface-container-low cursor-pointer transition-colors duration-150" data-created="02.11.2026" data-email="Belirtilmedi" data-guid="usr-dh-004-pick-staff" data-id="4" data-initials="DH" data-is-admin="false" data-last-login="Belirtilmedi" data-name="Deniz Hançer" data-role="Toplama Personeli" data-status="Aktif">
+<td class="pl-space-md pr-space-sm py-2.5">
+<div class="flex items-center gap-space-sm">
+<div class="w-8 h-8 rounded-full bg-surface-container-high text-on-surface-variant flex items-center justify-center font-bold text-label-sm shrink-0">DH</div>
+<span class="font-medium text-on-surface">Deniz Hançer</span>
+</div>
+</td>
+<td class="px-space-sm py-2.5 text-outline font-mono text-[12px] italic"><span style="background-color: rgba(223, 224, 255, 0.3);">deniz.hancer@rotueopt.com</span></td>
+<td class="px-space-sm py-2.5">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-semibold bg-surface-container-high text-on-surface-variant">Toplama Personeli (Picker)</span>
+</td>
+<td class="px-space-sm py-2.5">
+<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-[11px] font-semibold bg-tertiary-fixed/30 text-tertiary">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>Aktif</span>
+</td>
+<td class="px-space-sm py-2.5 text-outline text-[12px] italic">Belirtilmedi</td>
+<td class="pr-space-md pl-space-sm py-2.5 text-right whitespace-nowrap">
+<div class="inline-flex items-center gap-1">
+<button class="btn-row-inspect w-7 h-7 rounded flex items-center justify-center text-primary hover:bg-primary/10 transition-colors" title="Detayları Gör" type="button">
+<span class="material-symbols-outlined text-[17px]">visibility</span>
+</button>
+<button class="btn-row-edit w-7 h-7 rounded flex items-center justify-center text-on-surface-variant hover:bg-surface-container-high transition-colors" title="Düzenle" type="button">
+<span class="material-symbols-outlined text-[17px]">edit</span>
+</button>
+<button class="btn-row-toggle w-7 h-7 rounded flex items-center justify-center text-outline hover:text-error hover:bg-error-container/40 transition-colors" title="Durumu Değiştir" type="button">
+<span class="material-symbols-outlined text-[17px]">sync_alt</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 5: Mert Demir -->
+<tr class="user-row hover:bg-surface-container-low cursor-pointer transition-colors duration-150" data-created="10.11.2026" data-email="Belirtilmedi" data-guid="usr-md-005-wh-mgr" data-id="5" data-initials="MD" data-is-admin="false" data-last-login="Belirtilmedi" data-name="Mert Demir" data-role="Depo Yöneticisi" data-status="Aktif">
+<td class="pl-space-md pr-space-sm py-2.5">
+<div class="flex items-center gap-space-sm">
+<div class="w-8 h-8 rounded-full bg-surface-container-high text-on-surface-variant flex items-center justify-center font-bold text-label-sm shrink-0">MD</div>
+<span class="font-medium text-on-surface">Mert Demir</span>
+</div>
+</td>
+<td class="px-space-sm py-2.5 text-outline font-mono text-[12px] italic"><span style="background-color: rgba(223, 224, 255, 0.3);">mert.demir@rotueopt.com</span></td>
+<td class="px-space-sm py-2.5">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-semibold bg-surface-container-high text-on-surface-variant">Depo Yöneticisi (WarehouseManager)</span>
+</td>
+<td class="px-space-sm py-2.5">
+<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-[11px] font-semibold bg-tertiary-fixed/30 text-tertiary">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>Aktif</span>
+</td>
+<td class="px-space-sm py-2.5 text-outline text-[12px] italic">Belirtilmedi</td>
+<td class="pr-space-md pl-space-sm py-2.5 text-right whitespace-nowrap">
+<div class="inline-flex items-center gap-1">
+<button class="btn-row-inspect w-7 h-7 rounded flex items-center justify-center text-primary hover:bg-primary/10 transition-colors" title="Detayları Gör" type="button">
+<span class="material-symbols-outlined text-[17px]">visibility</span>
+</button>
+<button class="btn-row-edit w-7 h-7 rounded flex items-center justify-center text-on-surface-variant hover:bg-surface-container-high transition-colors" title="Düzenle" type="button">
+<span class="material-symbols-outlined text-[17px]">edit</span>
+</button>
+<button class="btn-row-toggle w-7 h-7 rounded flex items-center justify-center text-outline hover:text-error hover:bg-error-container/40 transition-colors" title="Durumu Değiştir" type="button">
+<span class="material-symbols-outlined text-[17px]">sync_alt</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 6: Ayşe Kaya -->
+<tr class="user-row hover:bg-surface-container-low cursor-pointer transition-colors duration-150" data-created="22.11.2026" data-email="Belirtilmedi" data-guid="usr-ak-006-view-usr" data-id="6" data-initials="AK" data-is-admin="false" data-last-login="Belirtilmedi" data-name="Ayşe Kaya" data-role="Görüntüleyici" data-status="Aktif">
+<td class="pl-space-md pr-space-sm py-2.5">
+<div class="flex items-center gap-space-sm">
+<div class="w-8 h-8 rounded-full bg-surface-container-high text-on-surface-variant flex items-center justify-center font-bold text-label-sm shrink-0">AK</div>
+<span class="font-medium text-on-surface">Ayşe Kaya</span>
+</div>
+</td>
+<td class="px-space-sm py-2.5 text-outline font-mono text-[12px] italic"><span style="background-color: rgba(223, 224, 255, 0.3);">ayse.kaya@rotueopt.com</span></td>
+<td class="px-space-sm py-2.5">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-semibold bg-surface-container-high text-on-surface-variant">Görüntüleyici (Viewer)</span>
+</td>
+<td class="px-space-sm py-2.5">
+<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-[11px] font-semibold bg-tertiary-fixed/30 text-tertiary">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>Aktif</span>
+</td>
+<td class="px-space-sm py-2.5 text-outline text-[12px] italic">Belirtilmedi</td>
+<td class="pr-space-md pl-space-sm py-2.5 text-right whitespace-nowrap">
+<div class="inline-flex items-center gap-1">
+<button class="btn-row-inspect w-7 h-7 rounded flex items-center justify-center text-primary hover:bg-primary/10 transition-colors" title="Detayları Gör" type="button">
+<span class="material-symbols-outlined text-[17px]">visibility</span>
+</button>
+<button class="btn-row-edit w-7 h-7 rounded flex items-center justify-center text-on-surface-variant hover:bg-surface-container-high transition-colors" title="Düzenle" type="button">
+<span class="material-symbols-outlined text-[17px]">edit</span>
+</button>
+<button class="btn-row-toggle w-7 h-7 rounded flex items-center justify-center text-outline hover:text-error hover:bg-error-container/40 transition-colors" title="Durumu Değiştir" type="button">
+<span class="material-symbols-outlined text-[17px]">sync_alt</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 7: Selin Arslan (Pasif) -->
+<tr class="user-row hover:bg-surface-container-low cursor-pointer transition-colors duration-150" data-created="05.12.2026" data-email="Belirtilmedi" data-guid="usr-sa-007-pick-staff" data-id="7" data-initials="SA" data-is-admin="false" data-last-login="Belirtilmedi" data-name="Selin Arslan" data-role="Toplama Personeli" data-status="Pasif">
+<td class="pl-space-md pr-space-sm py-2.5">
+<div class="flex items-center gap-space-sm">
+<div class="w-8 h-8 rounded-full bg-surface-container-highest text-outline flex items-center justify-center font-bold text-label-sm shrink-0">SA</div>
+<span class="font-medium text-outline">Selin Arslan</span>
+</div>
+</td>
+<td class="px-space-sm py-2.5 text-outline font-mono text-[12px] italic"><span style="background-color: rgba(223, 224, 255, 0.3);">selin.arslan@rotueopt.com</span></td>
+<td class="px-space-sm py-2.5">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-semibold bg-surface-container-high text-on-surface-variant">Toplama Personeli (Picker)</span>
+</td>
+<td class="px-space-sm py-2.5">
+<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-[11px] font-semibold bg-surface-container-highest text-outline">
+<span class="w-1.5 h-1.5 rounded-full bg-outline"></span>Pasif (Askıda)</span>
+</td>
+<td class="px-space-sm py-2.5 text-outline text-[12px] italic">Belirtilmedi</td>
+<td class="pr-space-md pl-space-sm py-2.5 text-right whitespace-nowrap">
+<div class="inline-flex items-center gap-1">
+<button class="btn-row-inspect w-7 h-7 rounded flex items-center justify-center text-primary hover:bg-primary/10 transition-colors" title="Detayları Gör" type="button">
+<span class="material-symbols-outlined text-[17px]">visibility</span>
+</button>
+<button class="btn-row-edit w-7 h-7 rounded flex items-center justify-center text-on-surface-variant hover:bg-surface-container-high transition-colors" title="Düzenle" type="button">
+<span class="material-symbols-outlined text-[17px]">edit</span>
+</button>
+<button class="btn-row-toggle w-7 h-7 rounded flex items-center justify-center text-outline hover:text-tertiary hover:bg-tertiary-fixed/30 transition-colors" title="Hesabı Aktifleştir" type="button">
+<span class="material-symbols-outlined text-[17px]">sync_alt</span>
+</button>
+</div>
+</td>
+</tr></tbody>
+</table>
+</div>
+<div class="px-space-md py-space-sm bg-surface-container-lowest border-t border-surface-container flex flex-col sm:flex-row items-center justify-between gap-space-sm"><span class="text-body-sm font-body-sm text-outline">
+Toplam <strong class="text-on-surface font-semibold" id="table-footer-count">7</strong> kayıt gösteriliyor (1–7)
+</span>
+<div class="flex items-center gap-2">
+<span class="text-label-sm font-label-sm text-outline">Sayfa 1 / 1</span>
+<div class="flex items-center gap-1">
+<button class="w-8 h-8 rounded bg-surface-container text-outline/50 flex items-center justify-center cursor-not-allowed" disabled="">
+<span class="material-symbols-outlined text-[18px]">chevron_left</span>
+</button>
+<button class="w-8 h-8 rounded bg-primary text-on-primary font-bold text-label-sm flex items-center justify-center">1</button>
+<button class="w-8 h-8 rounded bg-surface-container text-outline/50 flex items-center justify-center cursor-not-allowed" disabled="">
+<span class="material-symbols-outlined text-[18px]">chevron_right</span>
+</button>
+</div>
+</div></div>
+</div>
+<!-- Right Column: Selected User Detail Panel (Berk Gelenbe by default) -->
+<div class="lg:col-span-4 flex flex-col bg-surface-container-lowest rounded-xl shadow-sm p-space-lg sticky top-20" id="user-detail-panel">
+<div class="flex items-start justify-between pb-space-md border-b border-surface-container">
+<div class="flex items-center gap-space-md">
+<div class="w-14 h-14 rounded-2xl bg-secondary-fixed flex items-center justify-center text-on-secondary-fixed-variant font-headline-md text-headline-md shadow-sm shrink-0" id="detail-avatar">SY</div>
+<div class="flex flex-col">
+<div class="flex items-center gap-2">
+<h3 class="font-headline-sm text-headline-sm text-on-surface leading-tight" id="detail-name">Sude Yılmaz</h3>
+</div>
+<p class="font-body-sm text-body-sm text-outline font-mono mt-0.5 italic" id="detail-email-sub">Belirtilmedi</p>
+<div class="flex items-center gap-1.5 mt-2" id="detail-badges">
+<span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-secondary-fixed text-on-secondary-fixed-variant" id="detail-role-badge">Araştırmacı</span>
+<span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-tertiary-fixed/30 text-tertiary" id="detail-status-badge">Aktif</span>
+</div>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline text-[20px]" title="Kullanıcı Kimlik Kartı">badge</span>
+</div>
+<div class="py-space-md flex flex-col gap-3">
+<div class="flex items-center justify-between text-body-sm font-body-sm">
+<span class="text-outline">E-posta Adresi</span>
+<span class="text-outline font-mono italic" id="detail-email">Belirtilmedi</span>
+</div>
+<div class="flex items-center justify-between text-body-sm font-body-sm">
+<span class="text-outline">Hesap Durumu</span>
+<span class="text-tertiary font-semibold flex items-center gap-1" id="detail-status-text"><span class="w-2 h-2 rounded-full bg-tertiary"></span> Aktif</span>
+</div>
+<div class="flex items-center justify-between text-body-sm font-body-sm">
+<span class="text-outline">Son Başarılı Giriş</span>
+<span class="text-outline italic" id="detail-last-login">Belirtilmedi</span>
+</div>
+<div class="flex items-center justify-between text-body-sm font-body-sm">
+<span class="text-outline">Kayıt Durumu</span>
+<span class="text-on-surface font-medium" id="detail-created">14.10.2026</span>
+</div>
+<div class="flex flex-col gap-1 pt-1">
+<span class="text-outline text-label-sm font-label-sm uppercase tracking-wider">Kullanıcı GUID (Salt Okunur)</span>
+<div class="px-2.5 py-1.5 bg-surface-container-low rounded font-mono text-[11px] text-on-surface-variant break-all select-all flex items-center justify-between" id="detail-guid">
+<span>usr-sy-003-res-staff</span>
+<span class="material-symbols-outlined text-[14px] text-outline cursor-pointer hover:text-primary" title="Kopyala">content_copy</span>
+</div>
+</div>
+</div>
+<!-- Administrative Safeguard Banner (Yönetici Güvenlik Kilidi) -->
+<div class="p-space-sm bg-error-container/30 border border-error-container rounded-lg flex items-start gap-2 mb-space-md hidden" id="detail-safeguard">
+<span class="material-symbols-outlined text-error text-[18px] shrink-0 mt-0.5">shield</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-snug">
+<strong class="text-error block mb-0.5">Yönetici Güvenlik Kilidi:</strong>
+Aktif oturum sahibi sistem yöneticisi kendi hesabını pasifleştiremez veya silemez. Sistemde en az bir aktif Sistem Yöneticisi bulunması zorunludur.
+</p>
+</div>
+<!-- Section: Hesap Erişimi & Rol -->
+<div class="p-space-sm bg-surface-container-low rounded-lg flex flex-col gap-2 mb-space-md">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[17px] text-primary">security</span>
+<span class="font-label-md text-label-md text-on-surface font-bold">Hesap Erişimi &amp; Rol</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+Bu kullanıcının yetkileri, merkezi rol matrisi üzerinden belirlenmektedir.
+</p>
+<a class="text-primary hover:text-primary-container font-label-sm text-label-sm font-bold inline-flex items-center gap-1 mt-0.5" data-path="rol-ve-yetki-yonetimi" href="#">
+<span>Rol Yetkilerini Görüntüle</span>
+<span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+</a>
+</div>
+<!-- Action Buttons -->
+<div class="flex flex-col gap-2 pt-2 border-t border-surface-container">
+<button class="w-full h-10 px-4 rounded-lg bg-surface-container-high hover:bg-surface-container-highest text-on-surface font-label-lg text-label-lg flex items-center justify-center gap-2 transition-colors" id="btn-edit-selected-user" type="button">
+<span class="material-symbols-outlined text-[18px]">edit_note</span>
+<span>Kullanıcı Bilgilerini Güncelle</span>
+</button>
+<button class="w-full h-10 px-4 rounded-lg bg-surface hover:bg-surface-container-high text-primary font-label-lg text-label-lg flex items-center justify-center gap-2 transition-colors" id="btn-open-password-modal" type="button">
+<span class="material-symbols-outlined text-[18px]">lock_reset</span>
+<span>Şifre Sıfırlama Bağlantısı Gönder</span>
+</button>
+<button class="w-full h-10 px-4 rounded-lg bg-error-container text-on-error-container hover:bg-error hover:text-on-error font-label-lg text-label-lg flex items-center justify-center gap-2 transition-all cursor-pointer" id="btn-toggle-status" title="Hesabı Pasifleştir" type="button">
+<span class="material-symbols-outlined text-[18px]" id="btn-toggle-icon">sync_alt</span>
+<span id="btn-toggle-status-text">Hesabı Pasifleştir</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Modal 1: Yeni Kullanıcı Davet Et -->
+<div class="fixed inset-0 z-50 bg-inverse-surface/40 backdrop-blur-[2px] hidden items-center justify-center p-4" id="modal-create-user">
+<div class="bg-surface-container-lowest rounded-2xl shadow-2xl max-w-lg w-full overflow-hidden animate-in fade-in zoom-in-95 duration-150">
+<div class="px-space-lg py-space-md bg-surface-container-low flex items-center justify-between border-b border-surface-container">
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 rounded-lg bg-primary/10 text-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]">person_add</span>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Yeni Kullanıcı Davet Et</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Sisteme yeni bir kullanıcı hesabı tanımlayın.</p>
+</div>
+</div>
+<button class="modal-close text-outline hover:text-on-surface p-1 rounded-lg hover:bg-surface-container-high" type="button">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</button>
+</div>
+<form class="p-space-lg flex flex-col gap-space-md" id="create-user-form">
+<div class="grid grid-cols-2 gap-space-md">
+<div class="flex flex-col gap-1">
+<label class="font-label-md text-label-md text-on-surface font-semibold">Ad <span class="text-error">*</span></label>
+<input class="h-10 px-3 rounded-lg bg-surface-container-low text-on-surface text-body-md border-0 focus:outline-none focus:ring-2 focus:ring-primary/20" placeholder="Örn. Kerem" required="" type="text">
+</div>
+<div class="flex flex-col gap-1">
+<label class="font-label-md text-label-md text-on-surface font-semibold">Soyad <span class="text-error">*</span></label>
+<input class="h-10 px-3 rounded-lg bg-surface-container-low text-on-surface text-body-md border-0 focus:outline-none focus:ring-2 focus:ring-primary/20" placeholder="Örn. Demir" required="" type="text">
+</div>
+</div>
+<div class="flex flex-col gap-1">
+<label class="font-label-md text-label-md text-on-surface font-semibold">E-posta Adresi <span class="text-error">*</span></label>
+<input class="h-10 px-3 rounded-lg bg-surface-container-low text-on-surface text-body-md font-mono border-0 focus:outline-none focus:ring-2 focus:ring-primary/20" placeholder="kullanici@routeopt.com" required="" type="email">
+</div>
+<div class="flex flex-col gap-1">
+<label class="font-label-md text-label-md text-on-surface font-semibold">Atanacak Rol <span class="text-error">*</span></label>
+<div class="relative">
+<select class="w-full h-10 pl-3 pr-8 rounded-lg bg-surface-container-low text-on-surface text-body-md border-0 focus:outline-none focus:ring-2 focus:ring-primary/20 appearance-none cursor-pointer">
+<option value="Sistem Yöneticisi">Sistem Yöneticisi (Tam Yetkili)</option>
+<option selected="" value="Araştırmacı">Araştırmacı (Algoritma &amp; Deney Analizi)</option>
+<option value="Depo Yöneticisi">Depo Yöneticisi (Envanter &amp; Düzen)</option>
+<option value="Toplama Personeli">Toplama Personeli (Rota Takip)</option>
+<option value="Görüntüleyici">Görüntüleyici (Salt Okunur İzleme)</option>
+</select>
+<span class="material-symbols-outlined absolute right-2.5 top-1/2 -translate-y-1/2 text-outline text-[18px] pointer-events-none">expand_more</span>
+</div>
+</div>
+<div class="flex flex-col gap-1">
+<label class="font-label-md text-label-md text-on-surface font-semibold">Hesap Başlangıç Durumu</label>
+<div class="flex items-center gap-space-lg pt-1">
+<label class="inline-flex items-center gap-2 cursor-pointer text-body-md">
+<input checked="" class="text-primary focus:ring-primary" name="initial-status" type="radio" value="active">
+<span class="text-on-surface font-medium">Aktif</span>
+</label>
+<label class="inline-flex items-center gap-2 cursor-pointer text-body-md">
+<input class="text-primary focus:ring-primary" name="initial-status" type="radio" value="passive">
+<span class="text-on-surface-variant">Pasif</span>
+</label>
+</div>
+</div>
+<div class="p-space-sm bg-surface-container-low rounded-lg flex items-start gap-2 text-on-surface-variant font-body-sm text-body-sm">
+<span class="material-symbols-outlined text-primary text-[18px] shrink-0 mt-0.5">info</span>
+<span>Parolalar e-posta davetiyle güvenli şekilde belirlenir. Düz metin parola saklanmaz.</span>
+</div>
+<div class="flex items-center justify-end gap-space-sm pt-space-sm border-t border-surface-container">
+<button class="modal-close px-space-md py-2 rounded-lg bg-surface text-on-surface hover:bg-surface-container-high font-label-lg text-label-lg transition-colors" type="button">Vazgeç</button>
+<button class="px-space-md py-2 rounded-lg bg-primary text-on-primary hover:bg-primary-container font-label-lg text-label-lg shadow-sm transition-all" type="submit">Kaydet</button>
+</div>
+</form>
+</div>
+</div>
+<!-- Modal 2: Şifre Sıfırlama -->
+<div class="fixed inset-0 z-50 bg-inverse-surface/40 backdrop-blur-[2px] hidden items-center justify-center p-4" id="modal-reset-password">
+<div class="bg-surface-container-lowest rounded-2xl shadow-2xl max-w-md w-full overflow-hidden animate-in fade-in zoom-in-95 duration-150">
+<div class="p-space-lg flex flex-col items-center text-center">
+<div class="w-12 h-12 rounded-2xl bg-primary-fixed text-primary flex items-center justify-center mb-space-md">
+<span class="material-symbols-outlined text-[28px]">lock_reset</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Şifre Sıfırlama Bağlantısı</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mt-2">
+Seçili kullanıcı (<span class="font-semibold text-on-surface" id="modal-pwd-target">Sude Yılmaz</span>) için güvenli parola sıfırlama prosedürü işletilecektir.
+</p>
+<div class="w-full mt-space-md p-space-sm bg-surface-container-low rounded-lg text-left flex items-start gap-2 text-body-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-outline text-[18px] shrink-0 mt-0.5">shield</span>
+<span>Geçici parola oluşturulmaz. Kullanıcıya tek kullanımlık güvenlik anahtarı iletilir.</span>
+</div>
+<div class="flex items-center justify-end gap-space-sm w-full mt-space-lg">
+<button class="modal-close flex-1 py-2 rounded-lg bg-surface hover:bg-surface-container-high text-on-surface font-label-lg text-label-lg transition-colors" type="button">Vazgeç</button>
+<button class="flex-1 py-2 rounded-lg bg-primary text-on-primary hover:bg-primary-container font-label-lg text-label-lg shadow-sm transition-all" id="btn-confirm-password-reset" type="button">Bağlantı Gönder</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Modal 3: Hesap Durumu Değiştirme (Pasifleştir / Aktifleştir) -->
+<div class="fixed inset-0 z-50 bg-inverse-surface/40 backdrop-blur-[2px] hidden items-center justify-center p-4" id="modal-toggle-status">
+<div class="bg-surface-container-lowest rounded-2xl shadow-2xl max-w-md w-full overflow-hidden animate-in fade-in zoom-in-95 duration-150">
+<div class="p-space-lg flex flex-col items-center text-center">
+<div class="w-12 h-12 rounded-2xl bg-error-container text-error flex items-center justify-center mb-space-md" id="modal-toggle-icon">
+<span class="material-symbols-outlined text-[28px]">block</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface" id="modal-toggle-title">Hesabı Pasifleştir</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mt-2" id="modal-toggle-desc">
+Kullanıcının sistem erişimi geçici olarak durdurulacaktır.
+</p>
+<div class="flex items-center justify-end gap-space-sm w-full mt-space-lg">
+<button class="modal-close flex-1 py-2 rounded-lg bg-surface hover:bg-surface-container-high text-on-surface font-label-lg text-label-lg transition-colors" type="button">Vazgeç</button>
+<button class="flex-1 py-2 rounded-lg bg-error text-on-error hover:bg-error-container hover:text-on-error-container font-label-lg text-label-lg shadow-sm transition-all" id="btn-confirm-status-toggle" type="button">Durumu Değiştir</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Notification Toast -->
+<div class="fixed bottom-6 right-6 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none bg-inverse-surface text-inverse-on-surface px-space-md py-space-sm rounded-xl shadow-xl flex items-center gap-space-sm text-body-sm font-body-sm" id="user-toast">
+<span class="material-symbols-outlined text-tertiary-fixed text-[20px]">check_circle</span>
+<span id="toast-message">İşlem başarıyla gerçekleştirildi.</span>
+</div>
+</div>
+<script>
+(function() {
+  const users = [
+    { id: '1', name: 'Berk Gelenbe', initials: 'BG', color: 'primary', email: 'Belirtilmedi', role: 'Sistem Yöneticisi', status: 'Aktif', lastLogin: 'Belirtilmedi', created: 'Sistem Kurulum Kaydı', guid: 'usr-bg-001-sec-admin', isAdmin: true },
+    { id: '2', name: 'Efe Uzunkaya', initials: 'EU', color: 'secondary', email: 'Belirtilmedi', role: 'Araştırmacı', status: 'Aktif', lastLogin: 'Belirtilmedi', created: '28.09.2026', guid: 'usr-eu-002-res-staff', isAdmin: false },
+    { id: '3', name: 'Sude Yılmaz', initials: 'SY', color: 'secondary', email: 'Belirtilmedi', role: 'Araştırmacı', status: 'Aktif', lastLogin: 'Belirtilmedi', created: '14.10.2026', guid: 'usr-sy-003-res-staff', isAdmin: false }
+  ];
+  let selectedId = '1';
+
+  const rows = document.querySelectorAll('.user-row');
+  const searchInput = document.getElementById('user-search-input');
+  const roleFilter = document.getElementById('user-role-filter');
+  const statusFilter = document.getElementById('user-status-filter');
+  const btnReset = document.getElementById('btn-reset-filters');
+
+  const dName = document.getElementById('detail-name');
+  const dAvatar = document.getElementById('detail-avatar');
+  const dEmailSub = document.getElementById('detail-email-sub');
+  const dEmail = document.getElementById('detail-email');
+  const dRoleBadge = document.getElementById('detail-role-badge');
+  const dStatusBadge = document.getElementById('detail-status-badge');
+  const dStatusText = document.getElementById('detail-status-text');
+  const dLastLogin = document.getElementById('detail-last-login');
+  const dCreated = document.getElementById('detail-created');
+  const dGuid = document.getElementById('detail-guid');
+  const dSafeguard = document.getElementById('detail-safeguard');
+  const btnToggle = document.getElementById('btn-toggle-status');
+  const btnToggleText = document.getElementById('btn-toggle-status-text');
+  const btnToggleIcon = document.getElementById('btn-toggle-icon');
+  const modalPwdTarget = document.getElementById('modal-pwd-target');
+
+  const modalCreate = document.getElementById('modal-create-user');
+  const modalPassword = document.getElementById('modal-reset-password');
+  const modalToggle = document.getElementById('modal-toggle-status');
+  const toast = document.getElementById('user-toast');
+  const toastMsg = document.getElementById('toast-message');
+
+  function showToast(msg) {
+    if (!toast) return;
+    toastMsg.textContent = msg;
+    toast.classList.remove('translate-y-20', 'opacity-0');
+    toast.classList.add('translate-y-0', 'opacity-100');
+    setTimeout(() => {
+      toast.classList.add('translate-y-20', 'opacity-0');
+      toast.classList.remove('translate-y-0', 'opacity-100');
+    }, 3200);
+  }
+
+  function selectUser(user) {
+    selectedId = user.id;
+    rows.forEach(r => {
+      if (r.getAttribute('data-id') === user.id) {
+        r.className = 'user-row bg-primary-fixed/20 hover:bg-primary-fixed/30 cursor-pointer transition-colors duration-150';
+      } else {
+        r.className = 'user-row hover:bg-surface-container-low cursor-pointer transition-colors duration-150';
+      }
+    });
+
+    dName.textContent = user.name;
+    dAvatar.textContent = user.initials;
+    dEmailSub.textContent = user.email;
+    dEmail.textContent = user.email;
+    dLastLogin.textContent = user.lastLogin;
+    dCreated.textContent = user.created;
+    dGuid.querySelector('span').textContent = user.guid;
+    if (modalPwdTarget) modalPwdTarget.textContent = user.name;
+
+    if (user.role === 'Sistem Yöneticisi') {
+      dAvatar.className = 'w-14 h-14 rounded-2xl bg-primary flex items-center justify-center text-on-primary font-headline-md text-headline-md shadow-[0_4px_12px_rgba(63,79,198,0.25)] shrink-0';
+      dRoleBadge.className = 'px-2 py-0.5 rounded text-[11px] font-bold bg-primary-fixed text-on-primary-fixed-variant';
+      dRoleBadge.textContent = 'Sistem Yöneticisi';
+    } else {
+      dAvatar.className = 'w-14 h-14 rounded-2xl bg-secondary-fixed flex items-center justify-center text-on-secondary-fixed-variant font-headline-md text-headline-md shadow-sm shrink-0';
+      dRoleBadge.className = 'px-2 py-0.5 rounded text-[11px] font-semibold bg-secondary-fixed text-on-secondary-fixed-variant';
+      dRoleBadge.textContent = user.role;
+    }
+
+    if (user.status === 'Aktif') {
+      dStatusBadge.className = 'px-2 py-0.5 rounded text-[11px] font-semibold bg-tertiary-fixed/30 text-tertiary';
+      dStatusBadge.textContent = 'Aktif';
+      dStatusText.className = 'text-tertiary font-semibold flex items-center gap-1';
+      dStatusText.innerHTML = '<span class="w-2 h-2 rounded-full bg-tertiary"></span> Aktif';
+      btnToggleText.textContent = 'Hesabı Pasifleştir';
+    } else {
+      dStatusBadge.className = 'px-2 py-0.5 rounded text-[11px] font-semibold bg-surface-container-highest text-outline';
+      dStatusBadge.textContent = 'Pasif';
+      dStatusText.className = 'text-outline font-semibold flex items-center gap-1';
+      dStatusText.innerHTML = '<span class="w-2 h-2 rounded-full bg-outline"></span> Pasif';
+      btnToggleText.textContent = 'Hesabı Aktifleştir';
+    }
+
+    if (user.isAdmin) {
+      dSafeguard.classList.remove('hidden');
+      btnToggle.disabled = true;
+      btnToggle.className = 'w-full h-10 px-4 rounded-lg bg-surface-container text-outline/50 font-label-lg text-label-lg flex items-center justify-center gap-2 cursor-not-allowed transition-all';
+      btnToggle.title = 'Yönetici Güvenlik Kilidi: Aktif yönetici pasifleştirilemez';
+      btnToggleIcon.textContent = 'lock';
+    } else {
+      dSafeguard.classList.add('hidden');
+      btnToggle.disabled = false;
+      btnToggleIcon.textContent = 'sync_alt';
+      if (user.status === 'Aktif') {
+        btnToggle.className = 'w-full h-10 px-4 rounded-lg bg-error-container text-on-error-container hover:bg-error hover:text-on-error font-label-lg text-label-lg flex items-center justify-center gap-2 transition-all cursor-pointer';
+        btnToggle.title = 'Hesabı Pasifleştir';
+      } else {
+        btnToggle.className = 'w-full h-10 px-4 rounded-lg bg-tertiary-fixed text-on-tertiary-fixed hover:bg-tertiary hover:text-on-tertiary font-label-lg text-label-lg flex items-center justify-center gap-2 transition-all cursor-pointer';
+        btnToggle.title = 'Hesabı Aktifleştir';
+      }
+    }
+  }
+
+  rows.forEach(r => {
+    r.addEventListener('click', () => {
+      const u = users.find(x => x.id === r.getAttribute('data-id'));
+      if (u) selectUser(u);
+    });
+  });
+
+  function filterTable() {
+    const q = (searchInput?.value || '').toLowerCase().trim();
+    const rf = roleFilter?.value || 'ALL';
+    const sf = statusFilter?.value || 'ALL';
+    let visibleCount = 0;
+
+    rows.forEach(r => {
+      const name = r.getAttribute('data-name').toLowerCase();
+      const role = r.getAttribute('data-role');
+      const status = r.getAttribute('data-status');
+      const matchQ = !q || name.includes(q);
+      const matchR = (rf === 'ALL') || (role === rf);
+      const matchS = (sf === 'ALL') || (status === sf);
+
+      if (matchQ && matchR && matchS) {
+        r.style.display = '';
+        visibleCount++;
+      } else {
+        r.style.display = 'none';
+      }
+    });
+
+    const badge = document.getElementById('user-count-badge');
+    const footerCount = document.getElementById('table-footer-count');
+    if (badge) badge.textContent = `${visibleCount} Kayıt`;
+    if (footerCount) footerCount.textContent = visibleCount;
+  }
+
+  if (searchInput) searchInput.addEventListener('input', filterTable);
+  if (roleFilter) roleFilter.addEventListener('change', filterTable);
+  if (statusFilter) statusFilter.addEventListener('change', filterTable);
+  if (btnReset) {
+    btnReset.addEventListener('click', () => {
+      searchInput.value = '';
+      roleFilter.value = 'ALL';
+      statusFilter.value = 'ALL';
+      filterTable();
+    });
+  }
+
+  const btnOpenCreate = document.getElementById('btn-open-create-modal');
+  if (btnOpenCreate) {
+    btnOpenCreate.addEventListener('click', () => {
+      modalCreate?.classList.remove('hidden');
+      modalCreate?.classList.add('flex');
+    });
+  }
+
+  const btnOpenPwd = document.getElementById('btn-open-password-modal');
+  if (btnOpenPwd) {
+    btnOpenPwd.addEventListener('click', () => {
+      modalPassword?.classList.remove('hidden');
+      modalPassword?.classList.add('flex');
+    });
+  }
+
+  btnToggle?.addEventListener('click', () => {
+    if (btnToggle.disabled) return;
+    const u = users.find(x => x.id === selectedId);
+    if (!u) return;
+
+    const tTitle = document.getElementById('modal-toggle-title');
+    const tDesc = document.getElementById('modal-toggle-desc');
+    const tBtn = document.getElementById('btn-confirm-status-toggle');
+
+    if (u.status === 'Aktif') {
+      tTitle.textContent = 'Hesabı Pasifleştir';
+      tDesc.textContent = `${u.name} kullanıcısının sisteme olan erişimi geçici olarak durdurulacaktır.`;
+      tBtn.textContent = 'Pasifleştir';
+      tBtn.className = 'flex-1 py-2 rounded-lg bg-error text-on-error hover:bg-error-container hover:text-on-error-container font-label-lg text-label-lg shadow-sm transition-all';
+    } else {
+      tTitle.textContent = 'Hesabı Aktifleştir';
+      tDesc.textContent = `${u.name} kullanıcısının sisteme erişimi yeniden aktif edilecektir.`;
+      tBtn.textContent = 'Aktifleştir';
+      tBtn.className = 'flex-1 py-2 rounded-lg bg-tertiary text-on-tertiary hover:bg-tertiary-container font-label-lg text-label-lg shadow-sm transition-all';
+    }
+
+    modalToggle?.classList.remove('hidden');
+    modalToggle?.classList.add('flex');
+  });
+
+  document.querySelectorAll('.modal-close').forEach(b => {
+    b.addEventListener('click', () => {
+      [modalCreate, modalPassword, modalToggle].forEach(m => {
+        m?.classList.add('hidden');
+        m?.classList.remove('flex');
+      });
+    });
+  });
+
+  document.getElementById('btn-confirm-password-reset')?.addEventListener('click', () => {
+    modalPassword?.classList.add('hidden');
+    modalPassword?.classList.remove('flex');
+    showToast('Şifre sıfırlama bağlantısı güvenli şekilde iletildi.');
+  });
+
+  document.getElementById('btn-confirm-status-toggle')?.addEventListener('click', () => {
+    modalToggle?.classList.add('hidden');
+    modalToggle?.classList.remove('flex');
+    const u = users.find(x => x.id === selectedId);
+    if (u && !u.isAdmin) {
+      u.status = u.status === 'Aktif' ? 'Pasif' : 'Aktif';
+      const matchingRow = document.querySelector(`.user-row[data-id="${u.id}"]`);
+      if (matchingRow) {
+        matchingRow.setAttribute('data-status', u.status);
+        const cell = matchingRow.children[3];
+        if (u.status === 'Aktif') {
+          cell.innerHTML = '<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-[11px] font-semibold bg-tertiary-fixed/30 text-tertiary"><span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>Aktif</span>';
+        } else {
+          cell.innerHTML = '<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-[11px] font-semibold bg-surface-container-highest text-outline"><span class="w-1.5 h-1.5 rounded-full bg-outline"></span>Pasif</span>';
+        }
+      }
+      selectUser(u);
+      const activeUsers = users.filter(x => x.status === 'Aktif').length;
+      const passiveUsers = users.filter(x => x.status === 'Pasif').length;
+      const kpiActive = document.getElementById('kpi-active');
+      const kpiPassive = document.getElementById('kpi-passive');
+      if (kpiActive) kpiActive.textContent = activeUsers;
+      if (kpiPassive) kpiPassive.textContent = passiveUsers;
+      showToast(`${u.name} kullanıcısının durumu güncellendi: ${u.status}`);
+    }
+  });
+
+  document.getElementById('create-user-form')?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    modalCreate?.classList.add('hidden');
+    modalCreate?.classList.remove('flex');
+    showToast('Kullanıcı daveti başarıyla oluşturuldu ve aktivasyon iletildi.');
+  });
+
+  document.getElementById('btn-edit-selected-user')?.addEventListener('click', () => {
+    const u = users.find(x => x.id === selectedId);
+    showToast(`${u.name} kullanıcısı için düzenleme ekranı açıldı.`);
+  });
+
+  document.querySelectorAll('.btn-row-inspect').forEach(b => {
+    b.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const row = b.closest('.user-row');
+      const u = users.find(x => x.id === row.getAttribute('data-id'));
+      if (u) selectUser(u);
+    });
+  });
+
+  document.querySelectorAll('.btn-row-edit').forEach(b => {
+    b.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const row = b.closest('.user-row');
+      const u = users.find(x => x.id === row.getAttribute('data-id'));
+      if (u) {
+        selectUser(u);
+        showToast(`${u.name} kullanıcısı için düzenleme modu açıldı.`);
+      }
+    });
+  });
+
+  document.querySelectorAll('.btn-row-toggle').forEach(b => {
+    b.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const row = b.closest('.user-row');
+      const u = users.find(x => x.id === row.getAttribute('data-id'));
+      if (u) {
+        selectUser(u);
+        btnToggle?.click();
+      }
+    });
+  });
+
+  if (dGuid) {
+    dGuid.addEventListener('click', () => {
+      const txt = dGuid.querySelector('span').textContent;
+      navigator.clipboard?.writeText(txt);
+      showToast('Kullanıcı GUID panoya kopyalandı.');
+    });
+  }
+})();
+</script></main><footer class="w-full bg-surface-container-lowest py-space-sm px-space-lg shadow-[0_-1px_6px_rgba(0,0,0,0.02)]"><div class="flex flex-col sm:flex-row items-center justify-between gap-space-xs text-on-surface-variant font-body-sm text-body-sm"><p>© 2026 RouteOpt</p><p class="font-label-sm text-label-sm text-outline"><a class="text-primary hover:underline font-semibold" href="https://www.linkedin.com/in/barbarosberk34" rel="noopener noreferrer" target="_blank">Barbaros Berk Gelenbe</a> tarafından tasarlandı.</p></div></footer></div>
+
+
+</body></html>

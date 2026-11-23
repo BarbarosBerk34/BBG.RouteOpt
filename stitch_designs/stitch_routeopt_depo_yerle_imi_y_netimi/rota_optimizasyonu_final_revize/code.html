@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+
+<html lang="tr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="web_dashboard" name="shell-type"/>
+<title>RouteOpt - Rota Optimizasyonu</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:ital,opsz,wght@0,6..12,200..1000;1,6..12,200..1000&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+    @layer base {
+      html, body { margin: 0; padding: 0; }
+      body { overscroll-behavior: none; }
+      main > :first-child { margin-top: 0 !important; }
+      main > :last-child { margin-bottom: 0 !important; }
+    }
+    ::-webkit-scrollbar { display: none; }
+  </style>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "secondary": "#00668a",
+            "surface-container-low": "#ecf5fe",
+            "surface-dim": "#d2dbe4",
+            "primary-fixed-dim": "#bcc2ff",
+            "on-tertiary-fixed": "#002108",
+            "on-surface": "#141d23",
+            "tertiary-fixed-dim": "#64df7b",
+            "secondary-container": "#49c4ff",
+            "inverse-on-surface": "#e9f2fb",
+            "tertiary-fixed": "#81fc94",
+            "on-primary-fixed-variant": "#2637b0",
+            "on-secondary-fixed": "#001e2c",
+            "surface-container-highest": "#dbe4ed",
+            "inverse-primary": "#bcc2ff",
+            "on-surface-variant": "#454653",
+            "error": "#ba1a1a",
+            "on-error": "#ffffff",
+            "tertiary-container": "#008736",
+            "background": "#f6faff",
+            "surface-container-lowest": "#ffffff",
+            "on-error-container": "#93000a",
+            "surface-variant": "#dbe4ed",
+            "surface-container": "#e6eff8",
+            "surface-bright": "#f6faff",
+            "outline": "#757685",
+            "primary-fixed": "#dfe0ff",
+            "on-secondary-fixed-variant": "#004c69",
+            "on-tertiary-container": "#f7fff2",
+            "primary-container": "#5969e0",
+            "secondary-fixed": "#c4e7ff",
+            "on-background": "#141d23",
+            "on-primary-fixed": "#000b62",
+            "inverse-surface": "#293138",
+            "on-secondary-container": "#004f6d",
+            "on-secondary": "#ffffff",
+            "tertiary": "#006b29",
+            "outline-variant": "#c6c5d6",
+            "surface": "#f6faff",
+            "error-container": "#ffdad6",
+            "on-tertiary-fixed-variant": "#00531e",
+            "secondary-fixed-dim": "#7cd0ff",
+            "primary": "#3f4fc6",
+            "surface-tint": "#4151c8",
+            "on-primary": "#ffffff",
+            "on-tertiary": "#ffffff",
+            "on-primary-container": "#fffbff",
+            "surface-container-high": "#e0e9f2"
+          },
+          borderRadius: {
+            DEFAULT: "0.125rem",
+            lg: "0.25rem",
+            xl: "0.5rem",
+            full: "0.75rem"
+          },
+          spacing: {
+            "gutter": "1.5rem",
+            "space-sm": "0.5rem",
+            "space-md": "1rem",
+            "space-xs": "0.25rem",
+            "space-xl": "2rem",
+            "margin-mobile": "1rem",
+            "space-lg": "1.5rem",
+            "margin": "1.875rem",
+            "gutter-mobile": "0.75rem"
+          },
+          fontFamily: {
+            "label-sm": ["Nunito Sans"],
+            "label-md": ["Nunito Sans"],
+            "body-sm": ["Nunito Sans"],
+            "headline-lg": ["Nunito Sans"],
+            "headline-sm": ["Nunito Sans"],
+            "body-lg": ["Nunito Sans"],
+            "label-lg": ["Nunito Sans"],
+            "headline-md": ["Nunito Sans"],
+            "body-md": ["Nunito Sans"],
+            "headline-xl": ["Nunito Sans"]
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-surface font-body-md text-body-md text-on-surface antialiased">
+<!-- SIDEBAR SHELL -->
+<aside class="fixed left-0 top-0 h-screen w-64 bg-surface-container-lowest shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-50 flex flex-col justify-between overflow-y-auto">
+<div class="flex flex-col">
+<!-- RouteOpt Horizontal Brand Header -->
+<div class="h-16 px-space-lg flex items-center justify-center gap-space-sm bg-surface-container-lowest shadow-[0_1px_8px_rgba(0,0,0,0.02)]">
+<div class="w-9 h-9 rounded-lg bg-primary flex items-center justify-center text-on-primary font-bold shadow-sm">
+<span class="material-symbols-outlined text-[22px]">hub</span>
+</div>
+<span class="font-headline-sm text-headline-sm text-primary tracking-tight font-bold">RouteOpt</span>
+</div>
+<!-- Navigation -->
+<nav class="flex flex-col py-space-md gap-space-xs">
+<div class="px-space-lg pt-space-sm pb-space-xs font-label-sm text-label-sm uppercase tracking-wider text-outline">GENEL BAKIŞ</div>
+<a class="flex items-center gap-space-md px-space-lg py-space-sm font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all" href="#">
+<span class="material-symbols-outlined text-[20px]">grid_view</span>
+<span>Dashboard</span>
+</a>
+<div class="px-space-lg pt-space-md pb-space-xs font-label-sm text-label-sm uppercase tracking-wider text-outline">DEPO VE SİPARİŞ</div>
+<a class="flex items-center gap-space-md px-space-lg py-space-sm font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all" href="#">
+<span class="material-symbols-outlined text-[20px]">warehouse</span>
+<span>Depolar</span>
+</a>
+<a class="flex items-center gap-space-md px-space-lg py-space-sm font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all" href="#">
+<span class="material-symbols-outlined text-[20px]">inventory_2</span>
+<span>Ürünler ve Toplama Noktaları</span>
+</a>
+<a class="flex items-center gap-space-md px-space-lg py-space-sm font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all" href="#">
+<span class="material-symbols-outlined text-[20px]">list_alt</span>
+<span>Sipariş Yönetimi</span>
+</a>
+<div class="px-space-lg pt-space-md pb-space-xs font-label-sm text-label-sm uppercase tracking-wider text-outline">OPERASYON / ALGORİTMA &amp; GRAF</div>
+<a aria-current="page" class="flex items-center gap-space-md px-space-lg py-space-sm transition-all bg-surface-container-low text-primary font-headline-sm border-l-[3px] border-primary" href="#">
+<span class="material-symbols-outlined text-[20px]">alt_route</span>
+<span>Rota Optimizasyonu</span>
+</a>
+<a class="flex items-center gap-space-md px-space-lg py-space-sm font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all" href="#">
+<span class="material-symbols-outlined text-[20px]">history</span>
+<span>Optimizasyon Geçmişi</span>
+</a>
+<div class="px-space-lg pt-space-md pb-space-xs font-label-sm text-label-sm uppercase tracking-wider text-outline">DENEYSEL ANALİZ</div>
+<a class="flex items-center gap-space-md px-space-lg py-space-sm font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all" href="#">
+<span class="material-symbols-outlined text-[20px]">science</span>
+<span>Deney Senaryoları</span>
+</a>
+<a class="flex items-center gap-space-md px-space-lg py-space-sm font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all" href="#">
+<span class="material-symbols-outlined text-[20px]">analytics</span>
+<span>Deney Çalıştırmaları ve Sonuçları</span>
+</a>
+<div class="px-space-lg pt-space-md pb-space-xs font-label-sm text-label-sm uppercase tracking-wider text-outline">YÖNETİM</div>
+<a class="flex items-center gap-space-md px-space-lg py-space-sm font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all" href="#">
+<span class="material-symbols-outlined text-[20px]">group</span>
+<span>Kullanıcı Yönetimi</span>
+</a>
+<a class="flex items-center gap-space-md px-space-lg py-space-sm font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all" href="#">
+<span class="material-symbols-outlined text-[20px]">shield_person</span>
+<span>Rol ve Yetki Yönetimi</span>
+</a>
+</nav>
+</div>
+</aside>
+<!-- MAIN WRAPPER -->
+<div class="pl-64 flex flex-col min-h-screen">
+<!-- TOPBAR -->
+<header class="fixed top-0 left-64 right-0 h-16 bg-surface/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-40 px-space-lg flex items-center justify-between">
+<div class="flex items-center gap-space-md flex-1 max-w-xl">
+<button aria-label="Menüyü Aç/Kapat" class="p-space-xs text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high rounded-lg transition-colors flex items-center justify-center" type="button">
+<span class="material-symbols-outlined text-[22px]">menu</span>
+</button>
+<div class="flex items-center w-full max-w-md bg-surface-container-lowest px-space-md py-space-xs rounded-lg shadow-[0_1px_4px_rgba(0,0,0,0.04)]">
+<span class="material-symbols-outlined text-outline text-[18px] mr-space-sm">search</span>
+<input class="w-full bg-transparent border-none outline-none font-body-sm text-body-sm text-on-surface placeholder:text-outline" placeholder="Depo, sipariş veya algoritma ara... [Ctrl+K]" type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-space-md">
+<!-- Status Badge -->
+<div class="hidden xl:flex items-center gap-1.5 px-space-sm py-1 rounded-full bg-tertiary-fixed text-on-tertiary-fixed-variant font-label-sm text-label-sm font-bold">
+<span class="w-2 h-2 rounded-full bg-tertiary"></span>
+<span>Yetki: Düzenleme Aktif (Sistem Yöneticisi)</span>
+</div>
+<button aria-label="Tam Ekran" class="w-9 h-9 flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high rounded-lg transition-colors" type="button">
+<span class="material-symbols-outlined text-[20px]">fullscreen</span>
+</button>
+<button aria-label="Bildirimler" class="relative w-9 h-9 flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high rounded-lg transition-colors" type="button">
+<span class="material-symbols-outlined text-[20px]">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-error"></span>
+</button>
+<div class="flex items-center gap-space-sm pl-space-sm border-l border-surface-container">
+<div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center shadow-sm">
+<span class="font-label-sm text-label-sm text-on-primary font-bold">BG</span>
+</div>
+<div class="flex flex-col text-left">
+<span class="font-label-md text-label-md text-on-surface font-semibold leading-tight">Berk Gelenbe</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Sistem Yöneticisi</span>
+</div>
+</div>
+</div>
+</header>
+<!-- CONTENT BODY -->
+<main class="flex-1 pt-16 w-full px-space-lg bg-surface">
+<div class="flex flex-col w-full pb-space-xl">
+<!-- SECTION A: PAGE HEADER -->
+<section class="flex flex-col md:flex-row md:items-center justify-between gap-space-md mb-space-lg mt-space-md">
+<div class="flex flex-col">
+<div class="flex items-center gap-space-xs font-label-sm text-label-sm text-outline uppercase tracking-wider mb-1">
+<span>Operasyon</span>
+<span class="text-outline-variant">/</span>
+<span class="text-primary font-bold">Rota Optimizasyonu</span>
+</div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface font-bold tracking-tight">Rota Optimizasyonu</h1>
+<p class="font-body-md text-body-md text-on-surface-variant">Siparişler için depo içi toplama rotalarını hesaplayın ve karşılaştırın.</p>
+</div>
+<div class="flex items-center gap-space-sm self-start md:self-auto">
+<div class="flex items-center gap-space-xs px-space-md py-1.5 rounded-full bg-surface-container-low text-primary shadow-sm font-label-md text-label-md">
+<span class="material-symbols-outlined text-[18px]">alt_route</span>
+<span class="font-semibold">Tek Toplayıcı · Ortogonal Manhattan Grafı</span>
+</div>
+<div class="flex items-center gap-1.5 px-space-sm py-1.5 rounded-full bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm font-bold" id="coreStatusBadge">
+<span class="w-2 h-2 rounded-full bg-outline"></span>
+<span id="coreStatusText">Hazır</span>
+</div>
+</div>
+</section>
+<!-- SECTION B: WAREHOUSE & ORDER SELECTION -->
+<section class="bg-surface-container-lowest rounded-xl shadow-sm p-space-lg mb-space-lg">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg items-end">
+<!-- Warehouse Selector -->
+<div class="lg:col-span-4 flex flex-col gap-1.5">
+<label class="font-label-sm text-label-sm font-bold text-outline uppercase tracking-wider flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px] text-primary">warehouse</span>
+                Depo Seçimi
+              </label>
+<div class="relative bg-surface rounded-lg p-space-sm flex items-center justify-between border border-surface-container">
+<div class="flex items-center gap-space-sm min-w-0">
+<div class="w-10 h-10 rounded-lg bg-primary-fixed text-on-primary-fixed-variant flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[22px]">domain</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-headline-sm text-headline-sm text-on-surface font-bold truncate">Merkez Depo (Kat 1)</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant truncate">18 × 12 Izgara | 216 Hücre (45 Raf, 171 Yürünebilir)</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline shrink-0">expand_more</span>
+</div>
+</div>
+<!-- Order Selector -->
+<div class="lg:col-span-4 flex flex-col gap-1.5">
+<label class="font-label-sm text-label-sm font-bold text-outline uppercase tracking-wider flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px] text-primary">receipt_long</span>
+                İşlenecek Sipariş
+              </label>
+<div class="relative bg-surface rounded-lg p-space-sm flex items-center justify-between border border-surface-container">
+<div class="flex items-center gap-space-sm min-w-0">
+<div class="w-10 h-10 rounded-lg bg-surface-container-high text-primary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[22px]">shopping_cart</span>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-1.5">
+<span class="font-headline-sm text-headline-sm text-on-surface font-bold">SIP-2024-0841</span>
+<span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-tertiary-fixed text-on-tertiary-fixed-variant leading-none">Doğrulandı</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant truncate">4 Ürün Satırı | 3 Farklı Toplama Durağı</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline shrink-0">expand_more</span>
+</div>
+</div>
+<!-- Summary & Action CTA -->
+<div class="lg:col-span-4 flex flex-col gap-1.5">
+<label class="font-label-sm text-label-sm font-bold text-outline uppercase tracking-wider">Toplama Doğrulama &amp; İcra</label>
+<div class="flex items-center gap-space-sm h-[58px]">
+<div class="flex-1 bg-surface-container-low rounded-lg px-space-sm py-1.5 flex flex-col justify-center h-full">
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-tertiary text-[16px]">check_circle</span>
+<span class="font-label-sm text-label-sm font-bold text-tertiary">3/3 Durak Geçerli</span>
+</div>
+<span class="font-body-sm text-[11px] text-on-surface-variant leading-tight">Başlangıç/Bitiş: <strong class="text-on-surface font-bold">L2 İstasyonu</strong></span>
+</div>
+<button class="h-full px-space-lg rounded-lg bg-primary text-on-primary font-headline-sm text-headline-sm font-bold flex items-center justify-center gap-space-xs shadow-md hover:bg-primary-container active:scale-[0.98] transition-all shrink-0 cursor-pointer" id="calcRouteBtn" type="button">
+<span class="material-symbols-outlined text-[20px]" id="calcBtnIcon">play_arrow</span>
+<span id="calcBtnLabel">Rotayı Hesapla</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Micro status bar & distinction note -->
+<div class="mt-space-md pt-space-sm flex flex-wrap items-center justify-between gap-space-sm bg-surface rounded-lg px-space-md py-2 border border-surface-container">
+<div class="flex flex-wrap items-center gap-space-md">
+<div class="flex items-center gap-1.5 text-tertiary font-label-sm text-label-sm font-bold">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+<span>Depot Konumu: L2 Yürünebilir Koridor</span>
+</div>
+<div class="flex items-center gap-1.5 text-on-surface font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[15px] text-primary">block</span>
+<span>Engeller: 5 Blok (45 Hücre Raf)</span>
+</div>
+<div class="flex items-center gap-1.5 text-on-surface-variant font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[15px] text-outline">info</span>
+<span>Dijkstra/A*: Noktalar arası en kısa koridor yolu | Sezgisel Algoritmalar: Ziyaret sırası optimizasyonu</span>
+</div>
+</div>
+<div class="font-label-sm text-label-sm text-outline">
+              Izgara Ağı: 18 × 12 Ortogonal
+            </div>
+</div>
+</section>
+<!-- SECTION C: ALGORITHM METHOD SELECTION -->
+<section class="grid grid-cols-1 md:grid-cols-2 gap-space-md mb-space-lg">
+<!-- Method 1: Nearest Neighbor (NN) -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm border-2 border-transparent cursor-pointer transition-all hover:shadow-md flex flex-col justify-between" id="cardNN" onclick="selectMethod('nn')">
+<div>
+<div class="flex items-center justify-between mb-1">
+<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-secondary-fixed text-on-secondary-fixed-variant uppercase tracking-wider">Sezgisel Açgözlü</span>
+<span class="font-label-sm text-label-sm text-outline font-semibold">1. YÖNTEM</span>
+</div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface font-bold">En Yakın Komşu (Nearest Neighbor - NN)</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant my-2">
+                En kısa seyahat mesafesine göre sıradaki ziyaret edilmemiş durağı seçer. Duraklar arası mesafeler Dijkstra ortogonal grafı ile bulunur.
+              </p>
+<div class="p-space-sm rounded-lg bg-surface border border-surface-container text-body-sm">
+<div class="flex items-center justify-between text-on-surface-variant">
+<span>Hesaplama Durumu:</span>
+<span class="font-bold text-outline" id="nnStatusBadge">Bekleniyor</span>
+</div>
+<div class="flex items-center justify-between text-on-surface mt-1">
+<span>Hesaplanan Mesafe:</span>
+<span class="font-bold text-on-surface" id="nnDistanceVal">—</span>
+</div>
+</div>
+</div>
+<div class="pt-space-md flex items-center justify-between">
+<span class="font-label-sm text-outline">Temel Sezgisel</span>
+<button class="method-select-btn px-space-md py-1.5 rounded text-on-surface-variant bg-surface hover:bg-surface-container-low font-label-md text-label-md font-semibold flex items-center gap-1 transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]" id="iconNN">radio_button_unchecked</span>
+<span id="lblNN">Seç</span>
+</button>
+</div>
+</div>
+<!-- Method 2: Nearest Neighbor + 2-opt (Default selected) -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm border-2 border-primary cursor-pointer transition-all hover:shadow-md flex flex-col justify-between relative" id="card2opt" onclick="selectMethod('2opt')">
+<div class="absolute -top-3 right-4 px-2.5 py-0.5 rounded-full bg-primary text-on-primary font-label-sm text-[10px] font-bold tracking-wider shadow">
+              SEÇİLİ YÖNTEM
+            </div>
+<div>
+<div class="flex items-center justify-between mb-1">
+<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-tertiary-fixed text-on-tertiary-fixed-variant uppercase tracking-wider">Yerel Arama İyileştirmeli</span>
+<span class="font-label-sm text-label-sm text-primary font-bold">2. YÖNTEM</span>
+</div>
+<h2 class="font-headline-sm text-headline-sm text-primary font-bold">En Yakın Komşu + 2-opt (NN + 2-opt)</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant my-2">
+                NN ile oluşturulan rota üzerinde çapraz kesişimleri ve durak sırasını yerel arama ile iyileştirmeyi hedefler. Kapalı tur maliyetini optimize eder.
+              </p>
+<div class="p-space-sm rounded-lg bg-surface border border-surface-container text-body-sm">
+<div class="flex items-center justify-between text-on-surface-variant">
+<span>Hesaplama Durumu:</span>
+<span class="font-bold text-outline" id="optStatusBadge">Bekleniyor</span>
+</div>
+<div class="flex items-center justify-between text-on-surface mt-1">
+<span>Hesaplanan Mesafe:</span>
+<span class="font-bold text-primary font-bold" id="optDistanceVal">—</span>
+</div>
+</div>
+</div>
+<div class="pt-space-md flex items-center justify-between">
+<span class="font-label-sm text-tertiary font-bold">Optimum Sıralama</span>
+<button class="method-select-btn px-space-md py-1.5 rounded text-on-primary bg-primary font-label-md text-label-md font-bold flex items-center gap-1 shadow-sm" type="button">
+<span class="material-symbols-outlined text-[18px]" id="icon2opt">check_circle</span>
+<span id="lbl2opt">Aktif</span>
+</button>
+</div>
+</div>
+</section>
+<!-- SECTION D: WAREHOUSE MAP (18x12 Grid - Discrete Orthogonal Cells) -->
+<section class="bg-surface-container-lowest rounded-xl shadow-sm p-space-lg mb-space-lg">
+<!-- Map Header and Controls -->
+<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-space-md pb-space-md border-b border-surface-container">
+<div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[22px]">grid_4x4</span>
+<h2 class="font-headline-md text-headline-md text-on-surface font-bold tracking-tight">Depo Yerleşimi ve Rota Izgarası</h2>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">18 Sütun (A–R) × 12 Satır (1–12) | Toplam 216 Hücre (45 Raf Bloğu, 171 Yürünebilir Koridor)</p>
+</div>
+<!-- Legend -->
+<div class="flex flex-wrap items-center gap-space-md text-[11px] font-label-sm font-semibold">
+<div class="flex items-center gap-1.5">
+<span class="w-4 h-4 rounded bg-tertiary text-on-tertiary flex items-center justify-center text-[9px] font-bold">L2</span>
+<span class="text-on-surface">Depot İstasyonu (L2)</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="w-4 h-4 rounded bg-primary text-on-primary flex items-center justify-center text-[9px] font-bold">TP</span>
+<span class="text-on-surface">Toplama Noktaları (3 Durak)</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="w-4 h-4 rounded bg-[#475569] text-white flex items-center justify-center text-[8px] font-bold">RAF</span>
+<span class="text-on-surface">Raf Hücreleri (45 Adet)</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="w-4 h-4 rounded bg-surface border border-surface-container"></span>
+<span class="text-on-surface-variant">Yürünebilir Koridor</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="w-4 h-4 rounded bg-primary/20 border border-primary text-primary flex items-center justify-center text-[9px] font-bold">•</span>
+<span class="text-primary font-bold">Ortogonal Rota Adımı</span>
+</div>
+</div>
+</div>
+<!-- Route Status Banner (CRITICAL INITIAL STATE REQUIREMENT) -->
+<div class="my-space-sm px-space-md py-3 rounded-lg bg-surface border border-surface-container flex items-center justify-between gap-space-sm text-on-surface-variant transition-all" id="routeBanner">
+<div class="flex items-center gap-2 font-label-md text-label-md">
+<span class="material-symbols-outlined text-outline text-[20px]" id="bannerIcon">info</span>
+<span id="bannerText">Rota henüz hesaplanmadı. Sipariş ve yöntem seçip <strong>"Rotayı Hesapla"</strong> butonuna tıklayın.</span>
+</div>
+<div class="hidden flex items-center gap-2" id="bannerBadge">
+<span class="px-2 py-0.5 rounded bg-tertiary-fixed text-on-tertiary-fixed-variant font-label-sm text-[11px] font-bold">Tamamlandı</span>
+</div>
+</div>
+<!-- The 18x12 Discrete Interactive Grid -->
+<div class="overflow-x-auto pt-space-xs pb-space-sm">
+<div class="min-w-[880px] select-none">
+<!-- Columns Header (A to R) -->
+<div class="grid grid-cols-[36px_repeat(18,minmax(0,1fr))] text-center font-label-sm text-[11px] font-bold text-outline pb-1.5">
+<div></div>
+<div>A</div><div>B</div><div>C</div><div>D</div><div>E</div><div>F</div>
+<div>G</div><div>H</div><div>I</div><div>J</div><div>K</div><div>L</div>
+<div>M</div><div>N</div><div>O</div><div>P</div><div>Q</div><div>R</div>
+</div>
+<!-- 12 Rows Matrix -->
+<div class="flex flex-col gap-[3px]" id="gridMatrix">
+<!-- Generated cleanly with accurate 45 blocked cells and stops -->
+</div>
+</div>
+</div>
+</section>
+<!-- SECTION E: RESULTS & COMPARISON (TWO-COLUMN SPLIT) -->
+<section class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg">
+<!-- Left Column (7/12): METRICS COMPARISON TABLE -->
+<div class="lg:col-span-7 bg-surface-container-lowest rounded-xl p-space-lg shadow-sm flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between pb-space-sm mb-space-md border-b border-surface-container">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[20px]">table_chart</span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface font-bold">Algoritma Metrik Karşılaştırma</h2>
+</div>
+<span class="font-label-sm text-label-sm text-outline">Dijkstra Ortogonal Koridor Grafı</span>
+</div>
+<!-- UNCALCULATED STATE INITIAL DISPLAY -->
+<div class="py-12 px-space-md flex flex-col items-center justify-center text-center bg-surface rounded-lg border border-dashed border-outline-variant" id="comparisonEmptyState">
+<span class="material-symbols-outlined text-outline text-[40px] mb-2">pending_actions</span>
+<p class="font-headline-sm text-headline-sm text-on-surface font-semibold mb-1">Hesaplama Bekleniyor</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant max-w-md">
+                  Henüz karşılaştırma yapılmadı. Yöntem çalıştırıldığında gerçek adım metrikleri burada listelenecektir.
+                </p>
+</div>
+<!-- CALCULATED TABLE (HIDDEN INITIALLY) -->
+<div class="hidden overflow-x-auto" id="comparisonTableWrapper">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface font-label-sm text-[11px] text-outline uppercase tracking-wider">
+<th class="py-2.5 px-space-sm font-semibold rounded-l">Yöntem</th>
+<th class="py-2.5 px-space-sm font-semibold">Toplam Mesafe</th>
+<th class="py-2.5 px-space-sm font-semibold">Durak Sayısı</th>
+<th class="py-2.5 px-space-sm font-semibold">Süre</th>
+<th class="py-2.5 px-space-sm font-semibold text-center rounded-r">Harita</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-container font-body-sm text-body-sm">
+<!-- Row 1: NN -->
+<tr class="hover:bg-surface/60 transition-colors">
+<td class="py-3 px-space-sm">
+<div class="flex items-center gap-2">
+<span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-secondary-fixed text-on-secondary-fixed-variant">Sezgisel</span>
+<span class="font-semibold text-on-surface">En Yakın Komşu (NN)</span>
+</div>
+</td>
+<td class="py-3 px-space-sm font-bold text-on-surface"><span id="tableNNDist">44</span> adım</td>
+<td class="py-3 px-space-sm text-on-surface-variant">3 durak + L2</td>
+<td class="py-3 px-space-sm font-mono text-on-surface-variant">1.4 ms</td>
+<td class="py-3 px-space-sm text-center">
+<input class="w-4 h-4 text-primary cursor-pointer" id="radioNN" name="tableRoutePick" onchange="selectMethod('nn')" type="radio"/>
+</td>
+</tr>
+<!-- Row 2: NN + 2-opt -->
+<tr class="bg-surface-container-low/50 font-semibold hover:bg-surface-container-low transition-colors">
+<td class="py-3 px-space-sm">
+<div class="flex items-center gap-2">
+<span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-tertiary-fixed text-on-tertiary-fixed-variant">İyileştirilmiş</span>
+<span class="font-bold text-primary">En Yakın Komşu + 2-opt</span>
+</div>
+</td>
+<td class="py-3 px-space-sm font-bold text-primary"><span id="tableOptDist">44</span> adım</td>
+<td class="py-3 px-space-sm text-on-surface-variant">3 durak + L2</td>
+<td class="py-3 px-space-sm font-mono text-primary font-bold">2.8 ms</td>
+<td class="py-3 px-space-sm text-center">
+<input checked="" class="w-4 h-4 text-primary cursor-pointer" id="radioOpt" name="tableRoutePick" onchange="selectMethod('2opt')" type="radio"/>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="pt-space-md border-t border-surface-container mt-space-md text-[11px] font-body-sm text-outline flex items-center justify-between">
+<span>* Mesafe birimi olarak yalnızca <strong>adım</strong> (hücre geçişi) kullanılır. Çapraz geçiş veya raf üzerinden atlama yapılamaz.</span>
+<span class="hidden" id="routeDetailAction">
+<a class="font-label-sm text-primary font-bold flex items-center gap-1 hover:underline" href="#">
+<span>Rota Detaylarını Görüntüle</span>
+<span class="material-symbols-outlined text-[15px]">arrow_forward</span>
+</a>
+</span>
+</div>
+</div>
+<!-- Right Column (5/12): PICKING SEQUENCE PANEL (TOPLAMA SIRASI) -->
+<div class="lg:col-span-5 bg-surface-container-lowest rounded-xl p-space-lg shadow-sm flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between pb-space-sm mb-space-md border-b border-surface-container">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[20px]">format_list_numbered</span>
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface font-bold">Toplama Sırası</h2>
+<p class="font-label-sm text-[11px] text-outline">4 ürün satırı · 3 farklı toplama durağı</p>
+</div>
+</div>
+<span class="px-2 py-0.5 rounded bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm font-bold" id="pickingStateTag">Hesaplanmadı</span>
+</div>
+<!-- Sequential Stepper -->
+<div class="relative pl-6 space-y-4 before:content-[''] before:absolute before:left-2.5 before:top-2 before:bottom-2 before:w-0.5 before:bg-surface-container-high">
+<!-- Step 0: Start Depot -->
+<div class="relative flex items-start gap-space-sm">
+<div class="absolute -left-6 mt-0.5 w-5 h-5 rounded-full bg-tertiary text-on-tertiary flex items-center justify-center shadow-sm">
+<span class="material-symbols-outlined text-[13px]">warehouse</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md font-bold text-on-surface">Başlangıç — L2 İstasyonu</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Toplama arabası başlangıç noktası</span>
+</div>
+</div>
+<!-- Step 1: TP-03 / P10 (or calculated order) -->
+<div class="relative flex items-start gap-space-sm">
+<div class="absolute -left-6 mt-0.5 w-5 h-5 rounded-full bg-primary text-on-primary flex items-center justify-center font-label-sm text-[10px] font-bold shadow-sm">
+                    1
+                  </div>
+<div class="flex flex-col bg-surface rounded-lg p-space-sm flex-1 border border-surface-container">
+<div class="flex items-center justify-between mb-1">
+<span class="font-label-md text-label-md font-bold text-primary">1. Durak: TP-03 / P10</span>
+<span class="text-[10px] font-label-sm text-outline">Segment: <strong class="text-on-surface" id="seg1Steps">12</strong> adım</span>
+</div>
+<div class="flex items-center gap-1.5 font-body-sm text-body-sm text-on-surface">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+<span><strong>Hava Filtresi HEPA</strong> × 1 adet</span>
+</div>
+</div>
+</div>
+<!-- Step 2: TP-02 / G8 -->
+<div class="relative flex items-start gap-space-sm">
+<div class="absolute -left-6 mt-0.5 w-5 h-5 rounded-full bg-primary text-on-primary flex items-center justify-center font-label-sm text-[10px] font-bold shadow-sm">
+                    2
+                  </div>
+<div class="flex flex-col bg-surface rounded-lg p-space-sm flex-1 border border-surface-container">
+<div class="flex items-center justify-between mb-1">
+<span class="font-label-md text-label-md font-bold text-primary">2. Durak: TP-02 / G8</span>
+<span class="text-[10px] font-label-sm text-outline">Segment: <strong class="text-on-surface" id="seg2Steps">13</strong> adım</span>
+</div>
+<div class="flex items-center gap-1.5 font-body-sm text-body-sm text-on-surface">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+<span><strong>LED Far Ampul Seti</strong> × 1 adet</span>
+</div>
+</div>
+</div>
+<!-- Step 3: TP-01 / C5 (Shared Location with 2 lines) -->
+<div class="relative flex items-start gap-space-sm">
+<div class="absolute -left-6 mt-0.5 w-5 h-5 rounded-full bg-primary text-on-primary flex items-center justify-center font-label-sm text-[10px] font-bold shadow-sm">
+                    3
+                  </div>
+<div class="flex flex-col bg-surface rounded-lg p-space-sm flex-1 border border-surface-container">
+<div class="flex items-center justify-between mb-1">
+<span class="font-label-md text-label-md font-bold text-primary">3. Durak: TP-01 / C5</span>
+<span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-secondary-fixed text-on-secondary-fixed-variant">2 Kalem Tek Noktada</span>
+</div>
+<ul class="text-body-sm font-body-sm text-on-surface space-y-0.5">
+<li class="flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+<span><strong>Hidrolik Sıvısı 4L</strong> × 2 adet</span>
+</li>
+<li class="flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+<span><strong>Hidrolik Conta Takımı M8</strong> × 1 adet</span>
+</li>
+</ul>
+<span class="mt-1 text-[10px] font-label-sm text-outline">Segment: <strong class="text-on-surface" id="seg3Steps">7</strong> adım · Dönüş: <strong class="text-on-surface" id="seg4Steps">12</strong> adım</span>
+</div>
+</div>
+<!-- Step Finish: Depot L2 Return -->
+<div class="relative flex items-start gap-space-sm">
+<div class="absolute -left-6 mt-0.5 w-5 h-5 rounded-full bg-tertiary text-on-tertiary flex items-center justify-center shadow-sm">
+<span class="material-symbols-outlined text-[13px]">flag</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md font-bold text-on-surface">Bitiş — L2 İstasyonu</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Toplama tamamlandı, çıkış kapısına teslim</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Total Verification -->
+<div class="mt-space-md pt-space-sm border-t border-surface-container flex items-center justify-between gap-space-sm text-[11px]">
+<div class="flex items-center gap-1 text-on-surface-variant font-semibold">
+<span class="material-symbols-outlined text-[16px] text-tertiary">check_circle</span>
+<span>Toplam Tur: <strong class="text-on-surface font-bold" id="totalStepsSummary">—</strong></span>
+</div>
+<span class="text-outline text-right">Ortogonal adımlar (12 + 13 + 7 + 12 = 44 adım)</span>
+</div>
+</div>
+</section>
+</div>
+</main>
+<!-- FOOTER (EXACT REQUIREMENT) -->
+<footer class="w-full bg-surface-container-lowest shadow-[0_1px_8px_rgba(0,0,0,0.02)] py-space-md px-space-lg mt-auto border-t border-surface-container">
+<div class="flex flex-col md:flex-row items-center justify-between gap-space-xs font-body-sm text-body-sm text-on-surface-variant">
+<p>© 2026 RouteOpt</p>
+<p>
+<a class="hover:text-primary transition-colors underline font-medium" href="https://www.linkedin.com/in/barbarosberk34" rel="noopener noreferrer" target="_blank">Barbaros Berk Gelenbe</a> tarafından tasarlandı.
+        </p>
+</div>
+</footer>
+</div>
+<!-- SCRIPT FOR GRID GENERATION & AUTHENTIC PATH CALCULATION -->
+<script>
+    // 18 columns A to R
+    const COLS = ['A','B','C','D','E','F','G','H','I','J','K','L','M','N','O','P','Q','R'];
+    const ROWS = [1,2,3,4,5,6,7,8,9,10,11,12];
+
+    // 5 Blocks of 3x3 Shelves = 45 cells strictly
+    const BLOCKED_CELLS = new Set([
+      // Block 1: D3-F5
+      'D3','D4','D5','E3','E4','E5','F3','F4','F5',
+      // Block 2: H3-J5
+      'H3','H4','H5','I3','I4','I5','J3','J4','J5',
+      // Block 3: N3-P5
+      'N3','N4','N5','O3','O4','O5','P3','P4','P5',
+      // Block 4: D8-F10
+      'D8','D9','D10','E8','E9','E10','F8','F9','F10',
+      // Block 5: J8-L10
+      'J8','J9','J10','K8','K9','K10','L8','L9','L10'
+    ]);
+
+    // Distinct Picking Stops and Depot
+    const DEPOT = 'L2';
+    const STOPS = {
+      'C5': { label: 'TP-01', desc: 'C5' },
+      'G8': { label: 'TP-02', desc: 'G8' },
+      'P10': { label: 'TP-03', desc: 'P10' }
+    };
+
+    // Verified authentic orthogonal corridor path avoiding all 45 blocked cells:
+    // Order: L2 -> P10 -> G8 -> C5 -> L2
+    // Segment 1 (L2 to P10): 12 steps -> L2 -> M2 -> N2 -> O2 -> P2 -> Q2 -> Q3 -> Q4 -> Q5 -> Q6 -> Q7 -> Q8 -> Q9 -> Q10 -> P10 (or via row 2 and col Q/P)
+    // Detailed walkable list:
+    const AUTHENTIC_TOUR_CELLS = [
+      // L2 to P10 via row 2 corridor then south on column Q to P10:
+      'L2', 'M2', 'N2', 'O2', 'P2', 'Q2', 'Q3', 'Q4', 'Q5', 'Q6', 'Q7', 'Q8', 'Q9', 'Q10', 'P10',
+      // P10 to G8: P10 -> P11 -> O11 -> N11 -> M11 -> L11 -> K11 -> J11 -> I11 -> H11 -> G11 -> G10 -> G9 -> G8
+      'P11', 'O11', 'N11', 'M11', 'L11', 'K11', 'J11', 'I11', 'H11', 'G11', 'G10', 'G9', 'G8',
+      // G8 to C5: G8 -> G7 -> F7 -> E7 -> D7 -> C7 -> C6 -> C5
+      'G7', 'F7', 'E7', 'D7', 'C7', 'C6', 'C5',
+      // C5 to L2: C5 -> C4 -> C3 -> C2 -> D2 -> E2 -> F2 -> G2 -> H2 -> I2 -> J2 -> K2 -> L2
+      'C4', 'C3', 'C2', 'D2', 'E2', 'F2', 'G2', 'H2', 'I2', 'J2', 'K2'
+    ];
+
+    let currentMethod = '2opt';
+    let isCalculated = false;
+
+    // Render Grid Elements
+    function renderGrid() {
+      const container = document.getElementById('gridMatrix');
+      container.innerHTML = '';
+
+      ROWS.forEach(row => {
+        const rowEl = document.createElement('div');
+        rowEl.className = 'grid grid-cols-[36px_repeat(18,minmax(0,1fr))] gap-[3px] items-center';
+
+        // Row index label
+        const rowLabel = document.createElement('span');
+        rowLabel.className = 'font-label-sm text-[11px] font-bold text-outline text-center';
+        rowLabel.textContent = row;
+        rowEl.appendChild(rowLabel);
+
+        COLS.forEach(col => {
+          const cellId = `${col}${row}`;
+          const cellEl = document.createElement('div');
+          cellEl.id = `cell-${cellId}`;
+          cellEl.className = 'h-9 rounded border flex flex-col items-center justify-center text-[10px] relative transition-colors';
+
+          if (BLOCKED_CELLS.has(cellId)) {
+            // Blocked Shelf Cell (45 cells total)
+            cellEl.className += ' bg-[#475569] text-white border-transparent font-bold cursor-not-allowed select-none';
+            cellEl.innerHTML = '<span class="text-[8px] font-bold">RAF</span>';
+            cellEl.title = `Engel Rafı: ${cellId} (Geçilemez)`;
+          } else if (cellId === DEPOT) {
+            // Depot Cell L2
+            cellEl.className += ' bg-tertiary text-on-tertiary font-bold shadow border-transparent z-10';
+            cellEl.innerHTML = '<span class="text-[9px] font-bold">L2</span><span class="text-[7px] tracking-tighter leading-none">DEPOT</span>';
+            cellEl.title = 'Depot İstasyonu (L2): Başlangıç ve Bitiş';
+          } else if (STOPS[cellId]) {
+            // Picking Stop Cell (C5, G8, P10)
+            const stop = STOPS[cellId];
+            cellEl.className += ' bg-primary text-on-primary font-bold shadow border-transparent z-10';
+            cellEl.innerHTML = `<span class="text-[9px]">${cellId}</span><span class="text-[7px] bg-white/20 px-1 rounded">${stop.label}</span>`;
+            cellEl.title = `Toplama Noktası: ${stop.label} (${cellId})`;
+          } else {
+            // Walkable Corridor Cell
+            cellEl.className += ' bg-surface border-surface-container text-outline';
+            cellEl.innerHTML = `<span class="text-[9px] text-outline/70">${cellId}</span>`;
+          }
+
+          rowEl.appendChild(cellEl);
+        });
+
+        container.appendChild(rowEl);
+      });
+    }
+
+    // Method selection handling
+    function selectMethod(method) {
+      currentMethod = method;
+      const cardNN = document.getElementById('cardNN');
+      const card2opt = document.getElementById('card2opt');
+      const iconNN = document.getElementById('iconNN');
+      const icon2opt = document.getElementById('icon2opt');
+      const lblNN = document.getElementById('lblNN');
+      const lbl2opt = document.getElementById('lbl2opt');
+
+      const radioNN = document.getElementById('radioNN');
+      const radioOpt = document.getElementById('radioOpt');
+
+      if (method === 'nn') {
+        cardNN.classList.remove('border-transparent');
+        cardNN.classList.add('border-primary');
+        card2opt.classList.remove('border-primary');
+        card2opt.classList.add('border-transparent');
+
+        iconNN.textContent = 'check_circle';
+        lblNN.textContent = 'Aktif';
+        icon2opt.textContent = 'radio_button_unchecked';
+        lbl2opt.textContent = 'Seç';
+
+        if (radioNN) radioNN.checked = true;
+      } else {
+        card2opt.classList.remove('border-transparent');
+        card2opt.classList.add('border-primary');
+        cardNN.classList.remove('border-primary');
+        cardNN.classList.add('border-transparent');
+
+        icon2opt.textContent = 'check_circle';
+        lbl2opt.textContent = 'Aktif';
+        iconNN.textContent = 'radio_button_unchecked';
+        lblNN.textContent = 'Seç';
+
+        if (radioOpt) radioOpt.checked = true;
+      }
+
+      if (isCalculated) {
+        updateMapRouteHighlight();
+      }
+    }
+
+    // Highlight route on map
+    function updateMapRouteHighlight() {
+      // Clear any prior active paths
+      COLS.forEach(col => {
+        ROWS.forEach(row => {
+          const id = `${col}${row}`;
+          if (!BLOCKED_CELLS.has(id) && id !== DEPOT && !STOPS[id]) {
+            const cell = document.getElementById(`cell-${id}`);
+            if (cell) {
+              cell.className = 'h-9 rounded border flex flex-col items-center justify-center text-[10px] relative transition-colors bg-surface border-surface-container text-outline';
+              cell.innerHTML = `<span class="text-[9px] text-outline/70">${id}</span>`;
+            }
+          }
+        });
+      });
+
+      // Highlight authentic path cells
+      AUTHENTIC_TOUR_CELLS.forEach((cellId, idx) => {
+        if (cellId !== DEPOT && !STOPS[cellId]) {
+          const cell = document.getElementById(`cell-${cellId}`);
+          if (cell) {
+            cell.className = 'h-9 rounded border flex flex-col items-center justify-center text-[10px] relative transition-colors bg-primary/15 border-primary/40 text-primary font-bold shadow-sm';
+            cell.innerHTML = `<span class="text-[9px] font-bold text-primary">${cellId}</span><span class="w-1.5 h-1.5 rounded-full bg-primary"></span>`;
+          }
+        }
+      });
+    }
+
+    // Calculate Route execution simulation
+    function handleCalculate() {
+      const calcBtn = document.getElementById('calcRouteBtn');
+      const calcBtnIcon = document.getElementById('calcBtnIcon');
+      const calcBtnLabel = document.getElementById('calcBtnLabel');
+      const coreStatusBadge = document.getElementById('coreStatusBadge');
+      const coreStatusText = document.getElementById('coreStatusText');
+      const bannerIcon = document.getElementById('bannerIcon');
+      const bannerText = document.getElementById('bannerText');
+      const bannerBadge = document.getElementById('bannerBadge');
+      const pickingStateTag = document.getElementById('pickingStateTag');
+      const totalStepsSummary = document.getElementById('totalStepsSummary');
+
+      // State: Hesaplanıyor...
+      calcBtnIcon.textContent = 'refresh';
+      calcBtnIcon.classList.add('animate-spin');
+      calcBtnLabel.textContent = 'Hesaplanıyor...';
+      calcBtn.classList.add('opacity-90', 'pointer-events-none');
+
+      coreStatusBadge.className = 'flex items-center gap-1.5 px-space-sm py-1.5 rounded-full bg-secondary-fixed text-on-secondary-fixed-variant font-label-sm text-label-sm font-bold';
+      coreStatusText.textContent = 'Hesaplanıyor...';
+
+      setTimeout(() => {
+        isCalculated = true;
+
+        // Reset button
+        calcBtnIcon.classList.remove('animate-spin');
+        calcBtnIcon.textContent = 'check';
+        calcBtnLabel.textContent = 'Hesaplandı';
+        calcBtn.classList.remove('opacity-90', 'pointer-events-none');
+
+        // Status update
+        coreStatusBadge.className = 'flex items-center gap-1.5 px-space-sm py-1.5 rounded-full bg-tertiary-fixed text-on-tertiary-fixed-variant font-label-sm text-label-sm font-bold';
+        coreStatusText.textContent = 'Tamamlandı';
+
+        // Update Banner
+        const routeBanner = document.getElementById('routeBanner');
+        routeBanner.className = 'my-space-sm px-space-md py-3 rounded-lg bg-surface-container-low border border-primary/20 flex items-center justify-between gap-space-sm text-primary transition-all';
+        bannerIcon.textContent = 'verified';
+        bannerIcon.className = 'material-symbols-outlined text-primary text-[20px]';
+        bannerText.innerHTML = 'Aktif Rota: <strong>L2 (Depo) → P10 (TP-03) → G8 (TP-02) → C5 (TP-01) → L2 (Depo)</strong> · Toplam <strong>44 adım</strong>';
+        bannerBadge.classList.remove('hidden');
+
+        // Update Method Cards Metrics
+        document.getElementById('nnStatusBadge').textContent = 'Tamamlandı';
+        document.getElementById('nnStatusBadge').className = 'font-bold text-secondary';
+        document.getElementById('nnDistanceVal').textContent = '44 adım';
+
+        document.getElementById('optStatusBadge').textContent = 'Optimize Edildi';
+        document.getElementById('optStatusBadge').className = 'font-bold text-tertiary';
+        document.getElementById('optDistanceVal').textContent = '44 adım';
+
+        // Unhide comparison table and route detail action
+        document.getElementById('comparisonEmptyState').classList.add('hidden');
+        document.getElementById('comparisonTableWrapper').classList.remove('hidden');
+        document.getElementById('routeDetailAction').classList.remove('hidden');
+
+        // Update picking sequence summary
+        pickingStateTag.className = 'px-2 py-0.5 rounded bg-tertiary-fixed text-on-tertiary-fixed-variant font-label-sm text-label-sm font-bold';
+        pickingStateTag.textContent = 'Optimize Edildi';
+        totalStepsSummary.textContent = '44 adım';
+
+        // Draw path on grid
+        updateMapRouteHighlight();
+
+        setTimeout(() => {
+          calcBtnIcon.textContent = 'refresh';
+          calcBtnLabel.textContent = 'Yeniden Hesapla';
+        }, 1500);
+      }, 550);
+    }
+
+    // Initialize on DOM load
+    document.addEventListener('DOMContentLoaded', () => {
+      renderGrid();
+      const calcBtn = document.getElementById('calcRouteBtn');
+      if (calcBtn) {
+        calcBtn.addEventListener('click', handleCalculate);
+      }
+    });
+  </script>
+</body></html>

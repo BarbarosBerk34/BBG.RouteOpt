@@ -1,12 +1,52 @@
+using BBG.RouteOpt.Application;
 using BBG.RouteOpt.Persistence;
+using BBG.RouteOpt.Persistence.Identity;
+using BBG.RouteOpt.WebUI.Authorization;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.DataProtection;
+using Microsoft.AspNetCore.Identity;
 
 var builder = WebApplication.CreateBuilder(args);
+
+// Ensure DataProtection keys are stored locally within project directory
+var keysFolder = Path.Combine(builder.Environment.ContentRootPath, "obj", "dp-keys");
+builder.Services.AddDataProtection()
+    .PersistKeysToFileSystem(new DirectoryInfo(keysFolder));
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
 
+// Register RouteOpt Application services (PermissionEvaluator, etc.)
+builder.Services.AddApplicationServices();
+
 // Register RouteOpt Persistence & Identity services
 builder.Services.AddPersistenceServices(builder.Configuration);
+
+// Register custom ClaimsPrincipalFactory to inject FullName and IsActive
+builder.Services.AddScoped<IUserClaimsPrincipalFactory<AppUser>, AppUserClaimsPrincipalFactory>();
+
+// Register dynamic Permission Policy Provider and Authorization Handler
+builder.Services.AddSingleton<IAuthorizationPolicyProvider, PermissionPolicyProvider>();
+builder.Services.AddScoped<IAuthorizationHandler, PermissionAuthorizationHandler>();
+
+// Configure Identity Application Cookie
+builder.Services.ConfigureApplicationCookie(options =>
+{
+    options.LoginPath = "/Account/Login";
+    options.LogoutPath = "/Account/Logout";
+    options.AccessDeniedPath = "/Account/AccessDenied";
+    options.SlidingExpiration = true;
+    options.ExpireTimeSpan = TimeSpan.FromHours(8);
+    options.Cookie.HttpOnly = true;
+    options.Cookie.SameSite = SameSiteMode.Lax;
+    options.Cookie.SecurePolicy = CookieSecurePolicy.SameAsRequest;
+});
+
+// Configure SecurityStamp validation interval (ensures role/status updates reflect promptly)
+builder.Services.Configure<SecurityStampValidatorOptions>(options =>
+{
+    options.ValidationInterval = TimeSpan.FromSeconds(30);
+});
 
 var app = builder.Build();
 
@@ -14,11 +54,11 @@ var app = builder.Build();
 if (!app.Environment.IsDevelopment())
 {
     app.UseExceptionHandler("/Home/Error");
-    // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
     app.UseHsts();
 }
 
 app.UseHttpsRedirection();
+app.UseStaticFiles();
 app.UseRouting();
 
 app.UseAuthentication();

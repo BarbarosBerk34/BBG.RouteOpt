@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+
+<html lang="tr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>RouteOpt - Deney Çalıştırmaları ve Sonuçları</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            primary: {
+              DEFAULT: '#6777ef',
+              dark: '#5a67d8',
+              light: '#ebedfa'
+            },
+            surface: {
+              DEFAULT: '#f4f6f9',
+              card: '#ffffff'
+            }
+          },
+          fontFamily: {
+            sans: ['"Nunito Sans"', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    @layer base {
+      html, body {
+        margin: 0;
+        padding: 0;
+        background-color: #f4f6f9;
+        font-family: "Nunito Sans", sans-serif;
+        color: #34395e;
+      }
+    }
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 4px;
+    }
+  </style>
+</head>
+<body class="bg-[#f4f6f9] text-[#34395e] antialiased">
+<!-- SIDEBAR (Matching Screens 01-08) -->
+<aside class="fixed left-0 top-0 h-full w-64 bg-white shadow-[0_4px_20px_1px_rgba(0,0,0,0.06)] z-50 flex flex-col justify-between select-none">
+<div class="flex flex-col">
+<!-- Centered Logo with Icon and Wordmark Side by Side -->
+<div class="h-16 px-6 flex items-center justify-center gap-2.5 border-b border-slate-100">
+<div class="w-9 h-9 rounded-xl bg-[#6777ef] flex items-center justify-center shadow-md shadow-indigo-200">
+<span class="material-symbols-outlined text-white text-[22px]">hub</span>
+</div>
+<span class="text-xl font-bold tracking-tight text-[#34395e]">Route<span class="text-[#6777ef]">Opt</span></span>
+</div>
+<!-- Navigation Links -->
+<div class="overflow-y-auto max-h-[calc(100vh-64px)] py-4 px-3">
+<nav class="space-y-1">
+<div class="px-3 pt-2 pb-1.5 text-[11px] font-bold text-slate-400 tracking-wider uppercase">GENEL BAKIŞ</div>
+<a class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-sm font-semibold text-slate-600 hover:bg-slate-100/80 hover:text-slate-900 transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px] text-slate-400">dashboard</span>
+<span>Dashboard</span>
+</a>
+<div class="px-3 pt-4 pb-1.5 text-[11px] font-bold text-slate-400 tracking-wider uppercase">DEPO VE SİPARİŞ</div>
+<a class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-sm font-semibold text-slate-600 hover:bg-slate-100/80 hover:text-slate-900 transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px] text-slate-400">warehouse</span>
+<span>Depolar</span>
+</a>
+<a class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-sm font-semibold text-slate-600 hover:bg-slate-100/80 hover:text-slate-900 transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px] text-slate-400">inventory_2</span>
+<span>Ürünler ve Toplama</span>
+</a>
+<a class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-sm font-semibold text-slate-600 hover:bg-slate-100/80 hover:text-slate-900 transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px] text-slate-400">receipt_long</span>
+<span>Sipariş Yönetimi</span>
+</a>
+<div class="px-3 pt-4 pb-1.5 text-[11px] font-bold text-slate-400 tracking-wider uppercase">OPTİMİZASYON</div>
+<a class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-sm font-semibold text-slate-600 hover:bg-slate-100/80 hover:text-slate-900 transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px] text-slate-400">alt_route</span>
+<span>Rota Optimizasyonu</span>
+</a>
+<a class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-sm font-semibold text-slate-600 hover:bg-slate-100/80 hover:text-slate-900 transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px] text-slate-400">history</span>
+<span>Optimizasyon Geçmişi</span>
+</a>
+<div class="px-3 pt-4 pb-1.5 text-[11px] font-bold text-slate-400 tracking-wider uppercase">DENEYSEL ANALİZ</div>
+<a class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-sm font-semibold text-slate-600 hover:bg-slate-100/80 hover:text-slate-900 transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px] text-slate-400">science</span>
+<span>Deney Senaryoları</span>
+</a>
+<!-- Active Item -->
+<a class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-sm font-bold bg-[#6777ef] text-white shadow-sm shadow-indigo-300" href="#">
+<span class="material-symbols-outlined text-[20px] text-white">biotech</span>
+<span>Deney Sonuçları</span>
+</a>
+<div class="px-3 pt-4 pb-1.5 text-[11px] font-bold text-slate-400 tracking-wider uppercase">YÖNETİM</div>
+<a class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-sm font-semibold text-slate-600 hover:bg-slate-100/80 hover:text-slate-900 transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px] text-slate-400">group</span>
+<span>Kullanıcı Yönetimi</span>
+</a>
+<a class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-sm font-semibold text-slate-600 hover:bg-slate-100/80 hover:text-slate-900 transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px] text-slate-400">admin_panel_settings</span>
+<span>Rol ve Yetki Yönetimi</span>
+</a>
+</nav>
+</div>
+</div>
+</aside>
+<!-- MAIN WRAPPER -->
+<div class="pl-64 flex flex-col min-h-screen">
+<!-- TOP HEADER -->
+<header class="fixed top-0 left-64 right-0 h-16 bg-white/95 backdrop-blur shadow-[0_2px_10px_rgba(0,0,0,0.04)] z-40 flex items-center justify-between px-8">
+<!-- Search Input -->
+<div class="flex items-center gap-4 flex-1 max-w-md">
+<div class="relative w-full">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-[19px]">search</span>
+<input class="w-full h-9 pl-9 pr-4 rounded-lg bg-slate-50 text-slate-700 placeholder:text-slate-400 text-sm border border-slate-200 focus:outline-none focus:border-[#6777ef] focus:ring-1 focus:ring-[#6777ef] transition-all" placeholder="Sistem genelinde ara (Modül, Depo, Deney)... [Ctrl+K]" type="text"/>
+</div>
+</div>
+<!-- Right Header Actions: Status Pill + Profile -->
+<div class="flex items-center gap-5">
+<!-- Status Pill -->
+<div class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
+<span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+<span>Yetki: İnceleme ve Çalıştırma Aktif (Sistem Yöneticisi)</span>
+</div>
+<div class="h-6 w-[1px] bg-slate-200"></div>
+<!-- User Profile (Berk Gelenbe) -->
+<div class="flex items-center gap-3 cursor-pointer group">
+<div class="w-9 h-9 rounded-full bg-[#6777ef] flex items-center justify-center text-white font-bold text-xs shadow-sm">
+            BG
+          </div>
+<div class="hidden md:flex flex-col text-left">
+<span class="text-sm font-bold text-slate-800 leading-tight group-hover:text-[#6777ef] transition-colors">Berk Gelenbe</span>
+<span class="text-[11px] text-slate-500 leading-snug">Sistem Yöneticisi</span>
+</div>
+<span class="material-symbols-outlined text-slate-400 text-[18px]">expand_more</span>
+</div>
+</div>
+</header>
+<!-- MAIN CONTENT CONTAINER -->
+<main class="flex-1 pt-20 px-8 pb-10 bg-[#f4f6f9]">
+<div class="flex flex-col w-full gap-6">
+<!-- 1. BREADCRUMB & PAGE HEADER -->
+<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+<div class="flex flex-col">
+<nav class="flex items-center gap-1.5 text-xs text-slate-500 font-semibold mb-1">
+<a class="hover:text-[#6777ef] transition-colors" href="#">Deneysel Analiz</a>
+<span class="text-slate-400">/</span>
+<span class="text-slate-800">Deney Çalıştırmaları ve Sonuçları</span>
+</nav>
+<h1 class="text-2xl font-bold text-slate-800 tracking-tight">Deney Çalıştırmaları ve Sonuçları</h1>
+<p class="text-sm text-slate-500 mt-0.5">Deneyleri çalıştırın, tekrarları takip edin ve optimizasyon yöntemlerinin sonuçlarını karşılaştırın.</p>
+</div>
+<div class="flex items-center gap-3 shrink-0">
+<a class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-lg bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 hover:border-slate-300 font-bold text-sm shadow-sm transition-all" href="#">
+<span class="material-symbols-outlined text-[18px] text-slate-500">open_in_new</span>
+<span>Deney Senaryolarına Git</span>
+</a>
+<button class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-lg bg-[#6777ef] text-white hover:bg-indigo-600 font-bold text-sm shadow-sm shadow-indigo-300 transition-all cursor-pointer" id="btn-open-modal" type="button">
+<span class="material-symbols-outlined text-[19px]">add</span>
+<span>+ Yeni Çalıştırma Başlat</span>
+</button>
+</div>
+</div>
+<!-- 2. SUMMARY CARDS -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+<!-- Card 1: Toplam Çalıştırma -->
+<div class="bg-white p-5 rounded-xl border border-slate-100 shadow-[0_2px_8px_rgba(0,0,0,0.03)] flex items-center justify-between transition-all hover:shadow-md">
+<div class="flex flex-col">
+<span class="text-xs font-bold text-slate-400 tracking-wider uppercase">Toplam Çalıştırma</span>
+<span class="text-2xl font-bold text-slate-800 mt-1">4 Kayıt</span>
+<span class="text-xs text-slate-500 mt-0.5 font-medium">Veritabanında kayıtlı</span>
+</div>
+<div class="w-12 h-12 rounded-xl bg-indigo-50 text-[#6777ef] flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[24px]">list_alt</span>
+</div>
+</div>
+<!-- Card 2: Tamamlanan -->
+<div class="bg-white p-5 rounded-xl border border-slate-100 shadow-[0_2px_8px_rgba(0,0,0,0.03)] flex items-center justify-between transition-all hover:shadow-md">
+<div class="flex flex-col">
+<span class="text-xs font-bold text-slate-400 tracking-wider uppercase">Tamamlanan</span>
+<div class="flex items-baseline gap-2 mt-1">
+<span class="text-2xl font-bold text-slate-800">0</span>
+<span class="text-xs px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 font-bold">%0,0 Tamamlanma</span>
+</div>
+<span class="text-xs text-slate-500 mt-0.5 font-medium">0 / 85 Tekrar Tamamlandı</span>
+</div>
+<div class="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[24px]">task_alt</span>
+</div>
+</div>
+<!-- Card 3: Bekleyen / Devam Eden -->
+<div class="bg-white p-5 rounded-xl border border-slate-100 shadow-[0_2px_8px_rgba(0,0,0,0.03)] flex items-center justify-between transition-all hover:shadow-md">
+<div class="flex flex-col">
+<span class="text-xs font-bold text-slate-400 tracking-wider uppercase">Bekleyen / Devam Eden</span>
+<div class="flex items-baseline gap-2 mt-1">
+<span class="text-2xl font-bold text-slate-800">3</span>
+<span class="text-xs px-2 py-0.5 rounded-full bg-sky-50 text-sky-700 font-bold">Kuyrukta / Bekliyor</span>
+</div>
+<span class="text-xs text-slate-500 mt-0.5 font-medium">Yürütülmeye hazır</span>
+</div>
+<div class="w-12 h-12 rounded-xl bg-sky-50 text-sky-600 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[24px]">hourglass_top</span>
+</div>
+</div>
+<!-- Card 4: Başarısız -->
+<div class="bg-white p-5 rounded-xl border border-slate-100 shadow-[0_2px_8px_rgba(0,0,0,0.03)] flex items-center justify-between transition-all hover:shadow-md">
+<div class="flex flex-col">
+<span class="text-xs font-bold text-slate-400 tracking-wider uppercase">Başarısız</span>
+<div class="flex items-baseline gap-2 mt-1">
+<span class="text-2xl font-bold text-red-600">1</span>
+<span class="text-xs px-2 py-0.5 rounded-full bg-red-50 text-red-700 font-bold">Kısıt Hatası</span>
+</div>
+<span class="text-xs text-red-500 mt-0.5 font-medium">Kısıt Doğrulama Hatası</span>
+</div>
+<div class="w-12 h-12 rounded-xl bg-red-50 text-red-600 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[24px]">error_outline</span>
+</div>
+</div>
+</div>
+<!-- Planned Repetition Note -->
+<div class="flex items-center gap-2 px-4 py-2.5 bg-indigo-50/60 border border-indigo-100 rounded-lg text-xs font-medium text-slate-700">
+<span class="material-symbols-outlined text-[#6777ef] text-[18px]">info</span>
+<span><strong>85 Planlanan Tekrar:</strong> Aktif senaryo şablon toplamı olup, henüz tamamlanmış bir deney koşusu bulunmamaktadır.</span>
+</div>
+<!-- 3. RUN HISTORY TABLE -->
+<div class="bg-white rounded-xl border border-slate-100 shadow-[0_2px_8px_rgba(0,0,0,0.03)] p-6 flex flex-col gap-4">
+<!-- Table Title & Filter Bar -->
+<div class="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-3 bg-slate-50 p-3 rounded-lg border border-slate-200/60">
+<div class="flex-1 flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+<div class="relative flex-1">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-[18px]">search</span>
+<input class="w-full h-9 pl-9 pr-3 rounded-lg bg-white border border-slate-200 text-slate-700 placeholder:text-slate-400 text-xs focus:outline-none focus:border-[#6777ef]" placeholder="Çalıştırma kodu veya senaryo ara..." type="text"/>
+</div>
+<select class="h-9 px-3 rounded-lg bg-white border border-slate-200 text-slate-700 text-xs font-semibold focus:outline-none cursor-pointer">
+<option>Senaryo: Tümü</option>
+<option>DNY-001 - Küçük Ölçekli Sipariş (3 Nokta)</option>
+<option>DNY-002 - Orta Ölçekli Sipariş (6 Nokta)</option>
+<option>DNY-003 - Büyük Ölçekli Sipariş (12 Nokta)</option>
+<option>DNY-004 - Yoğun Toplama Deneyi (20 Nokta)</option>
+</select>
+<select class="h-9 px-3 rounded-lg bg-white border border-slate-200 text-slate-700 text-xs font-semibold focus:outline-none cursor-pointer">
+<option>Durum: Tümü</option>
+<option>Bekliyor</option>
+<option>Başarısız</option>
+</select>
+<select class="h-9 px-3 rounded-lg bg-white border border-slate-200 text-slate-700 text-xs font-semibold focus:outline-none cursor-pointer">
+<option>Depo: Merkez Depo Kat 1</option>
+</select>
+</div>
+<button class="inline-flex items-center justify-center gap-1.5 px-3 h-9 rounded-lg bg-slate-200/70 hover:bg-slate-200 text-slate-600 text-xs font-bold transition-colors cursor-pointer" type="button">
+<span class="material-symbols-outlined text-[16px]">filter_alt_off</span>
+<span>Filtreleri Temizle</span>
+</button>
+</div>
+<!-- Execution Table -->
+<div class="overflow-x-auto rounded-lg border border-slate-200/80">
+<table class="w-full text-left border-collapse text-xs">
+<thead>
+<tr class="bg-slate-50 text-slate-500 font-bold uppercase tracking-wider border-b border-slate-200 select-none">
+<th class="py-3 px-4">Çalıştırma Kodu</th>
+<th class="py-3 px-4">Oluşturulma / Başlangıç Tarihi</th>
+<th class="py-3 px-4">Senaryo</th>
+<th class="py-3 px-4">Depo</th>
+<th class="py-3 px-4 text-center">Planlanan Tekrar</th>
+<th class="py-3 px-4 text-center">Tamamlanan Tekrar</th>
+<th class="py-3 px-4">Durum</th>
+<th class="py-3 px-4 text-right">İşlemler</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-100 text-slate-700">
+<!-- Record 1: EXP-2026-0004 (Selected & Ready) -->
+<tr class="bg-indigo-50/40 hover:bg-indigo-50/70 transition-colors border-l-4 border-l-[#6777ef]">
+<td class="py-3.5 px-4 font-bold text-[#6777ef]">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[18px]">radio_button_checked</span>
+<span>EXP-2026-0004</span>
+</div>
+</td>
+<td class="py-3.5 px-4 text-slate-600 font-medium">20.11.2026 11:20</td>
+<td class="py-3.5 px-4">
+<span class="font-bold text-slate-900">DNY-001</span>
+<span class="text-slate-500 block text-[11px]">Küçük Ölçekli Sipariş Deneyi (3 Nokta)</span>
+</td>
+<td class="py-3.5 px-4 font-medium text-slate-600">Merkez Depo (Kat 1)</td>
+<td class="py-3.5 px-4 text-center font-bold text-slate-800">20</td>
+<td class="py-3.5 px-4 text-center font-bold text-slate-500">0</td>
+<td class="py-3.5 px-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold bg-sky-100 text-sky-800">
+<span class="w-1.5 h-1.5 rounded-full bg-sky-600"></span>
+                      Bekliyor
+                    </span>
+</td>
+<td class="py-3.5 px-4 text-right">
+<div class="inline-flex items-center gap-1.5">
+<button class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-[#6777ef] text-white hover:bg-indigo-600 font-bold shadow-sm transition-all cursor-pointer" type="button">
+<span class="material-symbols-outlined text-[16px]">play_arrow</span>
+                        Deneyi Başlat
+                      </button>
+<button class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold transition-all cursor-pointer" type="button">
+                        Detaylar
+                      </button>
+</div>
+</td>
+</tr>
+<!-- Record 2: EXP-2026-0003 (Missing Points Warning) -->
+<tr class="hover:bg-slate-50 transition-colors">
+<td class="py-3.5 px-4 font-bold text-slate-800">EXP-2026-0003</td>
+<td class="py-3.5 px-4 text-slate-600 font-medium">20.11.2026 10:45</td>
+<td class="py-3.5 px-4">
+<span class="font-bold text-slate-900">DNY-002</span>
+<span class="text-slate-500 block text-[11px]">Orta Ölçekli Sipariş Deneyi (6 Nokta)</span>
+</td>
+<td class="py-3.5 px-4 font-medium text-slate-600">Merkez Depo (Kat 1)</td>
+<td class="py-3.5 px-4 text-center font-bold text-slate-800">20</td>
+<td class="py-3.5 px-4 text-center font-bold text-slate-500">0</td>
+<td class="py-3.5 px-4">
+<div class="flex flex-col gap-0.5">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-100 text-amber-800 w-fit">
+<span class="w-1.5 h-1.5 rounded-full bg-amber-600"></span>
+                        Bekliyor
+                      </span>
+<span class="text-[10px] text-amber-700 font-semibold leading-tight">Yeterli toplama noktası tanımlı değil (3/6)</span>
+</div>
+</td>
+<td class="py-3.5 px-4 text-right">
+<div class="inline-flex items-center gap-1.5">
+<button class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-slate-200 text-slate-400 font-bold cursor-not-allowed" disabled="" type="button">
+<span class="material-symbols-outlined text-[16px]">block</span>
+                        Çalıştırılamaz
+                      </button>
+<button class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold transition-all cursor-pointer" type="button">
+                        Detaylar
+                      </button>
+</div>
+</td>
+</tr>
+<!-- Record 3: EXP-2026-0002 (Failed Constraint Validation) -->
+<tr class="hover:bg-slate-50 transition-colors">
+<td class="py-3.5 px-4 font-bold text-slate-800">EXP-2026-0002</td>
+<td class="py-3.5 px-4 text-slate-600 font-medium">19.11.2026 16:10</td>
+<td class="py-3.5 px-4">
+<span class="font-bold text-slate-900">DNY-003</span>
+<span class="text-slate-500 block text-[11px]">Büyük Ölçekli Sipariş Deneyi (12 Nokta)</span>
+</td>
+<td class="py-3.5 px-4 font-medium text-slate-600">Merkez Depo (Kat 1)</td>
+<td class="py-3.5 px-4 text-center font-bold text-slate-800">20</td>
+<td class="py-3.5 px-4 text-center font-bold text-slate-500">0</td>
+<td class="py-3.5 px-4">
+<div class="flex flex-col gap-0.5">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold bg-red-100 text-red-800 w-fit">
+<span class="w-1.5 h-1.5 rounded-full bg-red-600"></span>
+                        Başarısız
+                      </span>
+<span class="text-[10px] text-red-600 font-semibold leading-tight">Hata: Yetersiz Durak ve Raf Çakışması</span>
+</div>
+</td>
+<td class="py-3.5 px-4 text-right">
+<div class="inline-flex items-center gap-1.5">
+<button class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-red-50 text-red-600 hover:bg-red-100 font-bold border border-red-200 transition-all cursor-pointer" type="button">
+<span class="material-symbols-outlined text-[16px]">report_problem</span>
+                        Hata İncele
+                      </button>
+<button class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold transition-all cursor-pointer" type="button">
+                        Detaylar
+                      </button>
+</div>
+</td>
+</tr>
+<!-- Record 4: EXP-2026-0001 (Missing Points Warning) -->
+<tr class="hover:bg-slate-50 transition-colors">
+<td class="py-3.5 px-4 font-bold text-slate-800">EXP-2026-0001</td>
+<td class="py-3.5 px-4 text-slate-600 font-medium">19.11.2026 09:30</td>
+<td class="py-3.5 px-4">
+<span class="font-bold text-slate-900">DNY-004</span>
+<span class="text-slate-500 block text-[11px]">Yoğun Toplama Deneyi (20 Nokta)</span>
+</td>
+<td class="py-3.5 px-4 font-medium text-slate-600">Merkez Depo (Kat 1)</td>
+<td class="py-3.5 px-4 text-center font-bold text-slate-800">25</td>
+<td class="py-3.5 px-4 text-center font-bold text-slate-500">0</td>
+<td class="py-3.5 px-4">
+<div class="flex flex-col gap-0.5">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-100 text-amber-800 w-fit">
+<span class="w-1.5 h-1.5 rounded-full bg-amber-600"></span>
+                        Bekliyor
+                      </span>
+<span class="text-[10px] text-amber-700 font-semibold leading-tight">Yeterli toplama noktası tanımlı değil (3/20)</span>
+</div>
+</td>
+<td class="py-3.5 px-4 text-right">
+<div class="inline-flex items-center gap-1.5">
+<button class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-slate-200 text-slate-400 font-bold cursor-not-allowed" disabled="" type="button">
+<span class="material-symbols-outlined text-[16px]">block</span>
+                        Çalıştırılamaz
+                      </button>
+<button class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold transition-all cursor-pointer" type="button">
+                        Detaylar
+                      </button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Table Footer Info -->
+<div class="flex items-center justify-between text-xs text-slate-500 pt-1">
+<span>Toplam <strong class="text-slate-800">4 kayıt</strong> gösteriliyor</span>
+<span class="flex items-center gap-1 font-semibold text-slate-400">
+<span class="material-symbols-outlined text-[15px]">sort</span>
+              Sıralama: En yeniden eskiye
+            </span>
+</div>
+</div>
+<!-- 4. SELECTED EXECUTION PANEL (EXP-2026-0004) -->
+<div class="bg-white rounded-xl border border-slate-100 shadow-[0_2px_8px_rgba(0,0,0,0.03)] overflow-hidden">
+<!-- Panel Header -->
+<div class="bg-slate-50/90 border-b border-slate-100 px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-xl bg-[#6777ef] text-white flex items-center justify-center shadow-sm">
+<span class="material-symbols-outlined text-[22px]">science</span>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center gap-2">
+<h2 class="text-base font-bold text-slate-900 leading-tight">Seçili Çalıştırma Özeti — EXP-2026-0004</h2>
+<span class="px-2 py-0.5 rounded text-[11px] font-bold bg-indigo-100 text-[#6777ef]">Aktif Seçim</span>
+</div>
+<span class="text-xs text-slate-500 mt-0.5">Senaryo ve dondurulmuş depo topolojisi (snapshot) hazır</span>
+</div>
+</div>
+<div>
+<button class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#6777ef] text-white hover:bg-indigo-600 font-bold text-sm shadow-md shadow-indigo-300 transition-all cursor-pointer" type="button">
+<span class="material-symbols-outlined text-[20px]">play_arrow</span>
+<span>Deneyi Başlat</span>
+</button>
+</div>
+</div>
+<!-- Panel Body: Read-only Parameters Grid -->
+<div class="p-6 flex flex-col gap-5">
+<div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3.5">
+<div class="p-3 bg-slate-50 rounded-lg border border-slate-100 flex flex-col">
+<span class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Senaryo</span>
+<span class="text-sm font-bold text-slate-800 mt-1">DNY-001</span>
+<span class="text-[11px] text-slate-500 truncate">Küçük Ölçekli Sipariş Deneyi</span>
+</div>
+<div class="p-3 bg-slate-50 rounded-lg border border-slate-100 flex flex-col col-span-2">
+<span class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Depo / Izgara</span>
+<span class="text-sm font-bold text-slate-800 mt-1">Merkez Depo (Kat 1)</span>
+<span class="text-[11px] text-slate-500">18 × 12 Izgara, 45 Raf Engeli, Kapı L2</span>
+</div>
+<div class="p-3 bg-slate-50 rounded-lg border border-slate-100 flex flex-col">
+<span class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Toplama Noktaları</span>
+<span class="text-sm font-bold text-emerald-700 mt-1">3 Nokta Tanımlı</span>
+<span class="text-[11px] text-slate-500 truncate">C5, G8, P10 (Doğrulanmış)</span>
+</div>
+<div class="p-3 bg-slate-50 rounded-lg border border-slate-100 flex flex-col">
+<span class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Rastgelelik Tohumu</span>
+<span class="text-sm font-mono font-bold text-[#6777ef] mt-1">20261120</span>
+<span class="text-[11px] text-slate-500">Deterministik Tohum</span>
+</div>
+<div class="p-3 bg-slate-50 rounded-lg border border-slate-100 flex flex-col">
+<span class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Planlanan / Tamamlanan</span>
+<span class="text-sm font-bold text-slate-800 mt-1">0 / 20 Tekrar</span>
+<span class="text-[11px] text-slate-500">%0 İlerleme</span>
+</div>
+</div>
+<!-- Progress Bar -->
+<div class="p-4 bg-slate-50 rounded-lg border border-slate-100 flex flex-col gap-2">
+<div class="flex items-center justify-between text-xs font-bold">
+<span class="text-slate-800">Çalıştırma İlerlemesi</span>
+<span class="text-slate-500">0 / 20 tekrar tamamlandı (%0 İlerleme) — Durum: Bekliyor (Çalıştırmaya Hazır)</span>
+</div>
+<div class="w-full bg-slate-200 h-2.5 rounded-full overflow-hidden">
+<div class="bg-[#6777ef] h-full rounded-full transition-all duration-300" style="width: 0%;"></div>
+</div>
+</div>
+<!-- Informational alert -->
+<div class="flex items-start gap-2.5 p-3.5 rounded-lg bg-sky-50 border border-sky-200/80 text-sky-900 text-xs">
+<span class="material-symbols-outlined text-sky-600 text-[19px] shrink-0 mt-0.5">info</span>
+<p class="leading-relaxed">
+                Bu çalıştırma, kaydedilmiş senaryo ve dondurulmuş depo topolojisi (<strong>snapshot</strong>) ile yürütülür. Çalıştırma başlatıldığında deterministik örnekler üzerinden algoritmalar sıralı test edilecektir. Henüz tamamlanmış deney bulunmamaktadır.
+              </p>
+</div>
+</div>
+</div>
+<!-- 5. ALGORITHM COMPARISON & EMPTY STATES (CHARTS & METRICS) -->
+<div class="bg-white rounded-xl border border-slate-100 shadow-[0_2px_8px_rgba(0,0,0,0.03)] p-6 flex flex-col gap-6">
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[#6777ef] text-[22px]">compare_arrows</span>
+<h2 class="text-lg font-bold text-slate-900">Algoritma Karşılaştırması</h2>
+</div>
+<p class="text-xs text-slate-500 leading-relaxed">
+              Değerlendirilecek yöntemler: <strong>1. Başlangıç Sipariş Sırası (Referans Temel Hat / Baseline)</strong>, <strong>2. En Yakın Komşu (NN - Açgözlü Sezgisel)</strong>, <strong>3. NN + 2-opt (Yerel İyileştirme)</strong>.
+              <span class="text-[#6777ef] font-semibold block mt-0.5">* Dijkstra algoritması koridor içi en kısa yolları hesaplamak için kullanılır, durak sırası optimizasyonu NN ve 2-opt ile yapılır.</span>
+</p>
+</div>
+<!-- 3 Summary Metrics: Strict "—" without fake numbers -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+<div class="p-4 rounded-xl bg-slate-50 border border-slate-100 flex items-center justify-between">
+<div class="flex flex-col">
+<span class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Ortalama Rota Mesafesi</span>
+<span class="text-2xl font-bold text-slate-400 mt-1">—</span>
+<span class="text-xs text-slate-400 mt-0.5 font-medium">Henüz sonuç yok</span>
+</div>
+<div class="w-10 h-10 rounded-xl bg-slate-100 flex items-center justify-center text-slate-400">
+<span class="material-symbols-outlined text-[20px]">straighten</span>
+</div>
+</div>
+<div class="p-4 rounded-xl bg-slate-50 border border-slate-100 flex items-center justify-between">
+<div class="flex flex-col">
+<span class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Ortalama Hesaplama Süresi</span>
+<span class="text-2xl font-bold text-slate-400 mt-1">—</span>
+<span class="text-xs text-slate-400 mt-0.5 font-medium">Henüz sonuç yok</span>
+</div>
+<div class="w-10 h-10 rounded-xl bg-slate-100 flex items-center justify-center text-slate-400">
+<span class="material-symbols-outlined text-[20px]">timer</span>
+</div>
+</div>
+<div class="p-4 rounded-xl bg-slate-50 border border-slate-100 flex items-center justify-between">
+<div class="flex flex-col">
+<span class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Başlangıca Göre Ortalama İyileşme</span>
+<span class="text-2xl font-bold text-slate-400 mt-1">—</span>
+<span class="text-xs text-slate-400 mt-0.5 font-medium">Henüz sonuç yok</span>
+</div>
+<div class="w-10 h-10 rounded-xl bg-slate-100 flex items-center justify-center text-slate-400">
+<span class="material-symbols-outlined text-[20px]">trending_up</span>
+</div>
+</div>
+</div>
+<!-- Reserved Visualization Empty States (Side by Side) -->
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+<!-- Box 1: Ortalama Rota Mesafesi -->
+<div class="p-5 rounded-xl bg-slate-50 border border-slate-200/70 flex flex-col gap-3">
+<div class="flex items-center justify-between">
+<span class="text-sm font-bold text-slate-800">Ortalama Rota Mesafesi (Adım)</span>
+<span class="text-[11px] font-bold px-2 py-0.5 rounded bg-slate-200 text-slate-600">Hazır Bekliyor</span>
+</div>
+<!-- Professional Empty Chart Box -->
+<div class="h-60 rounded-lg bg-white border border-slate-200/80 p-5 flex flex-col justify-between relative overflow-hidden">
+<div class="w-full flex flex-col justify-between h-36 border-b border-slate-100 opacity-60">
+<div class="w-full border-b border-dashed border-slate-200 flex justify-between text-[10px] text-slate-400"><span>120 adım</span></div>
+<div class="w-full border-b border-dashed border-slate-200 flex justify-between text-[10px] text-slate-400"><span>80 adım</span></div>
+<div class="w-full border-b border-dashed border-slate-200 flex justify-between text-[10px] text-slate-400"><span>40 adım</span></div>
+<div class="w-full flex justify-between text-[10px] text-slate-400"><span>0 adım</span></div>
+</div>
+<div class="grid grid-cols-3 text-center text-xs font-semibold text-slate-400 pt-2">
+<div>1. Başlangıç (Ref)</div>
+<div>2. NN (Açgözlü)</div>
+<div>3. NN + 2-opt</div>
+</div>
+<!-- Empty State Message Overlay -->
+<div class="absolute inset-0 flex flex-col items-center justify-center p-6 bg-white/95 text-center">
+<div class="w-12 h-12 rounded-full bg-slate-100 flex items-center justify-center text-slate-400 mb-2">
+<span class="material-symbols-outlined text-[26px]">bar_chart</span>
+</div>
+<h4 class="text-sm font-bold text-slate-700">Karşılaştırma için henüz yeterli deney sonucu bulunmuyor.</h4>
+<p class="text-xs text-slate-500 max-w-sm mt-1">
+                    Deney çalıştırıldığında yöntem bazlı adım metrikleri ve süre karşılaştırması burada görüntülenecektir.
+                  </p>
+</div>
+</div>
+</div>
+<!-- Box 2: Ortalama Hesaplama Süresi -->
+<div class="p-5 rounded-xl bg-slate-50 border border-slate-200/70 flex flex-col gap-3">
+<div class="flex items-center justify-between">
+<span class="text-sm font-bold text-slate-800">Ortalama Hesaplama Süresi (ms)</span>
+<span class="text-[11px] font-bold px-2 py-0.5 rounded bg-slate-200 text-slate-600">Hazır Bekliyor</span>
+</div>
+<!-- Professional Empty Chart Box -->
+<div class="h-60 rounded-lg bg-white border border-slate-200/80 p-5 flex flex-col justify-between relative overflow-hidden">
+<div class="w-full flex flex-col justify-between h-36 border-b border-slate-100 opacity-60">
+<div class="w-full border-b border-dashed border-slate-200 flex justify-between text-[10px] text-slate-400"><span>15 ms</span></div>
+<div class="w-full border-b border-dashed border-slate-200 flex justify-between text-[10px] text-slate-400"><span>10 ms</span></div>
+<div class="w-full border-b border-dashed border-slate-200 flex justify-between text-[10px] text-slate-400"><span>5 ms</span></div>
+<div class="w-full flex justify-between text-[10px] text-slate-400"><span>0 ms</span></div>
+</div>
+<div class="grid grid-cols-3 text-center text-xs font-semibold text-slate-400 pt-2">
+<div>1. Başlangıç (Ref)</div>
+<div>2. NN (Açgözlü)</div>
+<div>3. NN + 2-opt</div>
+</div>
+<!-- Empty State Message Overlay -->
+<div class="absolute inset-0 flex flex-col items-center justify-center p-6 bg-white/95 text-center">
+<div class="w-12 h-12 rounded-full bg-slate-100 flex items-center justify-center text-slate-400 mb-2">
+<span class="material-symbols-outlined text-[26px]">speed</span>
+</div>
+<h4 class="text-sm font-bold text-slate-700">Karşılaştırma için henüz yeterli deney sonucu bulunmuyor.</h4>
+<p class="text-xs text-slate-500 max-w-sm mt-1">
+                    Deney çalıştırıldığında yöntem bazlı adım metrikleri ve süre karşılaştırması burada görüntülenecektir.
+                  </p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- 6. REPETITION RESULTS & DETAIL PANEL -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+<!-- Left: Repetition Results Table (8 cols) -->
+<div class="lg:col-span-8 bg-white rounded-xl border border-slate-100 shadow-[0_2px_8px_rgba(0,0,0,0.03)] p-6 flex flex-col gap-4">
+<div class="flex items-center justify-between pb-1">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[#6777ef] text-[20px]">table_rows</span>
+<h3 class="text-base font-bold text-slate-800">Tekrar Bazlı Sonuçlar</h3>
+</div>
+<span class="text-xs font-bold text-slate-400 bg-slate-100 px-2.5 py-1 rounded">0 / 20 Tekrar</span>
+</div>
+<!-- Table with Pristine Empty State -->
+<div class="overflow-x-auto rounded-lg border border-slate-200">
+<table class="w-full text-left border-collapse text-xs">
+<thead>
+<tr class="bg-slate-50 text-slate-500 font-bold uppercase tracking-wider border-b border-slate-200">
+<th class="py-3 px-3">Tekrar No</th>
+<th class="py-3 px-3">Örnek Tohum</th>
+<th class="py-3 px-3">Toplama Noktası</th>
+<th class="py-3 px-3 text-right">Başlangıç</th>
+<th class="py-3 px-3 text-right">NN</th>
+<th class="py-3 px-3 text-right">NN + 2-opt</th>
+<th class="py-3 px-3 text-center">İyileşme (%)</th>
+<th class="py-3 px-3">Durum</th>
+<th class="py-3 px-3 text-right">İşlemler</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="py-16 text-center" colspan="9">
+<div class="flex flex-col items-center justify-center gap-2 max-w-sm mx-auto">
+<div class="w-14 h-14 rounded-full bg-slate-100 flex items-center justify-center text-slate-400">
+<span class="material-symbols-outlined text-[28px]">hourglass_disabled</span>
+</div>
+<h4 class="text-base font-bold text-slate-800 mt-2">Henüz tamamlanmış tekrar sonucu bulunmuyor.</h4>
+<p class="text-xs text-slate-500 leading-relaxed text-center">
+                          Deney başlatıldığında her bir tekrar (1-20) için tohum girdileri ve algoritma karşılaştırmaları adım adım listelenecektir.
+                        </p>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Right: Repetition Detail Panel (4 cols) -->
+<div class="lg:col-span-4 bg-white rounded-xl border border-slate-100 shadow-[0_2px_8px_rgba(0,0,0,0.03)] p-6 flex flex-col gap-4">
+<div class="flex items-center gap-2 pb-1">
+<span class="material-symbols-outlined text-[#6777ef] text-[20px]">troubleshoot</span>
+<h3 class="text-base font-bold text-slate-800">Tekrar Detayı</h3>
+</div>
+<div class="p-6 rounded-xl bg-slate-50 border border-dashed border-slate-200 flex flex-col items-center justify-center text-center gap-2.5 min-h-[300px]">
+<div class="w-12 h-12 rounded-xl bg-slate-200/70 flex items-center justify-center text-slate-400">
+<span class="material-symbols-outlined text-[24px]">visibility_off</span>
+</div>
+<h4 class="text-sm font-bold text-slate-700">İncelenecek tekrar seçilmedi.</h4>
+<p class="text-xs text-slate-500 leading-relaxed max-w-xs">
+                Tekrarlar tamamlandıktan sonra bir satır seçerek türetilen tohum, koridor koordinatları, durak sıraları ve ayrıntılı metrikleri inceleyebilirsiniz.
+              </p>
+</div>
+</div>
+</div>
+<!-- 7. REPRODUCIBILITY & SCIENTIFIC METHODOLOGY NOTE -->
+<div class="bg-white rounded-xl border border-slate-100 shadow-[0_2px_8px_rgba(0,0,0,0.03)] p-6 flex flex-col md:flex-row items-start gap-5">
+<div class="w-12 h-12 rounded-xl bg-indigo-50 flex items-center justify-center text-[#6777ef] shrink-0">
+<span class="material-symbols-outlined text-[26px]">verified</span>
+</div>
+<div class="flex flex-col flex-1 gap-2.5">
+<h3 class="text-base font-bold text-slate-800">Deneyin Tekrarlanabilirliği ve Değiştirilemez Anlık Görüntü (Snapshot)</h3>
+<p class="text-xs text-slate-600 leading-relaxed">
+              Her tekrar için senaryo tohumundan türetilen deterministik bir örnek kullanılır. Üç yöntem aynı sipariş ve depo verileriyle eşit koşullarda karşılaştırılır. Çalıştırma anlık görüntüsü kaydedildikten sonra, sonraki senaryo ve depo değişikliklerinden kesinlikle etkilenmez.
+            </p>
+<div class="grid grid-cols-1 md:grid-cols-4 gap-4 pt-2">
+<div class="flex items-start gap-2.5">
+<span class="material-symbols-outlined text-[#6777ef] text-[18px] shrink-0 mt-0.5">check_circle</span>
+<div class="flex flex-col">
+<span class="text-xs font-bold text-slate-800">Deterministik Tohumlama</span>
+<span class="text-[11px] text-slate-500 mt-0.5">Seed + i formülü ile her çalıştırmada aynı rastgele dizilim tekrar üretilebilir.</span>
+</div>
+</div>
+<div class="flex items-start gap-2.5">
+<span class="material-symbols-outlined text-[#6777ef] text-[18px] shrink-0 mt-0.5">balance</span>
+<div class="flex flex-col">
+<span class="text-xs font-bold text-slate-800">Eşit Koşullu Kıyaslama</span>
+<span class="text-[11px] text-slate-500 mt-0.5">Aynı 18x12 ızgara ve aynı duraklar üzerinde 3 yöntem adil şekilde kıyaslanır.</span>
+</div>
+</div>
+<div class="flex items-start gap-2.5">
+<span class="material-symbols-outlined text-[#6777ef] text-[18px] shrink-0 mt-0.5">alt_route</span>
+<div class="flex flex-col">
+<span class="text-xs font-bold text-slate-800">Dijkstra Koridor Çekirdeği</span>
+<span class="text-[11px] text-slate-500 mt-0.5">Engelli koridorlar arasındaki ortogonal en kısa yollar değişmez hassasiyetle hesaplanır.</span>
+</div>
+</div>
+<div class="flex items-start gap-2.5">
+<span class="material-symbols-outlined text-[#6777ef] text-[18px] shrink-0 mt-0.5">lock</span>
+<div class="flex flex-col">
+<span class="text-xs font-bold text-slate-800">Değiştirilemez Kayıt</span>
+<span class="text-[11px] text-slate-500 mt-0.5">Oluşturulan deney snapshot'ı dış etkenlerden yalıtılarak saklanır.</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- FOOTER (Matching Screen 04 and Screen 02 specifications) -->
+<footer class="w-full bg-white border-t border-slate-200 py-4 px-8">
+<div class="flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+<p>© 2026 RouteOpt</p>
+<p>
+<a class="text-[#6777ef] hover:underline font-semibold" href="https://www.linkedin.com/in/barbarosberk34" rel="noopener noreferrer" target="_blank">Barbaros Berk Gelenbe</a> tarafından tasarlandı.
+        </p>
+</div>
+</footer>
+</div>
+<!-- YENİ DENEY ÇALIŞTIRMASI MODAL (Overlay) -->
+<div class="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-sm hidden p-4" id="new-run-modal">
+<div class="w-full max-w-xl bg-white rounded-xl shadow-2xl overflow-hidden flex flex-col border border-slate-100">
+<!-- Modal Header -->
+<div class="p-5 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
+<div class="flex items-center gap-2.5">
+<div class="w-9 h-9 rounded-lg bg-[#6777ef] flex items-center justify-center text-white shadow-sm">
+<span class="material-symbols-outlined text-[20px]">add_task</span>
+</div>
+<div class="flex flex-col">
+<span class="text-base font-bold text-slate-900 leading-tight">Yeni Deney Çalıştırması</span>
+<span class="text-xs text-slate-500">Senaryoyu seçin ve parametreleri teyit edin</span>
+</div>
+</div>
+<button class="w-8 h-8 rounded-lg flex items-center justify-center text-slate-400 hover:text-slate-600 hover:bg-slate-200/60 transition-colors border-0 cursor-pointer" id="btn-close-modal" type="button">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</button>
+</div>
+<!-- Modal Body -->
+<div class="p-6 flex flex-col gap-4 text-xs">
+<div class="flex flex-col gap-1.5">
+<label class="font-bold text-slate-800">Deney Senaryosu</label>
+<select class="h-10 px-3 rounded-lg bg-slate-50 border border-slate-200 text-slate-800 text-xs font-semibold focus:outline-none focus:border-[#6777ef] cursor-pointer">
+<option selected="">DNY-001 — Küçük Ölçekli Sipariş Deneyi (3 Nokta)</option>
+<option>DNY-002 — Orta Ölçekli Sipariş Deneyi (6 Nokta)</option>
+<option>DNY-003 — Büyük Ölçekli Sipariş Deneyi (12 Nokta)</option>
+<option>DNY-004 — Yoğun Toplama Noktası Deneyi (20 Nokta)</option>
+</select>
+<span class="text-[11px] text-slate-500">Senaryo seçimi ilişkili depo ve tohum anlık görüntüsünü kopyalar.</span>
+</div>
+<div class="p-4 rounded-lg bg-slate-50 border border-slate-200 flex flex-col gap-2.5">
+<span class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Senaryo Otomatik Parametreleri</span>
+<div class="grid grid-cols-2 gap-3">
+<div class="flex flex-col">
+<span class="text-[11px] text-slate-500">Hedef Depo:</span>
+<span class="font-bold text-slate-800">Merkez Depo (Kat 1) (18 × 12)</span>
+</div>
+<div class="flex flex-col">
+<span class="text-[11px] text-slate-500">Tekil Toplama Noktası:</span>
+<span class="font-bold text-slate-800">3 Nokta (C5, G8, P10)</span>
+</div>
+<div class="flex flex-col">
+<span class="text-[11px] text-slate-500">Tekrar Sayısı:</span>
+<span class="font-bold text-slate-800">20 Tekrar</span>
+</div>
+<div class="flex flex-col">
+<span class="text-[11px] text-slate-500">Rastgelelik Tohumu (Seed):</span>
+<span class="font-mono font-bold text-[#6777ef]">20261120</span>
+</div>
+</div>
+</div>
+<div class="flex items-start gap-2 p-3 rounded-lg bg-indigo-50/60 border border-indigo-100 text-slate-600 text-xs">
+<span class="material-symbols-outlined text-[#6777ef] text-[17px] shrink-0 mt-0.5">info</span>
+<span>Çalıştırma kaydı oluşturma ile çalıştırmayı başlatma iki ayrı işlemdir. Kayıt oluşturulduğunda kuyruğa 'Bekliyor' olarak eklenir.</span>
+</div>
+</div>
+<!-- Modal Footer -->
+<div class="p-5 bg-slate-50 border-t border-slate-200 flex items-center justify-end gap-2.5">
+<button class="px-4 py-2 rounded-lg bg-white border border-slate-200 text-slate-700 hover:bg-slate-100 font-bold text-xs transition-all cursor-pointer" id="btn-cancel-modal" type="button">
+          İptal
+        </button>
+<button class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#6777ef] text-white hover:bg-indigo-600 font-bold text-xs shadow-sm transition-all cursor-pointer" id="btn-create-run" type="button">
+<span class="material-symbols-outlined text-[17px]">add_circle</span>
+<span>Çalıştırma Kaydı Oluştur</span>
+</button>
+</div>
+</div>
+</div>
+<script>
+    (function() {
+      const modal = document.getElementById('new-run-modal');
+      const openBtn = document.getElementById('btn-open-modal');
+      const closeBtn = document.getElementById('btn-close-modal');
+      const cancelBtn = document.getElementById('btn-cancel-modal');
+      const createBtn = document.getElementById('btn-create-run');
+
+      function toggleModal(show) {
+        if (!modal) return;
+        if (show) {
+          modal.classList.remove('hidden');
+        } else {
+          modal.classList.add('hidden');
+        }
+      }
+
+      if (openBtn) openBtn.addEventListener('click', () => toggleModal(true));
+      if (closeBtn) closeBtn.addEventListener('click', () => toggleModal(false));
+      if (cancelBtn) cancelBtn.addEventListener('click', () => toggleModal(false));
+      if (createBtn) createBtn.addEventListener('click', () => toggleModal(false));
+
+      if (modal) {
+        modal.addEventListener('click', (e) => {
+          if (e.target === modal) toggleModal(false);
+        });
+      }
+    })();
+  </script>
+</body></html>

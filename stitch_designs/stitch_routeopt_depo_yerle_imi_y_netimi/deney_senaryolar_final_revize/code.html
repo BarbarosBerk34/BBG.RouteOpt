@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+
+<html lang="tr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>RouteOpt - Deney Senaryoları</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:ital,opsz,wght@0,6..12,200..1000;1,6..12,200..1000&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "surface-container": "#e6eff8",
+            "on-secondary-fixed": "#001e2c",
+            "on-primary-fixed-variant": "#2637b0",
+            "surface-container-highest": "#dbe4ed",
+            "primary-container": "#5969e0",
+            "inverse-on-surface": "#e9f2fb",
+            "on-secondary-container": "#004f6d",
+            "on-tertiary-container": "#f7fff2",
+            "on-tertiary": "#ffffff",
+            "secondary-fixed-dim": "#7cd0ff",
+            "surface-dim": "#d2dbe4",
+            "secondary-fixed": "#c4e7ff",
+            "tertiary-fixed-dim": "#64df7b",
+            "primary-fixed": "#dfe0ff",
+            "secondary-container": "#49c4ff",
+            "inverse-surface": "#293138",
+            "outline": "#757685",
+            "surface-tint": "#4151c8",
+            "on-primary-container": "#fffbff",
+            "surface-variant": "#dbe4ed",
+            "surface-container-lowest": "#ffffff",
+            "on-primary": "#ffffff",
+            "tertiary-fixed": "#81fc94",
+            "on-error-container": "#93000a",
+            "background": "#f6faff",
+            "on-tertiary-fixed-variant": "#00531e",
+            "surface-container-high": "#e0e9f2",
+            "on-primary-fixed": "#000b62",
+            "inverse-primary": "#bcc2ff",
+            "outline-variant": "#c6c5d6",
+            "surface": "#f6faff",
+            "on-secondary": "#ffffff",
+            "tertiary": "#006b29",
+            "error-container": "#ffdad6",
+            "secondary": "#00668a",
+            "tertiary-container": "#008736",
+            "on-surface-variant": "#454653",
+            "on-tertiary-fixed": "#002108",
+            "surface-container-low": "#ecf5fe",
+            "primary": "#3f4fc6",
+            "error": "#ba1a1a",
+            "surface-bright": "#f6faff",
+            "on-error": "#ffffff",
+            "on-secondary-fixed-variant": "#004c69",
+            "primary-fixed-dim": "#bcc2ff",
+            "on-background": "#141d23",
+            "on-surface": "#141d23"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "fontFamily": {
+            "sans": ["Nunito Sans", "sans-serif"],
+            "body-md": ["Nunito Sans"],
+            "headline-md": ["Nunito Sans"],
+            "headline-lg": ["Nunito Sans"],
+            "label-sm": ["Nunito Sans"],
+            "label-md": ["Nunito Sans"],
+            "label-lg": ["Nunito Sans"],
+            "headline-xl": ["Nunito Sans"],
+            "body-sm": ["Nunito Sans"],
+            "headline-sm": ["Nunito Sans"],
+            "body-lg": ["Nunito Sans"]
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-surface text-on-surface font-sans antialiased min-h-screen flex flex-col selection:bg-primary-fixed selection:text-on-primary-fixed">
+<div class="flex flex-1 min-h-screen">
+<!-- LEFT SIDEBAR -->
+<aside class="w-64 bg-surface-container-lowest border-r border-outline-variant/40 flex flex-col justify-between shrink-0 z-20">
+<div class="flex flex-col">
+<!-- Sidebar Brand Header: ONE horizontal row, centered horizontally -->
+<div class="h-16 border-b border-outline-variant/30 flex items-center justify-center px-4">
+<div class="flex flex-row items-center justify-center gap-2.5">
+<div class="w-7 h-7 text-primary flex items-center justify-center">
+<svg class="w-full h-full" fill="none" viewbox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+<g clip-path="url(#clip0_routeopt)">
+<path clip-rule="evenodd" d="M24 0.757355L47.2426 24L24 47.2426L0.757355 24L24 0.757355ZM21 35.7574V12.2426L9.24264 24L21 35.7574Z" fill="currentColor" fill-rule="evenodd"></path>
+</g>
+<defs>
+<clippath id="clip0_routeopt"><rect fill="white" height="48" width="48"></rect></clippath>
+</defs>
+</svg>
+</div>
+<h1 class="text-on-surface font-bold text-lg tracking-tight">RouteOpt</h1>
+</div>
+</div>
+<!-- Navigation Sections -->
+<nav class="p-3 space-y-4 overflow-y-auto max-h-[calc(100vh-8rem)]">
+<!-- GENEL -->
+<div>
+<span class="px-3 text-[11px] font-bold text-on-surface-variant/70 uppercase tracking-wider">GENEL</span>
+<div class="mt-1 space-y-0.5">
+<a class="flex items-center gap-3 px-3 py-2 rounded text-on-surface hover:bg-surface-container-high transition-colors text-sm font-medium" href="#">
+<span class="material-symbols-outlined text-[20px] text-on-surface-variant">dashboard</span>
+<span>Dashboard</span>
+</a>
+</div>
+</div>
+<!-- DEPO VE SİPARİŞ -->
+<div>
+<span class="px-3 text-[11px] font-bold text-on-surface-variant/70 uppercase tracking-wider">DEPO VE SİPARİŞ</span>
+<div class="mt-1 space-y-0.5">
+<a class="flex items-center gap-3 px-3 py-2 rounded text-on-surface hover:bg-surface-container-high transition-colors text-sm font-medium" href="#">
+<span class="material-symbols-outlined text-[20px] text-on-surface-variant">warehouse</span>
+<span>Depo Yerleşimi</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded text-on-surface hover:bg-surface-container-high transition-colors text-sm font-medium" href="#">
+<span class="material-symbols-outlined text-[20px] text-on-surface-variant">location_on</span>
+<span>Ürünler ve Noktalar</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded text-on-surface hover:bg-surface-container-high transition-colors text-sm font-medium" href="#">
+<span class="material-symbols-outlined text-[20px] text-on-surface-variant">fact_check</span>
+<span>Sipariş Yönetimi</span>
+</a>
+</div>
+</div>
+<!-- OPTİMİZASYON -->
+<div>
+<span class="px-3 text-[11px] font-bold text-on-surface-variant/70 uppercase tracking-wider">OPTİMİZASYON</span>
+<div class="mt-1 space-y-0.5">
+<a class="flex items-center gap-3 px-3 py-2 rounded text-on-surface hover:bg-surface-container-high transition-colors text-sm font-medium" href="#">
+<span class="material-symbols-outlined text-[20px] text-on-surface-variant">alt_route</span>
+<span>Rota Optimizasyonu</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded text-on-surface hover:bg-surface-container-high transition-colors text-sm font-medium" href="#">
+<span class="material-symbols-outlined text-[20px] text-on-surface-variant">history</span>
+<span>Optimizasyon Geçmişi</span>
+</a>
+</div>
+</div>
+<!-- DENEYSEL ANALİZ -->
+<div>
+<span class="px-3 text-[11px] font-bold text-on-surface-variant/70 uppercase tracking-wider">DENEYSEL ANALİZ</span>
+<div class="mt-1 space-y-0.5">
+<a class="flex items-center gap-3 px-3 py-2 rounded bg-primary text-on-primary font-semibold text-sm shadow-sm" href="#">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">science</span>
+<span>Deney Senaryoları</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded text-on-surface hover:bg-surface-container-high transition-colors text-sm font-medium" href="#">
+<span class="material-symbols-outlined text-[20px] text-on-surface-variant">bar_chart</span>
+<span>Deney Sonuçları</span>
+</a>
+</div>
+</div>
+<!-- YÖNETİM -->
+<div>
+<span class="px-3 text-[11px] font-bold text-on-surface-variant/70 uppercase tracking-wider">YÖNETİM</span>
+<div class="mt-1 space-y-0.5">
+<a class="flex items-center gap-3 px-3 py-2 rounded text-on-surface hover:bg-surface-container-high transition-colors text-sm font-medium" href="#">
+<span class="material-symbols-outlined text-[20px] text-on-surface-variant">group</span>
+<span>Kullanıcı Yönetimi</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded text-on-surface hover:bg-surface-container-high transition-colors text-sm font-medium" href="#">
+<span class="material-symbols-outlined text-[20px] text-on-surface-variant">admin_panel_settings</span>
+<span>Rol ve Yetkiler</span>
+</a>
+</div>
+</div>
+</nav>
+</div>
+<div class="p-3 border-t border-outline-variant/30 bg-surface-container-lowest">
+<div class="flex items-center gap-3 p-2 rounded bg-surface-container-low border border-outline-variant/40">
+<div class="w-8 h-8 rounded-full bg-primary-fixed text-on-primary-fixed flex items-center justify-center font-bold text-xs">
+            BG
+          </div>
+<div class="flex flex-col min-w-0">
+<span class="text-xs font-bold text-on-surface truncate">Berk Gelenbe</span>
+<span class="text-[11px] text-on-surface-variant truncate">Sistem Yöneticisi</span>
+</div>
+</div>
+</div>
+</aside>
+<!-- MAIN WRAPPER -->
+<div class="flex-1 flex flex-col min-w-0 bg-surface">
+<!-- TOP HEADER -->
+<header class="h-16 bg-surface-container-lowest border-b border-outline-variant/40 px-6 flex items-center justify-between gap-4 sticky top-0 z-10">
+<!-- Search bar -->
+<div class="flex items-center flex-1 max-w-md">
+<div class="relative w-full">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-[20px]">search</span>
+<input class="w-full pl-10 pr-4 py-1.5 text-xs bg-surface-container-low border border-outline-variant/50 rounded focus:outline-none focus:ring-1 focus:ring-primary focus:border-primary text-on-surface placeholder:text-outline" placeholder="Depo, algoritma veya senaryo ara... [Ctrl+K]" type="text"/>
+</div>
+</div>
+<!-- Right Header Items -->
+<div class="flex items-center gap-3">
+<!-- Role Badge in Green -->
+<div class="inline-flex items-center gap-1.5 px-3 py-1 bg-tertiary-fixed/30 border border-tertiary/30 rounded-full text-tertiary text-xs font-semibold">
+<span class="w-2 h-2 rounded-full bg-tertiary animate-pulse"></span>
+<span>Yetki: İnceleme ve Çalıştırma Aktif (Sistem Yöneticisi)</span>
+</div>
+<!-- Icons -->
+<button class="p-2 text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high rounded transition-colors" title="Tam Ekran">
+<span class="material-symbols-outlined text-[20px]">open_in_full</span>
+</button>
+<button class="p-2 text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high rounded transition-colors relative" title="Bildirimler">
+<span class="material-symbols-outlined text-[20px]">notifications</span>
+<span class="absolute top-1.5 right-1.5 w-2 h-2 bg-error rounded-full"></span>
+</button>
+<div class="h-6 w-px bg-outline-variant/40 mx-1"></div>
+<!-- User avatar summary -->
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center font-bold text-xs tracking-wider">
+              BG
+            </div>
+</div>
+</div>
+</header>
+<!-- PAGE CONTENT AREA -->
+<main class="flex-1 p-6 space-y-6 overflow-y-auto">
+<!-- BREADCRUMB & HEADER ACTIONS -->
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+<div class="space-y-1">
+<div class="flex items-center gap-2 text-xs font-semibold text-on-surface-variant">
+<span>Deneysel Analiz</span>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+<span class="text-primary font-bold">Deney Senaryoları</span>
+</div>
+<h1 class="text-2xl font-bold tracking-tight text-on-surface">Deney Senaryoları</h1>
+<p class="text-xs text-on-surface-variant">
+              Rota optimizasyon yöntemlerini karşılaştırmak için deney koşullarını ve tekrar sayılarını yönetin.
+            </p>
+</div>
+<!-- ACTION BUTTONS -->
+<div class="flex items-center gap-3">
+<button class="inline-flex items-center gap-2 px-4 py-2 bg-primary text-on-primary hover:bg-primary-container transition-colors rounded text-xs font-bold shadow-sm" onclick="document.getElementById('modal-new-scenario').classList.remove('hidden')">
+<span class="material-symbols-outlined text-[18px]">add</span>
+<span>+ Yeni Senaryo</span>
+</button>
+<a class="inline-flex items-center gap-2 px-4 py-2 bg-surface-container-lowest border border-outline-variant hover:bg-surface-container transition-colors rounded text-xs font-semibold text-on-surface" href="#">
+<span>Deney Çalıştırmalarına Git</span>
+<span class="material-symbols-outlined text-[16px]">arrow_outward</span>
+</a>
+</div>
+</div>
+<!-- 3. SUMMARY CARDS (Senaryo Konfigürasyon Özeti) -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+<!-- Toplam Senaryo -->
+<div class="bg-surface-container-lowest p-4 rounded border border-outline-variant/40 shadow-xs flex items-center justify-between">
+<div>
+<p class="text-[11px] font-bold text-on-surface-variant uppercase tracking-wider">Toplam Senaryo</p>
+<h3 class="text-2xl font-bold text-on-surface mt-1">5</h3>
+<p class="text-[11px] text-outline mt-0.5">Kayıtlı Şablon</p>
+</div>
+<div class="w-10 h-10 rounded bg-surface-container-high flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[24px]">folder_copy</span>
+</div>
+</div>
+<!-- Aktif Senaryo -->
+<div class="bg-surface-container-lowest p-4 rounded border border-outline-variant/40 shadow-xs flex items-center justify-between">
+<div>
+<p class="text-[11px] font-bold text-on-surface-variant uppercase tracking-wider">Aktif Senaryo</p>
+<h3 class="text-2xl font-bold text-tertiary mt-1">4</h3>
+<p class="text-[11px] text-outline mt-0.5">Çalıştırılabilir Kapsam</p>
+</div>
+<div class="w-10 h-10 rounded bg-tertiary-fixed/30 flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined text-[24px]">check_circle</span>
+</div>
+</div>
+<!-- Pasif Senaryo -->
+<div class="bg-surface-container-lowest p-4 rounded border border-outline-variant/40 shadow-xs flex items-center justify-between">
+<div>
+<p class="text-[11px] font-bold text-on-surface-variant uppercase tracking-wider">Pasif Senaryo</p>
+<h3 class="text-2xl font-bold text-outline mt-1">1</h3>
+<p class="text-[11px] text-outline mt-0.5">DNY-005 (Kullanım Dışı)</p>
+</div>
+<div class="w-10 h-10 rounded bg-surface-container-high flex items-center justify-center text-outline">
+<span class="material-symbols-outlined text-[24px]">do_not_disturb_on</span>
+</div>
+</div>
+<!-- Planlanan Tekrar (Aktif) -->
+<div class="bg-surface-container-lowest p-4 rounded border border-outline-variant/40 shadow-xs flex items-center justify-between">
+<div>
+<p class="text-[11px] font-bold text-on-surface-variant uppercase tracking-wider">Planlanan Tekrar (Aktif)</p>
+<h3 class="text-2xl font-bold text-primary mt-1">85 Koşu</h3>
+<p class="text-[11px] text-on-surface-variant mt-0.5">20+20+20+25 (Konfigürasyon Toplamı)</p>
+</div>
+<div class="w-10 h-10 rounded bg-primary-fixed/50 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[24px]">repeat</span>
+</div>
+</div>
+</div>
+<!-- MAIN DUAL-PANE VIEW: SCENARIO TABLE & DETAIL PANEL -->
+<div class="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
+<!-- LEFT / CENTER: TABLE (Col 8) -->
+<div class="xl:col-span-8 bg-surface-container-lowest border border-outline-variant/40 rounded overflow-hidden shadow-xs">
+<div class="px-5 py-4 border-b border-outline-variant/30 flex flex-wrap items-center justify-between gap-3 bg-surface-container-low/40">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[20px]">tune</span>
+<h2 class="font-bold text-sm text-on-surface">Kayıtlı Senaryo Listesi</h2>
+<span class="text-xs text-outline font-medium">(5 Şablon Mevcut)</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="text-xs text-outline">Filtre:</span>
+<select class="text-xs py-1 px-2.5 bg-surface-container-lowest border border-outline-variant/60 rounded text-on-surface focus:ring-1 focus:ring-primary">
+<option>Tüm Depolar</option>
+<option selected="">Merkez Depo (Kat 1)</option>
+</select>
+<select class="text-xs py-1 px-2.5 bg-surface-container-lowest border border-outline-variant/60 rounded text-on-surface focus:ring-1 focus:ring-primary">
+<option>Tüm Durumlar</option>
+<option>Yalnızca Çalıştırmaya Hazır</option>
+</select>
+</div>
+</div>
+<!-- TABLE COMPONENT -->
+<div class="overflow-x-auto">
+<table class="w-full text-left text-xs border-collapse">
+<thead>
+<tr class="border-b border-outline-variant/40 bg-surface-container-low text-[11px] font-bold text-on-surface-variant uppercase tracking-wider">
+<th class="py-3 px-3.5">Senaryo Kodu</th>
+<th class="py-3 px-3.5">Senaryo Adı</th>
+<th class="py-3 px-3.5">Depo</th>
+<th class="py-3 px-3.5 text-center">Nokta</th>
+<th class="py-3 px-3.5 text-center">Tekrar</th>
+<th class="py-3 px-3.5">Yöntemler</th>
+<th class="py-3 px-3.5 text-center">Durum</th>
+<th class="py-3 px-3.5">Yürütme Hazırlığı</th>
+<th class="py-3 px-3.5 text-right">İşlemler</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/20">
+<!-- ROW 1: DNY-001 (Selected Row) -->
+<tr class="cursor-pointer bg-primary-fixed/20 hover:bg-primary-fixed/30 transition-colors" id="row-dny-001" onclick="selectScenario('DNY-001')">
+<td class="py-3 px-3.5 font-bold text-primary flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+                      DNY-001
+                    </td>
+<td class="py-3 px-3.5 font-semibold text-on-surface">Küçük Ölçekli Sipariş Deneyi</td>
+<td class="py-3 px-3.5 text-on-surface-variant">Merkez Depo (Kat 1)</td>
+<td class="py-3 px-3.5 text-center font-bold">3</td>
+<td class="py-3 px-3.5 text-center">20 Koşu</td>
+<td class="py-3 px-3.5 text-outline text-[11px]">NN vs NN + 2-opt</td>
+<td class="py-3 px-3.5 text-center">
+<span class="inline-block px-2 py-0.5 rounded text-[10px] font-bold bg-tertiary-fixed/40 text-tertiary border border-tertiary/20">Aktif</span>
+</td>
+<td class="py-3 px-3.5">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11px] font-semibold bg-tertiary-fixed/30 text-tertiary border border-tertiary/30">
+<span class="material-symbols-outlined text-[13px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+                        Çalıştırmaya Hazır
+                      </span>
+</td>
+<td class="py-3 px-3.5 text-right">
+<button class="text-primary hover:text-primary-container p-1 rounded" onclick="event.stopPropagation(); selectScenario('DNY-001');">
+<span class="material-symbols-outlined text-[18px]">visibility</span>
+</button>
+</td>
+</tr>
+<!-- ROW 2: DNY-002 -->
+<tr class="cursor-pointer hover:bg-surface-container-low transition-colors" id="row-dny-002" onclick="selectScenario('DNY-002')">
+<td class="py-3 px-3.5 font-bold text-on-surface">DNY-002</td>
+<td class="py-3 px-3.5 font-semibold text-on-surface">Orta Ölçekli Sipariş Deneyi</td>
+<td class="py-3 px-3.5 text-on-surface-variant">Merkez Depo (Kat 1)</td>
+<td class="py-3 px-3.5 text-center font-bold">6</td>
+<td class="py-3 px-3.5 text-center">20 Koşu</td>
+<td class="py-3 px-3.5 text-outline text-[11px]">NN vs NN + 2-opt</td>
+<td class="py-3 px-3.5 text-center">
+<span class="inline-block px-2 py-0.5 rounded text-[10px] font-bold bg-tertiary-fixed/40 text-tertiary border border-tertiary/20">Aktif</span>
+</td>
+<td class="py-3 px-3.5">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11px] font-semibold bg-amber-50 text-amber-800 border border-amber-300">
+<span class="material-symbols-outlined text-[13px]">warning</span>
+                        Eksik Toplama Noktası
+                      </span>
+</td>
+<td class="py-3 px-3.5 text-right">
+<button class="text-on-surface-variant hover:text-on-surface p-1 rounded" onclick="event.stopPropagation(); selectScenario('DNY-002');">
+<span class="material-symbols-outlined text-[18px]">visibility</span>
+</button>
+</td>
+</tr>
+<!-- ROW 3: DNY-003 -->
+<tr class="cursor-pointer hover:bg-surface-container-low transition-colors" id="row-dny-003" onclick="selectScenario('DNY-003')">
+<td class="py-3 px-3.5 font-bold text-on-surface">DNY-003</td>
+<td class="py-3 px-3.5 font-semibold text-on-surface">Büyük Ölçekli Sipariş Deneyi</td>
+<td class="py-3 px-3.5 text-on-surface-variant">Merkez Depo (Kat 1)</td>
+<td class="py-3 px-3.5 text-center font-bold">12</td>
+<td class="py-3 px-3.5 text-center">20 Koşu</td>
+<td class="py-3 px-3.5 text-outline text-[11px]">NN vs NN + 2-opt</td>
+<td class="py-3 px-3.5 text-center">
+<span class="inline-block px-2 py-0.5 rounded text-[10px] font-bold bg-tertiary-fixed/40 text-tertiary border border-tertiary/20">Aktif</span>
+</td>
+<td class="py-3 px-3.5">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11px] font-semibold bg-amber-50 text-amber-800 border border-amber-300">
+<span class="material-symbols-outlined text-[13px]">warning</span>
+                        Eksik Toplama Noktası
+                      </span>
+</td>
+<td class="py-3 px-3.5 text-right">
+<button class="text-on-surface-variant hover:text-on-surface p-1 rounded" onclick="event.stopPropagation(); selectScenario('DNY-003');">
+<span class="material-symbols-outlined text-[18px]">visibility</span>
+</button>
+</td>
+</tr>
+<!-- ROW 4: DNY-004 -->
+<tr class="cursor-pointer hover:bg-surface-container-low transition-colors" id="row-dny-004" onclick="selectScenario('DNY-004')">
+<td class="py-3 px-3.5 font-bold text-on-surface">DNY-004</td>
+<td class="py-3 px-3.5 font-semibold text-on-surface">Yoğun Toplama Noktası Deneyi</td>
+<td class="py-3 px-3.5 text-on-surface-variant">Merkez Depo (Kat 1)</td>
+<td class="py-3 px-3.5 text-center font-bold">20</td>
+<td class="py-3 px-3.5 text-center">25 Koşu</td>
+<td class="py-3 px-3.5 text-outline text-[11px]">NN vs NN + 2-opt</td>
+<td class="py-3 px-3.5 text-center">
+<span class="inline-block px-2 py-0.5 rounded text-[10px] font-bold bg-tertiary-fixed/40 text-tertiary border border-tertiary/20">Aktif</span>
+</td>
+<td class="py-3 px-3.5">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11px] font-semibold bg-amber-50 text-amber-800 border border-amber-300">
+<span class="material-symbols-outlined text-[13px]">warning</span>
+                        Eksik Toplama Noktası
+                      </span>
+</td>
+<td class="py-3 px-3.5 text-right">
+<button class="text-on-surface-variant hover:text-on-surface p-1 rounded" onclick="event.stopPropagation(); selectScenario('DNY-004');">
+<span class="material-symbols-outlined text-[18px]">visibility</span>
+</button>
+</td>
+</tr>
+<!-- ROW 5: DNY-005 -->
+<tr class="cursor-pointer hover:bg-surface-container-low transition-colors bg-surface-container-low/20 opacity-80" id="row-dny-005" onclick="selectScenario('DNY-005')">
+<td class="py-3 px-3.5 font-bold text-outline">DNY-005</td>
+<td class="py-3 px-3.5 font-semibold text-outline">Tek Noktalı Kontrol Deneyi</td>
+<td class="py-3 px-3.5 text-outline">Merkez Depo (Kat 1)</td>
+<td class="py-3 px-3.5 text-center font-bold text-outline">1</td>
+<td class="py-3 px-3.5 text-center text-outline">10 Koşu</td>
+<td class="py-3 px-3.5 text-outline text-[11px]">NN</td>
+<td class="py-3 px-3.5 text-center">
+<span class="inline-block px-2 py-0.5 rounded text-[10px] font-bold bg-surface-container-highest text-outline border border-outline-variant/60">Pasif</span>
+</td>
+<td class="py-3 px-3.5">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11px] font-semibold bg-surface-container-highest text-outline border border-outline-variant/40">
+<span class="material-symbols-outlined text-[13px]">block</span>
+                        Pasif Senaryo
+                      </span>
+</td>
+<td class="py-3 px-3.5 text-right">
+<button class="text-outline hover:text-on-surface p-1 rounded" onclick="event.stopPropagation(); selectScenario('DNY-005');">
+<span class="material-symbols-outlined text-[18px]">visibility</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Table Info Note -->
+<div class="p-3 bg-surface-container-low/50 border-t border-outline-variant/30 flex items-center justify-between text-[11px] text-on-surface-variant">
+<span class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-primary">info</span>
+                Topoloji Kontrolü: <strong>Merkez Depo (Kat 1)</strong> üzerinde şu an <strong>3 adet fiziksel durak (C5, G8, P10)</strong> tanımlıdır.
+              </span>
+<span>Sayfa 1 / 1</span>
+</div>
+</div>
+<!-- RIGHT SIDE: DETAIL & EXECUTION PANEL (Col 4) -->
+<div class="xl:col-span-4 bg-surface-container-lowest border border-outline-variant/40 rounded p-5 shadow-xs space-y-4" id="detail-panel">
+<!-- Detail Header -->
+<div class="flex items-start justify-between border-b border-outline-variant/30 pb-3">
+<div>
+<div class="flex items-center gap-2">
+<span class="text-sm font-bold text-primary px-2 py-0.5 rounded bg-primary-fixed/40" id="detail-code">DNY-001</span>
+<span class="px-2 py-0.5 rounded text-[11px] font-bold bg-tertiary-fixed/40 text-tertiary border border-tertiary/20" id="detail-status">Aktif</span>
+</div>
+<h3 class="font-bold text-base text-on-surface mt-1.5" id="detail-title">Küçük Ölçekli Sipariş Deneyi</h3>
+</div>
+<div class="px-2.5 py-1 rounded text-xs font-semibold bg-tertiary-fixed/30 text-tertiary border border-tertiary/30 flex items-center gap-1" id="detail-readiness-badge">
+<span class="material-symbols-outlined text-[14px]">check_circle</span>
+<span>Çalıştırmaya Hazır</span>
+</div>
+</div>
+<!-- Parameters Grid -->
+<div class="space-y-3 text-xs">
+<div class="p-3 rounded bg-surface-container-low border border-outline-variant/30 space-y-2">
+<div class="flex justify-between items-center text-on-surface-variant">
+<span>Hedef Depo &amp; Topoloji:</span>
+<span class="font-bold text-on-surface" id="detail-wh">Merkez Depo (Kat 1)</span>
+</div>
+<div class="text-[11px] text-outline flex items-center gap-2">
+<span>18×12 Izgara</span>
+<span>•</span>
+<span>45 Engel</span>
+<span>•</span>
+<span>Kapı L2</span>
+</div>
+</div>
+<!-- Toplama Noktaları -->
+<div class="p-3 rounded bg-surface-container-low border border-outline-variant/30 space-y-1.5">
+<div class="flex justify-between items-center">
+<span class="text-on-surface-variant">Toplama Noktaları:</span>
+<span class="font-bold text-on-surface" id="detail-stops-count">3 Nokta</span>
+</div>
+<p class="text-[11px] text-tertiary font-semibold flex items-center gap-1" id="detail-stops-list">
+<span class="material-symbols-outlined text-[14px]">verified</span>
+                  Tanımlı Duraklar: TP-01 (C5), TP-02 (G8), TP-03 (P10)
+                </p>
+<p class="text-[11px] text-outline" id="detail-stops-sub">Depo topolojisiyle tam uyumlu.</p>
+</div>
+<!-- Tekrar ve Tohum -->
+<div class="grid grid-cols-2 gap-2">
+<div class="p-2.5 rounded bg-surface-container-low border border-outline-variant/30">
+<span class="text-[11px] text-on-surface-variant block">Planlanan Tekrar:</span>
+<span class="text-sm font-bold text-on-surface" id="detail-runs">20 Koşu</span>
+</div>
+<div class="p-2.5 rounded bg-surface-container-low border border-outline-variant/30">
+<span class="text-[11px] text-on-surface-variant block">Tohum (Seed):</span>
+<span class="text-sm font-bold font-mono text-on-surface" id="detail-seed">20261120</span>
+</div>
+</div>
+<!-- Karşılaştırılan Optimizasyon Yöntemleri -->
+<div class="p-3 rounded bg-surface-container-low border border-outline-variant/30 space-y-2">
+<span class="text-[11px] font-bold text-on-surface-variant uppercase tracking-wider block">Karşılaştırılan Yöntemler</span>
+<ul class="space-y-1 text-xs text-on-surface" id="detail-methods">
+<li class="flex items-center gap-2">
+<span class="w-1.5 h-1.5 rounded-full bg-outline"></span>
+<span>1. Başlangıç Sipariş Sırası (Referans)</span>
+</li>
+<li class="flex items-center gap-2">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+<span>2. Nearest Neighbor (Açgözlü Sezgisel)</span>
+</li>
+<li class="flex items-center gap-2">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+<span>3. NN + 2-opt (Yerel İyileştirme)</span>
+</li>
+</ul>
+<p class="text-[11px] text-outline pt-1 border-t border-outline-variant/20 italic leading-relaxed">
+                  En kısa yol Dijkstra grafı ile engeller etrafında hesaplanır, sezgisel yöntemler ise durak ziyaret sırasını optimize eder.
+                </p>
+</div>
+<!-- Validation Message Box -->
+<div class="p-3 rounded bg-tertiary-fixed/20 border border-tertiary/30 text-tertiary text-xs flex items-start gap-2" id="detail-alert-box">
+<span class="material-symbols-outlined text-[18px] shrink-0 text-tertiary">check_circle</span>
+<span id="detail-alert-text">Depoda tanımlı 3 nokta (C5, G8, P10) mevcuttur ve deney konfigürasyonu tamamen doğrulanmıştır.</span>
+</div>
+</div>
+<!-- Execution Action -->
+<div class="pt-2">
+<button class="w-full py-2.5 px-4 rounded bg-primary text-on-primary font-bold text-xs hover:bg-primary-container transition-colors flex items-center justify-center gap-2 shadow-sm" id="btn-execute-scenario">
+<span class="material-symbols-outlined text-[18px]">play_arrow</span>
+<span id="btn-execute-label">Bu Senaryoyla Çalıştırmaya Git</span>
+</button>
+<p class="text-[10px] text-center text-outline mt-1.5" id="btn-execute-hint">
+                Çalıştırma ekranında (Screen 09) tohum sabitlenerek simülasyon başlatılır.
+              </p>
+</div>
+</div>
+</div>
+</main>
+<!-- FOOTER -->
+<footer class="h-12 bg-surface-container-lowest border-t border-outline-variant/30 px-6 flex items-center justify-between text-xs text-on-surface-variant">
+<div>
+<span>© 2026 RouteOpt</span>
+</div>
+<div>
+<span><a class="text-primary hover:underline font-semibold" href="https://www.linkedin.com/in/barbarosberk34" rel="noopener noreferrer" target="_blank">Barbaros Berk Gelenbe</a> tarafından tasarlandı.</span>
+</div>
+</footer>
+</div>
+</div>
+<!-- MODAL: YENİ SENARYO OLUŞTURMA / DÜZENLEME -->
+<div class="fixed inset-0 bg-inverse-surface/60 backdrop-blur-xs flex items-center justify-center p-4 z-50 hidden" id="modal-new-scenario">
+<div class="bg-surface-container-lowest w-full max-w-xl rounded border border-outline-variant/40 shadow-xl overflow-hidden animate-in fade-in zoom-in-95 duration-150">
+<div class="px-5 py-4 border-b border-outline-variant/30 flex items-center justify-between bg-surface-container-low/40">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[20px]">science</span>
+<h3 class="font-bold text-sm text-on-surface">Yeni Deney Senaryosu Tanımla</h3>
+</div>
+<button class="text-outline hover:text-on-surface p-1 rounded" onclick="document.getElementById('modal-new-scenario').classList.add('hidden')">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</button>
+</div>
+<div class="p-5 space-y-4 text-xs">
+<!-- Validation Warning Rule Info -->
+<div class="p-3 bg-surface-container-low rounded border border-outline-variant/40 space-y-1">
+<p class="font-bold text-on-surface text-[11px] flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-primary">policy</span>
+            Doğrulama ve Bütünlük Kuralları:
+          </p>
+<ul class="text-[11px] text-on-surface-variant list-disc list-inside space-y-0.5">
+<li>Tekrar sayısı ve durak adedi pozitif tam sayı olmak zorundadır.</li>
+<li>Depodaki mevcut tanımlı durak sayısı aşılamaz (Merkez Depo için max 3 nokta).</li>
+<li>Çift senaryo kodu engellenir; yeni senaryo değişiklikleri geçmiş koşu anlık görüntülerini (snapshots) etkilemez.</li>
+</ul>
+</div>
+<div class="grid grid-cols-2 gap-3">
+<div>
+<label class="block font-semibold text-on-surface mb-1">Senaryo Kodu *</label>
+<input class="w-full text-xs p-2 bg-surface border border-outline-variant/60 rounded focus:ring-1 focus:ring-primary focus:border-primary text-on-surface font-mono" type="text" value="DNY-006"/>
+</div>
+<div>
+<label class="block font-semibold text-on-surface mb-1">Hedef Depo *</label>
+<select class="w-full text-xs p-2 bg-surface border border-outline-variant/60 rounded focus:ring-1 focus:ring-primary focus:border-primary text-on-surface">
+<option selected="">Merkez Depo (Kat 1) — 3 Nokta Tanımlı</option>
+<option disabled="">Kuzey Lojistik Üssü (Hazırlanıyor)</option>
+</select>
+</div>
+</div>
+<div>
+<label class="block font-semibold text-on-surface mb-1">Senaryo Başlığı / Açıklaması *</label>
+<input class="w-full text-xs p-2 bg-surface border border-outline-variant/60 rounded focus:ring-1 focus:ring-primary focus:border-primary text-on-surface" placeholder="Örn: 3 Noktalı Hızlı Karşılaştırma Deneyi" type="text"/>
+</div>
+<div class="grid grid-cols-3 gap-3">
+<div>
+<label class="block font-semibold text-on-surface mb-1">Toplama Noktası *</label>
+<input class="w-full text-xs p-2 bg-surface border border-outline-variant/60 rounded focus:ring-1 focus:ring-primary focus:border-primary text-on-surface" max="3" min="1" type="number" value="3"/>
+<span class="text-[10px] text-outline mt-0.5 block">Max 3 (Mevcut Depo)</span>
+</div>
+<div>
+<label class="block font-semibold text-on-surface mb-1">Tekrar Sayısı *</label>
+<input class="w-full text-xs p-2 bg-surface border border-outline-variant/60 rounded focus:ring-1 focus:ring-primary focus:border-primary text-on-surface" max="100" min="1" type="number" value="20"/>
+<span class="text-[10px] text-outline mt-0.5 block">1 - 100 arası koşu</span>
+</div>
+<div>
+<label class="block font-semibold text-on-surface mb-1">Tohum (Seed) *</label>
+<input class="w-full text-xs p-2 bg-surface border border-outline-variant/60 rounded focus:ring-1 focus:ring-primary focus:border-primary text-on-surface font-mono" type="text" value="20261125"/>
+<span class="text-[10px] text-outline mt-0.5 block">Tekrarlanabilirlik için</span>
+</div>
+</div>
+<div>
+<label class="block font-semibold text-on-surface mb-1.5">Karşılaştırılacak Algoritmalar</label>
+<div class="space-y-2 p-2.5 bg-surface-container-low rounded border border-outline-variant/40">
+<label class="flex items-center gap-2 text-on-surface cursor-pointer">
+<input checked="" class="rounded border-outline-variant text-primary focus:ring-0" disabled="" type="checkbox"/>
+<span class="font-medium">Başlangıç Sipariş Sırası (Baseline / Ham Sıralama)</span>
+</label>
+<label class="flex items-center gap-2 text-on-surface cursor-pointer">
+<input checked="" class="rounded border-outline-variant text-primary focus:ring-0" type="checkbox"/>
+<span class="font-medium">Nearest Neighbor (NN - Açgözlü Yaklaşım)</span>
+</label>
+<label class="flex items-center gap-2 text-on-surface cursor-pointer">
+<input checked="" class="rounded border-outline-variant text-primary focus:ring-0" type="checkbox"/>
+<span class="font-medium">Nearest Neighbor + 2-opt (Yerel İyileştirme)</span>
+</label>
+</div>
+</div>
+</div>
+<div class="px-5 py-3 border-t border-outline-variant/30 flex items-center justify-end gap-2 bg-surface-container-low/40">
+<button class="px-3.5 py-1.5 rounded border border-outline-variant/60 text-on-surface hover:bg-surface-container-high transition-colors font-semibold text-xs" onclick="document.getElementById('modal-new-scenario').classList.add('hidden')">
+          İptal
+        </button>
+<button class="px-4 py-1.5 rounded bg-primary text-on-primary hover:bg-primary-container transition-colors font-bold text-xs shadow-xs" onclick="document.getElementById('modal-new-scenario').classList.add('hidden')">
+          Senaryoyu Kaydet
+        </button>
+</div>
+</div>
+</div>
+<!-- INTERACTION SCRIPT FOR DETAIL PANEL SWITCHING -->
+<script>
+    const scenarios = {
+      'DNY-001': {
+        code: 'DNY-001',
+        title: 'Küçük Ölçekli Sipariş Deneyi',
+        status: 'Aktif',
+        statusClass: 'bg-tertiary-fixed/40 text-tertiary border-tertiary/20',
+        readiness: 'Çalıştırmaya Hazır',
+        readinessBadgeClass: 'bg-tertiary-fixed/30 text-tertiary border-tertiary/30',
+        readinessIcon: 'check_circle',
+        wh: 'Merkez Depo (Kat 1)',
+        stopsCount: '3 Nokta',
+        stopsList: 'Tanımlı Duraklar: TP-01 (C5), TP-02 (G8), TP-03 (P10)',
+        stopsSub: 'Depo topolojisiyle tam uyumlu.',
+        runs: '20 Koşu',
+        seed: '20261120',
+        methods: [
+          '1. Başlangıç Sipariş Sırası (Referans)',
+          '2. Nearest Neighbor (Açgözlü Sezgisel)',
+          '3. NN + 2-opt (Yerel İyileştirme)'
+        ],
+        alertType: 'success',
+        alertText: 'Depoda tanımlı 3 nokta (C5, G8, P10) mevcuttur ve deney konfigürasyonu tamamen doğrulanmıştır.',
+        canExecute: true
+      },
+      'DNY-002': {
+        code: 'DNY-002',
+        title: 'Orta Ölçekli Sipariş Deneyi',
+        status: 'Aktif',
+        statusClass: 'bg-tertiary-fixed/40 text-tertiary border-tertiary/20',
+        readiness: 'Eksik Toplama Noktası',
+        readinessBadgeClass: 'bg-amber-50 text-amber-800 border-amber-300',
+        readinessIcon: 'warning',
+        wh: 'Merkez Depo (Kat 1)',
+        stopsCount: '6 Nokta',
+        stopsList: 'Gereken: 6 Nokta | Depoda Mevcut: 3 Nokta',
+        stopsSub: 'Mevcut depoda yalnızca 3 nokta tanımlı; 6 nokta gereklidir.',
+        runs: '20 Koşu',
+        seed: '20261121',
+        methods: [
+          '1. Başlangıç Sipariş Sırası (Referans)',
+          '2. Nearest Neighbor (Açgözlü Sezgisel)',
+          '3. NN + 2-opt (Yerel İyileştirme)'
+        ],
+        alertType: 'warning',
+        alertText: 'Mevcut depoda yalnızca 3 nokta tanımlı; 6 nokta gereklidir. Depo genişletilmeden çalıştırılamaz.',
+        canExecute: false
+      },
+      'DNY-003': {
+        code: 'DNY-003',
+        title: 'Büyük Ölçekli Sipariş Deneyi',
+        status: 'Aktif',
+        statusClass: 'bg-tertiary-fixed/40 text-tertiary border-tertiary/20',
+        readiness: 'Eksik Toplama Noktası',
+        readinessBadgeClass: 'bg-amber-50 text-amber-800 border-amber-300',
+        readinessIcon: 'warning',
+        wh: 'Merkez Depo (Kat 1)',
+        stopsCount: '12 Nokta',
+        stopsList: 'Yetersiz durak tanımı (3/12)',
+        stopsSub: 'Bu senaryoyu koşturmak için ek 9 durak koordinatı gereklidir.',
+        runs: '20 Koşu',
+        seed: '20261122',
+        methods: [
+          '1. Başlangıç Sipariş Sırası (Referans)',
+          '2. Nearest Neighbor (Açgözlü Sezgisel)',
+          '3. NN + 2-opt (Yerel İyileştirme)'
+        ],
+        alertType: 'warning',
+        alertText: 'Yetersiz durak tanımı (3/12). Yeterli toplama noktası tanımlanmadan simülasyon başlatılamaz.',
+        canExecute: false
+      },
+      'DNY-004': {
+        code: 'DNY-004',
+        title: 'Yoğun Toplama Noktası Deneyi',
+        status: 'Aktif',
+        statusClass: 'bg-tertiary-fixed/40 text-tertiary border-tertiary/20',
+        readiness: 'Eksik Toplama Noktası',
+        readinessBadgeClass: 'bg-amber-50 text-amber-800 border-amber-300',
+        readinessIcon: 'warning',
+        wh: 'Merkez Depo (Kat 1)',
+        stopsCount: '20 Nokta',
+        stopsList: 'Yetersiz durak tanımı (3/20)',
+        stopsSub: 'Bu senaryoyu koşturmak için ek 17 durak koordinatı gereklidir.',
+        runs: '25 Koşu',
+        seed: '20261123',
+        methods: [
+          '1. Başlangıç Sipariş Sırası (Referans)',
+          '2. Nearest Neighbor (Açgözlü Sezgisel)',
+          '3. NN + 2-opt (Yerel İyileştirme)'
+        ],
+        alertType: 'warning',
+        alertText: 'Yetersiz durak tanımı (3/20). Mevcut ızgara üzerinde tanımlı noktalar yetersizdir.',
+        canExecute: false
+      },
+      'DNY-005': {
+        code: 'DNY-005',
+        title: 'Tek Noktalı Kontrol Deneyi',
+        status: 'Pasif',
+        statusClass: 'bg-surface-container-highest text-outline border-outline-variant/60',
+        readiness: 'Pasif Senaryo',
+        readinessBadgeClass: 'bg-surface-container-highest text-outline border-outline-variant/40',
+        readinessIcon: 'block',
+        wh: 'Merkez Depo (Kat 1)',
+        stopsCount: '1 Nokta',
+        stopsList: 'Kontrol Durağı: TP-01 (C5)',
+        stopsSub: 'Senaryo idari olarak pasife alınmıştır.',
+        runs: '10 Koşu',
+        seed: '20261124',
+        methods: [
+          '1. Nearest Neighbor (Tekil nokta kontrolü)'
+        ],
+        alertType: 'passive',
+        alertText: 'Bu senaryo pasif durumdadır. Çalıştırma başlatılamaz.',
+        canExecute: false
+      }
+    };
+
+    function selectScenario(code) {
+      const data = scenarios[code];
+      if (!data) return;
+
+      // Update selection styling in table
+      ['DNY-001', 'DNY-002', 'DNY-003', 'DNY-004', 'DNY-005'].forEach(c => {
+        const row = document.getElementById('row-' + c.toLowerCase());
+        if (c === code) {
+          row.classList.add('bg-primary-fixed/20');
+        } else {
+          row.classList.remove('bg-primary-fixed/20');
+        }
+      });
+
+      // Update Detail elements
+      document.getElementById('detail-code').textContent = data.code;
+      document.getElementById('detail-title').textContent = data.title;
+      
+      // Status badge
+      const statusEl = document.getElementById('detail-status');
+      statusEl.textContent = data.status;
+      statusEl.className = 'px-2 py-0.5 rounded text-[11px] font-bold border ' + data.statusClass;
+
+      // Readiness badge
+      const readEl = document.getElementById('detail-readiness-badge');
+      readEl.className = 'px-2.5 py-1 rounded text-xs font-semibold border flex items-center gap-1 ' + data.readinessBadgeClass;
+      readEl.innerHTML = `<span class="material-symbols-outlined text-[14px]">${data.readinessIcon}</span><span>${data.readiness}</span>`;
+
+      // Params
+      document.getElementById('detail-wh').textContent = data.wh;
+      document.getElementById('detail-stops-count').textContent = data.stopsCount;
+      document.getElementById('detail-stops-list').innerHTML = `<span class="material-symbols-outlined text-[14px]">${data.canExecute ? 'verified' : 'info'}</span> ${data.stopsList}`;
+      document.getElementById('detail-stops-sub').textContent = data.stopsSub;
+      document.getElementById('detail-runs').textContent = data.runs;
+      document.getElementById('detail-seed').textContent = data.seed;
+
+      // Methods list
+      const methodsList = document.getElementById('detail-methods');
+      methodsList.innerHTML = data.methods.map(m => `
+        <li class="flex items-center gap-2">
+          <span class="w-1.5 h-1.5 rounded-full ${data.canExecute ? 'bg-primary' : 'bg-outline'}"></span>
+          <span>${m}</span>
+        </li>
+      `).join('');
+
+      // Alert box
+      const alertBox = document.getElementById('detail-alert-box');
+      const alertText = document.getElementById('detail-alert-text');
+      alertText.textContent = data.alertText;
+
+      if (data.alertType === 'success') {
+        alertBox.className = 'p-3 rounded bg-tertiary-fixed/20 border border-tertiary/30 text-tertiary text-xs flex items-start gap-2';
+        alertBox.querySelector('.material-symbols-outlined').textContent = 'check_circle';
+      } else if (data.alertType === 'warning') {
+        alertBox.className = 'p-3 rounded bg-amber-50 border border-amber-300 text-amber-800 text-xs flex items-start gap-2';
+        alertBox.querySelector('.material-symbols-outlined').textContent = 'warning';
+      } else {
+        alertBox.className = 'p-3 rounded bg-surface-container-high border border-outline-variant/40 text-outline text-xs flex items-start gap-2';
+        alertBox.querySelector('.material-symbols-outlined').textContent = 'block';
+      }
+
+      // Execute button state
+      const btn = document.getElementById('btn-execute-scenario');
+      const btnLabel = document.getElementById('btn-execute-label');
+      const btnHint = document.getElementById('btn-execute-hint');
+
+      if (data.canExecute) {
+        btn.disabled = false;
+        btn.className = 'w-full py-2.5 px-4 rounded bg-primary text-on-primary font-bold text-xs hover:bg-primary-container transition-colors flex items-center justify-center gap-2 shadow-sm cursor-pointer';
+        btnLabel.textContent = 'Bu Senaryoyla Çalıştırmaya Git';
+        btnHint.textContent = 'Çalıştırma ekranında (Screen 09) tohum sabitlenerek simülasyon başlatılır.';
+      } else {
+        btn.disabled = true;
+        btn.className = 'w-full py-2.5 px-4 rounded bg-surface-container-highest text-outline font-bold text-xs cursor-not-allowed flex items-center justify-center gap-2 border border-outline-variant/40';
+        btnLabel.textContent = 'Deneyi Çalıştır (Devre Dışı)';
+        btnHint.textContent = data.status === 'Pasif' ? 'Pasif senaryolar çalıştırılamaz.' : 'Yeterli toplama noktası tanımlı değil (Mevcut depoda yalnızca 3 nokta kayıtlı).';
+      }
+    }
+  </script>
+</body></html>

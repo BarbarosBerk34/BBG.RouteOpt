@@ -1,5 +1,10 @@
+using BBG.RouteOpt.Application.PickingLocations;
+using BBG.RouteOpt.Application.Products;
+using BBG.RouteOpt.Application.Warehouses;
+using BBG.RouteOpt.Application.WarehouseLayouts;
 using BBG.RouteOpt.Persistence.Context;
 using BBG.RouteOpt.Persistence.Identity;
+using BBG.RouteOpt.Persistence.Services;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
@@ -30,10 +35,18 @@ public static class DependencyInjection
             options.Password.RequireUppercase = false;
             options.Password.RequireNonAlphanumeric = false;
             options.Password.RequiredLength = 6;
-            options.User.RequireUniqueEmail = true;
+            options.User.RequireUniqueEmail = false;
+            options.SignIn.RequireConfirmedAccount = false;
+            options.SignIn.RequireConfirmedEmail = false;
         })
         .AddEntityFrameworkStores<RouteOptDbContext>()
         .AddDefaultTokenProviders();
+
+        // Application persistence services
+        services.AddScoped<IWarehouseService, WarehouseService>();
+        services.AddScoped<IWarehouseLayoutService, WarehouseLayoutService>();
+        services.AddScoped<IPickingLocationService, PickingLocationService>();
+        services.AddScoped<IProductService, ProductService>();
 
         return services;
     }

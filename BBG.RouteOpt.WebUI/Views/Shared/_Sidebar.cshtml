@@ -1,0 +1,150 @@
+@using BBG.RouteOpt.WebUI.Models.Navigation
+@using BBG.RouteOpt.Application.Authorization
+@inject IPermissionEvaluator PermissionEvaluator
+@{
+    var currentController = ViewContext.RouteData.Values["controller"]?.ToString() ?? "Home";
+    var currentAction = ViewContext.RouteData.Values["action"]?.ToString() ?? "Index";
+    var currentPageQuery = ViewContext.HttpContext.Request.Query["page"].ToString();
+
+    var rawMenuGroups = NavigationMenuProvider.GetSidebarMenu();
+
+    bool IsChildActive(MenuItemViewModel child)
+    {
+        if (!string.Equals(child.Controller, currentController, StringComparison.OrdinalIgnoreCase))
+            return false;
+
+        if (!string.Equals(child.Action, currentAction, StringComparison.OrdinalIgnoreCase))
+            return false;
+
+        if (child.RouteValues != null)
+        {
+            var childPage = child.RouteValues.GetType().GetProperty("page")?.GetValue(child.RouteValues)?.ToString();
+            if (!string.IsNullOrEmpty(childPage))
+            {
+                return string.Equals(childPage, currentPageQuery, StringComparison.OrdinalIgnoreCase);
+            }
+        }
+
+        return string.IsNullOrEmpty(currentPageQuery);
+    }
+
+    // Yetki bazlı filtreleme
+    var filteredGroups = new List<MenuGroupViewModel>();
+    foreach (var group in rawMenuGroups)
+    {
+        var visibleItems = new List<MenuItemViewModel>();
+
+        foreach (var item in group.Items)
+        {
+            if (item.HasChildren)
+            {
+                // Alt menüleri kullanıcının yetkilerine göre filtrele
+                var visibleChildren = item.Children
+                    .Where(c => string.IsNullOrEmpty(c.RequiredPermission) || PermissionEvaluator.HasPermission(User, c.RequiredPermission))
+                    .ToList();
+
+                if (visibleChildren.Count > 0)
+                {
+                    var filteredItem = new MenuItemViewModel
+                    {
+                        Title = item.Title,
+                        Icon = item.Icon,
+                        Controller = item.Controller,
+                        Action = item.Action,
+                        RouteValues = item.RouteValues,
+                        RequiredPermission = item.RequiredPermission,
+                        Children = visibleChildren
+                    };
+                    visibleItems.Add(filteredItem);
+                }
+            }
+            else
+            {
+                if (string.IsNullOrEmpty(item.RequiredPermission) || PermissionEvaluator.HasPermission(User, item.RequiredPermission))
+                {
+                    visibleItems.Add(item);
+                }
+            }
+        }
+
+        if (visibleItems.Count > 0)
+        {
+            filteredGroups.Add(new MenuGroupViewModel
+            {
+                Header = group.Header,
+                Items = visibleItems
+            });
+        }
+    }
+}
+
+<div class="main-sidebar sidebar-style-2">
+    <aside id="sidebar-wrapper">
+        <div class="sidebar-brand">
+            <a asp-controller="Home" asp-action="Index">
+                <img alt="RouteOpt" src="~/assets/otika/img/logo.png" class="header-logo" />
+                <span class="logo-name">RouteOpt</span>
+            </a>
+        </div>
+        <ul class="sidebar-menu">
+            @foreach (var group in filteredGroups)
+            {
+                if (!string.IsNullOrEmpty(group.Header))
+                {
+                    <li class="menu-header">@group.Header</li>
+                }
+
+                foreach (var item in group.Items)
+                {
+                    if (item.HasChildren)
+                    {
+                        var isParentActive = item.Children.Any(IsChildActive);
+
+                        <li class="dropdown @(isParentActive ? "active" : "")">
+                            <a href="#" class="menu-toggle nav-link has-dropdown @(isParentActive ? "toggled" : "")">
+                                <i data-feather="@(item.Icon ?? "folder")"></i>
+                                <span>@item.Title</span>
+                            </a>
+                            <ul class="dropdown-menu" style="@(isParentActive ? "display: block;" : "")">
+                                @foreach (var child in item.Children)
+                                {
+                                    var childActive = IsChildActive(child);
+                                    var pageVal = child.RouteValues?.GetType().GetProperty("page")?.GetValue(child.RouteValues)?.ToString();
+                                    var moduleVal = child.RouteValues?.GetType().GetProperty("module")?.GetValue(child.RouteValues)?.ToString();
+
+                                    <li class="@(childActive ? "active" : "")">
+                                        @if (!string.IsNullOrEmpty(pageVal))
+                                        {
+                                            <a class="nav-link" asp-controller="@child.Controller" asp-action="@child.Action" asp-route-page="@pageVal" asp-route-module="@moduleVal">
+                                                @child.Title
+                                            </a>
+                                        }
+                                        else
+                                        {
+                                            <a class="nav-link" asp-controller="@child.Controller" asp-action="@child.Action">
+                                                @child.Title
+                                            </a>
+                                        }
+                                    </li>
+                                }
+                            </ul>
+                        </li>
+                    }
+                    else
+                    {
+                        var isItemActive = string.Equals(item.Controller, currentController, StringComparison.OrdinalIgnoreCase) &&
+                                           string.Equals(item.Action, currentAction, StringComparison.OrdinalIgnoreCase) &&
+                                           string.IsNullOrEmpty(currentPageQuery);
+
+                        <li class="@(isItemActive ? "active" : "")">
+                            <a class="nav-link" asp-controller="@item.Controller" asp-action="@item.Action">
+                                <i data-feather="@(item.Icon ?? "circle")"></i>
+                                <span>@item.Title</span>
+                            </a>
+                        </li>
+                    }
+                }
+            }
+        </ul>
+    </aside>
+</div>

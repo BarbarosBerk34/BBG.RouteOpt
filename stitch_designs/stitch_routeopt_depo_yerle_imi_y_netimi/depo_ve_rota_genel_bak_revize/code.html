@@ -1,0 +1,438 @@
+<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0" name="viewport"><meta content="web_dashboard" name="shell-type"><link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"><style>@layer base { html, body { margin: 0; padding: 0; } body { overscroll-behavior: none; } main > :first-child { margin-top: 0 !important; } main > :last-child { margin-bottom: 0 !important; } } ::-webkit-scrollbar { display: none; }</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "secondary": "#00668a", "error": "#ba1a1a", "surface-dim": "#d2dbe4", "surface-container-lowest": "#ffffff", "secondary-fixed": "#c4e7ff", "primary-fixed": "#dfe0ff", "secondary-fixed-dim": "#7cd0ff", "tertiary-fixed": "#81fc94", "surface-container-high": "#e0e9f2", "surface-container": "#e6eff8", "on-surface": "#141d23", "tertiary-container": "#008736", "error-container": "#ffdad6", "outline-variant": "#c6c5d6", "surface-bright": "#f6faff", "on-background": "#141d23", "on-secondary-fixed-variant": "#004c69", "surface-container-low": "#ecf5fe", "primary-fixed-dim": "#bcc2ff", "primary": "#3f4fc6", "tertiary": "#006b29", "on-tertiary-fixed": "#002108", "surface-variant": "#dbe4ed", "surface": "#f6faff", "tertiary-fixed-dim": "#64df7b", "secondary-container": "#49c4ff", "inverse-primary": "#bcc2ff", "surface-tint": "#4151c8", "on-primary-fixed": "#000b62", "on-tertiary-container": "#f7fff2", "inverse-on-surface": "#e9f2fb", "on-error": "#ffffff", "on-primary": "#ffffff", "background": "#f6faff", "on-secondary-container": "#004f6d", "on-surface-variant": "#454653", "on-primary-container": "#fffbff", "on-secondary": "#ffffff", "outline": "#757685", "on-error-container": "#93000a", "on-primary-fixed-variant": "#2637b0", "surface-container-highest": "#dbe4ed", "inverse-surface": "#293138", "on-tertiary": "#ffffff", "on-secondary-fixed": "#001e2c", "on-tertiary-fixed-variant": "#00531e", "primary-container": "#5969e0" }, "borderRadius": { "DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem" }, "spacing": { "space-md": "1rem", "space-sm": "0.5rem", "space-xs": "0.25rem", "gutter-mobile": "0.75rem", "space-lg": "1.5rem", "gutter": "1.5rem", "space-xl": "2rem", "margin": "1.875rem", "margin-mobile": "1rem" }, "fontFamily": { "headline-xl": [ "Nunito Sans" ], "body-lg": [ "Nunito Sans" ], "headline-sm": [ "Nunito Sans" ], "headline-lg": [ "Nunito Sans" ], "label-sm": [ "Nunito Sans" ], "label-md": [ "Nunito Sans" ], "headline-md": [ "Nunito Sans" ], "body-md": [ "Nunito Sans" ], "label-lg": [ "Nunito Sans" ], "body-sm": [ "Nunito Sans" ] }, "fontSize": { "headline-xl": [ "30px", { "lineHeight": "38px", "fontWeight": "700" } ], "body-lg": [ "15px", { "lineHeight": "24px", "fontWeight": "400" } ], "headline-sm": [ "16px", { "lineHeight": "24px", "fontWeight": "600" } ], "headline-lg": [ "24px", { "lineHeight": "32px", "fontWeight": "700" } ], "label-sm": [ "10px", { "lineHeight": "14px", "letterSpacing": "0.5px", "fontWeight": "700" } ], "label-md": [ "12px", { "lineHeight": "16px", "letterSpacing": "0.3px", "fontWeight": "600" } ], "headline-md": [ "20px", { "lineHeight": "28px", "fontWeight": "600" } ], "body-md": [ "13px", { "lineHeight": "20px", "fontWeight": "400" } ], "label-lg": [ "14px", { "lineHeight": "20px", "fontWeight": "600" } ], "body-sm": [ "12px", { "lineHeight": "18px", "fontWeight": "400" } ] } } } };</script></head><body class="bg-surface font-body-md text-on-surface antialiased"><aside class="fixed left-0 top-0 h-full w-64 bg-surface-container-lowest shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-50 flex flex-col justify-between select-none"><div class="flex flex-col"><div class="py-4 px-space-md flex flex-row items-center justify-center bg-surface-container-lowest shadow-[0_1px_4px_rgba(0,0,0,0.02)] gap-2.5"><div class="w-10 h-10 rounded-xl bg-primary flex items-center justify-center shadow-[0_2px_6px_rgba(63,79,198,0.25)] shrink-0"><span class="material-symbols-outlined text-on-primary text-[24px]">hub</span></div><span class="font-headline-sm text-headline-sm text-primary tracking-tight font-bold leading-tight">RouteOpt</span></div><div class="overflow-y-auto max-h-[calc(100vh-140px)] py-space-sm px-space-sm"><nav data-active-classes="bg-primary-container text-on-primary-container font-bold shadow-sm"><div class="px-space-sm pt-space-sm pb-space-xs font-label-sm text-label-sm text-outline tracking-wider uppercase">GENEL BAKIŞ</div><a aria-current="page" class="flex items-center px-space-sm py-2 rounded-lg transition-all mb-0.5 bg-primary-container text-on-primary-container font-bold shadow-sm" data-path="dashboard" href="#">Dashboard</a><div class="px-space-sm pt-space-md pb-space-xs font-label-sm text-label-sm text-outline tracking-wider uppercase">DEPO VE SİPARİŞ</div><a class="flex items-center px-space-sm py-2 rounded-lg font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all mb-0.5" data-path="depolar" href="#">Depolar</a><a class="flex items-center px-space-sm py-2 rounded-lg font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all mb-0.5" data-path="urunler-ve-toplama-noktalari" href="#">Ürünler ve Toplama Noktaları</a><a class="flex items-center px-space-sm py-2 rounded-lg font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all mb-0.5" data-path="siparis-yonetimi" href="#">Sipariş Yönetimi</a><div class="px-space-sm pt-space-md pb-space-xs font-label-sm text-label-sm text-outline tracking-wider uppercase">OPTİMİZASYON</div><a class="flex items-center px-space-sm py-2 rounded-lg font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all mb-0.5" data-path="rota-optimizasyonu" href="#">Rota Optimizasyonu</a><a class="flex items-center px-space-sm py-2 rounded-lg font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all mb-0.5" data-path="optimizasyon-gecmisi" href="#">Optimizasyon Geçmişi</a><div class="px-space-sm pt-space-md pb-space-xs font-label-sm text-label-sm text-outline tracking-wider uppercase">DENEYSEL ANALİZ</div><a class="flex items-center px-space-sm py-2 rounded-lg font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all mb-0.5" data-path="deney-senaryolari" href="#">Deney Senaryoları</a><a class="flex items-center px-space-sm py-2 rounded-lg font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all mb-0.5" data-path="deney-calistirmalari-ve-sonuclari" href="#">Deney Çalıştırmaları ve Sonuçları</a><div class="px-space-sm pt-space-md pb-space-xs font-label-sm text-label-sm text-outline tracking-wider uppercase">YÖNETİM</div><a class="flex items-center px-space-sm py-2 rounded-lg font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all mb-0.5" data-path="kullanici-yonetimi" href="#">Kullanıcı Yönetimi</a><a class="flex items-center px-space-sm py-2 rounded-lg font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all mb-0.5" data-path="rol-ve-yetki-yonetimi" href="#">Rol ve Yetki Yönetimi</a></nav></div></div></aside><div class="pl-64 flex flex-col min-h-screen"><header class="fixed top-0 left-64 right-0 h-16 bg-surface-container-lowest/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-40 flex items-center justify-between px-space-lg"><div class="flex items-center gap-space-md flex-1 max-w-xl"><div class="relative w-full"><span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-[19px]">search</span><input class="w-full h-10 pl-10 pr-4 rounded-lg bg-surface-container-low text-on-surface placeholder:text-outline text-body-md font-body-md border-0 focus:outline-none focus:ring-2 focus:ring-primary/20 transition-all" placeholder="Sistem genelinde ara (Modül, Depo, Kullanıcı, Deney)... [Ctrl+K]" type="text"></div></div><div class="flex items-center gap-space-md"><div class="flex items-center gap-space-xs"><button class="w-9 h-9 rounded-lg flex items-center justify-center text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" title="Tam Ekran" type="button"><span class="material-symbols-outlined text-[20px]">fullscreen</span></button><button class="relative w-9 h-9 rounded-lg flex items-center justify-center text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" title="Bildirimler" type="button"><span class="material-symbols-outlined text-[20px]">notifications</span><span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-error ring-2 ring-surface-container-lowest"></span></button></div><div class="h-7 w-[1px] bg-surface-container-highest"></div><div class="relative group/dropdown"><button aria-expanded="false" class="flex items-center gap-space-sm pl-space-xs cursor-pointer rounded-lg p-1.5 hover:bg-surface-container-low transition-colors text-left focus:outline-none" type="button"><div class="w-9 h-9 rounded-full bg-primary flex items-center justify-center shadow-sm shrink-0"><span class="font-label-md text-label-md text-on-primary font-bold">BG</span></div><div class="hidden xl:flex flex-col text-left"><span class="font-label-lg text-label-lg text-on-surface font-semibold group-hover/dropdown:text-primary transition-colors leading-tight">Berk Gelenbe</span><span class="font-label-sm text-[11px] text-primary font-semibold leading-snug">Sistem Yöneticisi</span></div><span class="material-symbols-outlined text-outline text-[18px] transition-transform group-hover/dropdown:rotate-180">expand_more</span></button><div class="absolute right-0 top-full mt-1.5 w-60 bg-surface-container-lowest rounded-xl shadow-[0_10px_30px_0_rgba(0,0,0,0.1)] border border-surface-container p-1.5 hidden group-hover/dropdown:block group-focus-within/dropdown:block z-50"><div class="px-3 py-2 border-b border-surface-container mb-1"><p class="font-label-md text-label-md text-on-surface font-bold leading-tight">Berk Gelenbe</p><p class="font-body-sm text-[11px] text-primary font-semibold">Sistem Yöneticisi</p></div><nav class="flex flex-col" data-active-classes="bg-primary-fixed text-on-primary-fixed-variant font-bold"><a class="flex items-center px-3 py-2 rounded-lg font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="hesap-ve-guvenlik" href="#">Hesap ve Güvenlik</a></nav><div class="border-t border-surface-container mt-1 pt-1"><button class="w-full flex items-center px-3 py-2 rounded-lg font-label-md text-label-md text-error hover:bg-error-container/40 transition-colors text-left" type="button">Güvenli Çıkış Yap</button></div></div></div></div></header><main class="flex-1 pt-16 w-full px-space-lg py-space-lg bg-surface"><div class="flex flex-col w-full gap-space-lg">
+<!-- PAGE HEADER & CONTROLS -->
+<div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-space-md">
+<div class="flex flex-col">
+<div class="flex items-center gap-space-xs font-label-sm text-label-sm text-outline tracking-wider uppercase mb-1">
+<span>Genel Bakış</span>
+<span class="text-outline-variant">/</span>
+<span class="text-primary font-bold">Dashboard</span>
+</div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface tracking-tight">Depo ve Rota Genel Bakış</h1>
+<p class="font-body-md text-body-md text-on-surface-variant mt-0.5">
+        Depo yerleşimini, siparişleri, rota sonuçlarını ve deney çalışmalarını tek ekrandan takip edin.
+      </p>
+</div>
+<!-- Right Controls -->
+<div class="flex flex-col sm:flex-row sm:items-center gap-space-md self-start lg:self-auto">
+<div class="flex flex-col">
+<div class="relative">
+<select class="h-10 pl-3 pr-9 rounded-lg bg-surface-container-lowest text-on-surface text-label-lg font-label-lg shadow-sm appearance-none cursor-pointer focus:outline-none focus:ring-2 focus:ring-primary/20">
+<option selected="" value="depo-1">Merkez Depo (Kat 1)</option>
+</select>
+<span class="material-symbols-outlined absolute right-2.5 top-1/2 -translate-y-1/2 text-outline pointer-events-none text-[18px]">expand_more</span>
+</div>
+<span class="font-label-sm text-[11px] text-on-surface-variant font-normal mt-1">Veriler seçili depoya aittir.</span>
+</div>
+<button class="h-10 px-4 rounded-lg bg-surface-container-lowest hover:bg-surface-container text-on-surface font-label-lg text-label-lg shadow-sm flex items-center justify-center gap-space-xs transition-colors self-start sm:self-auto" id="refresh-dashboard-btn" type="button">
+<span class="material-symbols-outlined text-[18px] text-primary transition-transform duration-500" id="refresh-icon">refresh</span>
+<span>Yenile</span>
+</button>
+</div>
+</div>
+<!-- SUMMARY CARDS (4 compact metrics in 1 row) -->
+<div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-space-md">
+<!-- Card 1 -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex items-center gap-space-md hover:shadow-md transition-shadow">
+<div class="w-12 h-12 rounded-xl bg-primary-fixed/60 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-primary text-[24px]">warehouse</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-md text-label-md text-on-surface-variant truncate">Tanımlı Depo</span>
+<span class="font-headline-md text-headline-md text-on-surface font-bold leading-tight my-0.5">1</span>
+<span class="font-body-sm text-body-sm text-outline truncate">Merkez Depo (Kat 1)</span>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex items-center gap-space-md hover:shadow-md transition-shadow">
+<div class="w-12 h-12 rounded-xl bg-secondary-fixed/50 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-secondary text-[24px]">location_on</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-md text-label-md text-on-surface-variant truncate">Toplama Noktaları</span>
+<span class="font-headline-md text-headline-md text-on-surface font-bold leading-tight my-0.5">3</span>
+<span class="font-body-sm text-body-sm text-outline truncate">Tanımlı fiziksel toplama noktası</span>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex items-center gap-space-md hover:shadow-md transition-shadow"><div class="w-12 h-12 rounded-xl bg-tertiary-fixed/60 flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-tertiary text-[24px]">route</span></div><div class="flex flex-col min-w-0"><span class="font-label-md text-label-md text-on-surface-variant truncate">Örnek Rota Uzunluğu</span><span class="font-headline-md text-headline-md text-on-surface font-bold leading-tight my-0.5">44 adım</span><span class="font-body-sm text-body-sm text-outline truncate" title="L2 → P10 → G8 → C5 → L2 | 44 adım">Doğrulanan Dizi | SIP-2024-0841</span></div></div>
+<!-- Card 4 -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex items-center gap-space-md hover:shadow-md transition-shadow">
+<div class="w-12 h-12 rounded-xl bg-surface-container-high flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-on-surface text-[24px]">science</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-md text-label-md text-on-surface-variant truncate">Deney Senaryoları</span>
+<span class="font-headline-md text-headline-md text-on-surface font-bold leading-tight my-0.5">5</span>
+<span class="font-body-sm text-body-sm text-outline truncate">4 aktif, 1 pasif</span>
+</div>
+</div>
+</div>
+<!-- WAREHOUSE OVERVIEW CARD (Large Prominent Card) -->
+<div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm flex flex-col gap-space-md">
+<!-- Header of the warehouse card -->
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-space-sm pb-space-sm border-b border-surface-container">
+<div class="flex flex-col">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-primary text-[20px]">grid_view</span>
+<h2 class="font-headline-md text-headline-md text-on-surface font-bold">Depo Yerleşimi ve Rota Önizlemesi</h2>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mt-0.5">
+          Merkez Depo (Kat 1) — 18 × 12 ızgara
+        </p>
+</div>
+<div class="flex items-center gap-space-xs flex-wrap">
+<a class="px-3 py-1.5 rounded-lg bg-primary hover:bg-primary-container text-on-primary font-label-md text-label-md shadow-sm transition-colors flex items-center gap-1.5" href="#">
+<span class="material-symbols-outlined text-[16px]">map</span>
+<span>Depo Yerleşimini Görüntüle</span>
+</a>
+<a class="px-3 py-1.5 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface font-label-md text-label-md transition-colors flex items-center gap-1.5" href="#">
+<span class="material-symbols-outlined text-[16px]">alt_route</span>
+<span>Rota Detayına Git</span>
+</a>
+</div>
+</div>
+<!-- Quick Warehouse Metric Badges -->
+<div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-space-xs text-center">
+<div class="bg-surface-container-low p-2 rounded-lg">
+<span class="block font-label-sm text-label-sm text-outline uppercase">Izgara Boyutu</span>
+<span class="font-label-lg text-label-lg font-bold text-on-surface">18 Sütun × 12 Satır</span>
+</div>
+<div class="bg-surface-container-low p-2 rounded-lg">
+<span class="block font-label-sm text-label-sm text-outline uppercase">Toplam Hücre</span>
+<span class="font-label-lg text-label-lg font-bold text-on-surface">216 Hücre</span>
+</div>
+<div class="bg-surface-container-low p-2 rounded-lg">
+<span class="block font-label-sm text-label-sm text-outline uppercase">Engel / Raf Hücresi</span>
+<span class="font-label-lg text-label-lg font-bold text-on-surface">45 Hücre</span>
+</div>
+<div class="bg-surface-container-low p-2 rounded-lg">
+<span class="block font-label-sm text-label-sm text-outline uppercase">Geçilebilir Alan</span>
+<span class="font-label-lg text-label-lg font-bold text-tertiary">171 Hücre</span>
+</div>
+<div class="bg-surface-container-low p-2 rounded-lg col-span-2 sm:col-span-1">
+<span class="block font-label-sm text-label-sm text-outline uppercase">Toplama Noktaları</span>
+<span class="font-label-lg text-label-lg font-bold text-primary">3 Nokta (C5, G8, P10)</span>
+</div>
+</div>
+<!-- Orthogonal Grid Container (Interactive Canvas / Pure DOM) -->
+<div class="flex items-center gap-2 p-2.5 rounded-lg bg-primary-fixed/40 border border-primary-fixed-dim/40 text-on-primary-fixed-variant font-label-md text-[12px]"><span class="material-symbols-outlined text-primary text-[18px] shrink-0">pending</span><span><strong>Rota Durumu:</strong> Rota güzergâh geometrisi ve adım kırılımları doğrulanıyor. Doğrulama tamamlandığında harita üzerinde görüntülenecektir.</span></div><div class="w-full overflow-x-auto bg-surface-container-low/40 rounded-xl p-space-md">
+<div class="min-w-[760px] flex flex-col items-center">
+<!-- SVG / Matrix Layer for 18x12 -->
+<div class="relative w-full max-w-[940px]">
+<!-- Column Labels A to R -->
+<div class="grid grid-cols-[36px_repeat(18,1fr)] mb-1 text-center font-label-sm text-label-sm text-outline">
+<span class="font-bold">#</span>
+<span>A</span><span>B</span><span>C</span><span>D</span><span>E</span>
+<span>F</span><span>G</span><span>H</span><span>I</span><span>J</span>
+<span>K</span><span>L</span><span>M</span><span>N</span><span>O</span>
+<span>P</span><span>Q</span><span>R</span>
+</div>
+<!-- Main Grid Frame -->
+<div class="relative bg-surface-container-lowest rounded-lg shadow-inner overflow-hidden select-none" id="warehouse-grid-stage" style="aspect-ratio: 18 / 12;"><div class="absolute inset-0 grid grid-cols-18 grid-rows-12 gap-[1px] bg-surface-container-highest/60 p-[2px]" style="display: grid; grid-template-columns: repeat(18, minmax(0, 1fr)); grid-template-rows: repeat(12, minmax(0, 1fr));"><div class="w-full h-full bg-surface-container-lowest/90 hover:bg-primary-fixed/20 transition-colors cursor-crosshair" title="Geçilebilir Hücre [A1]"></div><div class="w-full h-full bg-surface-container-lowest/90 hover:bg-primary-fixed/20 transition-colors cursor-crosshair" title="Geçilebilir Hücre [B1]"></div><div class="w-full h-full bg-surface-container-lowest/90 hover:bg-primary-fixed/20 transition-colors cursor-crosshair" title="Geçilebilir Hücre [C1]"></div><div class="w-full h-full bg-surface-container-lowest/90 hover:bg-primary-fixed/20 transition-colors cursor-crosshair" title="Geçilebilir Hücre [D1]"></div><div class="w-full h-full bg-surface-container-lowest/90 hover:bg-primary-fixed/20 transition-colors cursor-crosshair" title="Geçilebilir Hücre [E1]"></div><div class="w-full h-full bg-surface-container-lowest/90 hover:bg-primary-fixed/20 transition-colors cursor-crosshair" title="Geçilebilir Hücre [F1]"></div><div class="w-full h-full bg-surface-container-lowest/90 hover:bg-primary-fixed/20 transition-colors cursor-crosshair" title="Geçilebilir Hücre [G1]"></div><div class="w-full h-full bg-surface-container-lowest/90 hover:bg-primary-fixed/20 transition-colors cursor-crosshair" title="Geçilebilir Hücre [H1]"></div><div class="w-full h-full bg-surface-container-lowest/90 hover:bg-primary-fixed/20 transition-colors cursor-crosshair" title="Geçilebilir Hücre [I1]"></div><div class="w-full h-full bg-surface-container-lowest/90 hover:bg-primary-fixed/20 transition-colors cursor-crosshair" title="Geçilebilir Hücre [J1]"></div><div class="w-full h-full bg-surface-container-lowest/90 hover:bg-primary-fixed/20 transition-colors cursor-crosshair" title="Geçilebilir Hücre [K1]"></div><div class="w-full h-full bg-surface-container-lowest/90 hover:bg-primary-fixed/20 transition-colors cursor-crosshair" title="Geçilebilir Hücre [L1]"></div><div class="w-full h-full bg-surface-container-lowest/90 hover:bg-primary-fixed/20 transition-colors cursor-crosshair" title="Geçilebilir Hücre [M1]"></div><div class="w-full h-full bg-surface-container-lowest/90 hover:bg-primary-fixed/20 transition-colors cursor-crosshair" title="Geçilebilir Hücre [N1]"></div><div class="w-full h-full bg-surface-container-lowest/90 hover:bg-primary-fixed/20 transition-colors cursor-crosshair" title="Geçilebilir Hücre [O1]"></div><div class="w-full h-full bg-surface-container-lowest/90 hover:bg-primary-fixed/20 transition-colors cursor-crosshair" title="Geçilebilir Hücre [P1]"></div><div class="w-full h-full bg-surface-container-lowest/90 hover:bg-primary-fixed/20 transition-colors cursor-crosshair" title="Geçilebilir Hücre [Q1]"></div><div class="w-full h-full bg-surface-container-lowest/90 hover:bg-primary-fixed/20 transition-colors cursor-crosshair" title="Geçilebilir Hücre [R1]"></div><div class="w-full h-full bg-surface-container-lowest/90 hover:bg-primary-fixed/20 transition-colors cursor-crosshair" title="Geçilebilir Hücre [A2]"></div><div class="w-full h-full bg-surface-container-lowest/90 hover:bg-primary-fixed/20 transition-colors cursor-crosshair" title="Geçilebilir Hücre [B2]"></div><div class="w-full h-full bg-surface-container-lowest/90 hover:bg-primary-fixed/20 transition-colors cursor-crosshair" title="Geçilebilir Hücre [C2]"></div><div class="w-full h-full bg-surface-container-lowest/90 hover:bg-primary-fixed/20 transition-colors cursor-crosshair" title="Geçilebilir Hücre [D2]"></div><div class="w-full h-full bg-surface-container-lowest/90 hover:bg-primary-fixed/20 transition-colors cursor-crosshair" title="Geçilebilir Hücre [E2]"></div><div class="w-full h-full bg-surface-container-lowest/90 hover:bg-primary-fixed/20 transition-colors cursor-crosshair" title="Geçilebilir Hücre [F2]"></div><div class="w-full h-full bg-surface-container-lowest/90 hover:bg-primary-fixed/20 transition-colors cursor-crosshair" title="Geçilebilir Hücre [G2]"></div><div class="w-full h-full bg-surface-container-lowest/90 hover:bg-primary-fixed/20 transition-colors cursor-crosshair" title="Geçilebilir Hücre [H2]"></div><div class="w-full h-full bg-surface-container-lowest/90 hover:bg-primary-fixed/20 transition-colors cursor-crosshair" title="Geçilebilir Hücre [I2]"></div><div class="w-full h-full bg-surface-container-lowest/90 hover:bg-primary-fixed/20 transition-colors cursor-crosshair" title="Geçilebilir Hücre [J2]"></div><div class="w-full h-full bg-surface-container-lowest/90 hover:bg-primary-fixed/20 transition-colors cursor-crosshair" title="Geçilebilir Hücre [K2]"></div><div class="w-full h-full bg-surface-container-lowest/90 hover:bg-primary-fixed/20 transition-colors cursor-crosshair" title="Geçilebilir Hücre [L2]"></div><div class="w-full h-full bg-surface-container-lowest/90 hover:bg-primary-fixed/20 transition-colors cursor-crosshair" title="Geçilebilir Hücre [M2]"></div><div class="w-full h-full bg-surface-container-lowest/90 hover:bg-primary-fixed/20 transition-colors cursor-crosshair" title="Geçilebilir Hücre [N2]"></div><div class="w-full h-full bg-surface-container-lowest/90 hover:bg-primary-fixed/20 transition-colors cursor-crosshair" title="Geçilebilir Hücre [O2]"></div><div class="w-full h-full bg-surface-container-lowest/90 hover:bg-primary-fixed/20 transition-colors cursor-crosshair" title="Geçilebilir Hücre [P2]"></div><div class="w-full h-full bg-surface-container-lowest/90 hover:bg-primary-fixed/20 transition-colors cursor-crosshair" title="Geçilebilir Hücre [Q2]"></div><div class="w-full h-full bg-surface-container-lowest/90 hover:bg-primary-fixed/20 transition-colors cursor-crosshair" title="Geçilebilir Hücre [R2]"></div><div class="w-full h-full bg-surface-container-lowest/90 hover:bg-primary-fixed/20 transition-colors cursor-crosshair" title="Geçilebilir Hücre [A3]"></div><div class="w-full h-full bg-surface-container-lowest/90 hover:bg-primary-fixed/20 transition-colors cursor-crosshair" title="Geçilebilir Hücre [B3]"></div><div class="w-full h-full bg-surface-container-lowest/90 hover:bg-primary-fixed/20 transition-colors cursor-crosshair" title="Geçilebilir Hücre [C3]"></div><div class="w-full h-full bg-surface-container-highest flex items-center justify-center text-[9px] text-outline font-bold select-none cursor-not-allowed opacity-90" title="Raf Ünitesi (Engel) [D3]"></div><div class="w-full h-full bg-surface-container-highest flex items-center justify-center text-[9px] text-outline font-bold select-none cursor-not-allowed opacity-90" title="Raf Ünitesi (Engel) [E3]"></div><div class="w-full h-full bg-surface-container-highest flex items-center justify-center text-[9px] text-outline font-bold select-none cursor-not-allowed opacity-90" title="Raf Ünitesi (Engel) [F3]"></div><div class="w-full h-full bg-surface-container-lowest/90 hover:bg-primary-fixed/20 transition-colors cursor-crosshair" title="Geçilebilir Hücre [G3]"></div><div class="w-full h-full bg-surface-container-highest flex items-center justify-center text-[9px] text-outline font-bold select-none cursor-not-allowed opacity-90" title="Raf Ünitesi (Engel) [H3]"></div><div class="w-full h-full bg-surface-container-highest flex items-center justify-center text-[9px] text-outline font-bold select-none cursor-not-allowed opacity-90" title="Raf Ünitesi (Engel) [I3]"></div><div class="w-full h-full bg-surface-container-highest flex items-center justify-center text-[9px] text-outline font-bold select-none cursor-not-allowed opacity-90" title="Raf Ünitesi (Engel) [J3]"></div><div class="w-full h-full bg-surface-container-lowest/90 hover:bg-primary-fixed/20 transition-colors cursor-crosshair" title="Geçilebilir Hücre [K3]"></div><div class="w-full h-full bg-surface-container-lowest/90 hover:bg-primary-fixed/20 transition-colors cursor-crosshair" title="Geçilebilir Hücre [L3]"></div><div class="w-full h-full bg-surface-container-lowest/90 hover:bg-primary-fixed/20 transition-colors cursor-crosshair" title="Geçilebilir Hücre [M3]"></div><div class="w-full h-full bg-surface-container-highest flex items-center justify-center text-[9px] text-outline font-bold select-none cursor-not-allowed opacity-90" title="Raf Ünitesi (Engel) [N3]"></div><div class="w-full h-full bg-surface-container-highest flex items-center justify-center text-[9px] text-outline font-bold select-none cursor-not-allowed opacity-90" title="Raf Ünitesi (Engel) [O3]"></div><div class="w-full h-full bg-surface-container-highest flex items-center justify-center text-[9px] text-outline font-bold select-none cursor-not-allowed opacity-90" title="Raf Ünitesi (Engel) [P3]"></div><div class="w-full h-full bg-surface-container-lowest/90 hover:bg-primary-fixed/20 transition-colors cursor-crosshair" title="Geçilebilir Hücre [Q3]"></div><div class="w-full h-full bg-surface-container-lowest/90 hover:bg-primary-fixed/20 transition-colors cursor-crosshair" title="Geçilebilir Hücre [R3]"></div><div class="w-full h-full bg-surface-container-lowest/90 hover:bg-primary-fixed/20 transition-colors cursor-crosshair" title="Geçilebilir Hücre [A4]"></div><div class="w-full h-full bg-surface-container-lowest/90 hover:bg-primary-fixed/20 transition-colors cursor-crosshair" title="Geçilebilir Hücre [B4]"></div><div class="w-full h-full bg-surface-container-lowest/90 hover:bg-primary-fixed/20 transition-colors cursor-crosshair" title="Geçilebilir Hücre [C4]"></div><div class="w-full h-full bg-surface-container-highest flex items-center justify-center text-[9px] text-outline font-bold select-none cursor-not-allowed opacity-90" title="Raf Ünitesi (Engel) [D4]"></div><div class="w-full h-full bg-surface-container-highest flex items-center justify-center text-[9px] text-outline font-bold select-none cursor-not-allowed opacity-90" title="Raf Ünitesi (Engel) [E4]"></div><div class="w-full h-full bg-surface-container-highest flex items-center justify-center text-[9px] text-outline font-bold select-none cursor-not-allowed opacity-90" title="Raf Ünitesi (Engel) [F4]"></div><div class="w-full h-full bg-surface-container-lowest/90 hover:bg-primary-fixed/20 transition-colors cursor-crosshair" title="Geçilebilir Hücre [G4]"></div><div class="w-full h-full bg-surface-container-highest flex items-center justify-center text-[9px] text-outline font-bold select-none cursor-not-allowed opacity-90" title="Raf Ünitesi (Engel) [H4]"></div><div class="w-full h-full bg-surface-container-highest flex items-center justify-center text-[9px] text-outline font-bold select-none cursor-not-allowed opacity-90" title="Raf Ünitesi (Engel) [I4]"></div><div class="w-full h-full bg-surface-container-highest flex items-center justify-center text-[9px] text-outline font-bold select-none cursor-not-allowed opacity-90" title="Raf Ünitesi (Engel) [J4]"></div><div class="w-full h-full bg-surface-container-lowest/90 hover:bg-primary-fixed/20 transition-colors cursor-crosshair" title="Geçilebilir Hücre [K4]"></div><div class="w-full h-full bg-surface-container-lowest/90 hover:bg-primary-fixed/20 transition-colors cursor-crosshair" title="Geçilebilir Hücre [L4]"></div><div class="w-full h-full bg-surface-container-lowest/90 hover:bg-primary-fixed/20 transition-colors cursor-crosshair" title="Geçilebilir Hücre [M4]"></div><div class="w-full h-full bg-surface-container-highest flex items-center justify-center text-[9px] text-outline font-bold select-none cursor-not-allowed opacity-90" title="Raf Ünitesi (Engel) [N4]"></div><div class="w-full h-full bg-surface-container-highest flex items-center justify-center text-[9px] text-outline font-bold select-none cursor-not-allowed opacity-90" title="Raf Ünitesi (Engel) [O4]"></div><div class="w-full h-full bg-surface-container-highest flex items-center justify-center text-[9px] text-outline font-bold select-none cursor-not-allowed opacity-90" title="Raf Ünitesi (Engel) [P4]"></div><div class="w-full h-full bg-surface-container-lowest/90 hover:bg-primary-fixed/20 transition-colors cursor-crosshair" title="Geçilebilir Hücre [Q4]"></div><div class="w-full h-full bg-surface-container-lowest/90 hover:bg-primary-fixed/20 transition-colors cursor-crosshair" title="Geçilebilir Hücre [R4]"></div><div class="w-full h-full bg-surface-container-lowest/90 hover:bg-primary-fixed/20 transition-colors cursor-crosshair" title="Geçilebilir Hücre [A5]"></div><div class="w-full h-full bg-surface-container-lowest/90 hover:bg-primary-fixed/20 transition-colors cursor-crosshair" title="Geçilebilir Hücre [B5]"></div><div class="w-full h-full bg-surface-container-lowest/90 hover:bg-primary-fixed/20 transition-colors cursor-crosshair" title="Geçilebilir Hücre [C5]"></div><div class="w-full h-full bg-surface-container-highest flex items-center justify-center text-[9px] text-outline font-bold select-none cursor-not-allowed opacity-90" title="Raf Ünitesi (Engel) [D5]"></div><div class="w-full h-full bg-surface-container-highest flex items-center justify-center text-[9px] text-outline font-bold select-none cursor-not-allowed opacity-90" title="Raf Ünitesi (Engel) [E5]"></div><div class="w-full h-full bg-surface-container-highest flex items-center justify-center text-[9px] text-outline font-bold select-none cursor-not-allowed opacity-90" title="Raf Ünitesi (Engel) [F5]"></div><div class="w-full h-full bg-surface-container-lowest/90 hover:bg-primary-fixed/20 transition-colors cursor-crosshair" title="Geçilebilir Hücre [G5]"></div><div class="w-full h-full bg-surface-container-highest flex items-center justify-center text-[9px] text-outline font-bold select-none cursor-not-allowed opacity-90" title="Raf Ünitesi (Engel) [H5]"></div><div class="w-full h-full bg-surface-container-highest flex items-center justify-center text-[9px] text-outline font-bold select-none cursor-not-allowed opacity-90" title="Raf Ünitesi (Engel) [I5]"></div><div class="w-full h-full bg-surface-container-highest flex items-center justify-center text-[9px] text-outline font-bold select-none cursor-not-allowed opacity-90" title="Raf Ünitesi (Engel) [J5]"></div><div class="w-full h-full bg-surface-container-lowest/90 hover:bg-primary-fixed/20 transition-colors cursor-crosshair" title="Geçilebilir Hücre [K5]"></div><div class="w-full h-full bg-surface-container-lowest/90 hover:bg-primary-fixed/20 transition-colors cursor-crosshair" title="Geçilebilir Hücre [L5]"></div><div class="w-full h-full bg-surface-container-lowest/90 hover:bg-primary-fixed/20 transition-colors cursor-crosshair" title="Geçilebilir Hücre [M5]"></div><div class="w-full h-full bg-surface-container-highest flex items-center justify-center text-[9px] text-outline font-bold select-none cursor-not-allowed opacity-90" title="Raf Ünitesi (Engel) [N5]"></div><div class="w-full h-full bg-surface-container-highest flex items-center justify-center text-[9px] text-outline font-bold select-none cursor-not-allowed opacity-90" title="Raf Ünitesi (Engel) [O5]"></div><div class="w-full h-full bg-surface-container-highest flex items-center justify-center text-[9px] text-outline font-bold select-none cursor-not-allowed opacity-90" title="Raf Ünitesi (Engel) [P5]"></div><div class="w-full h-full bg-surface-container-lowest/90 hover:bg-primary-fixed/20 transition-colors cursor-crosshair" title="Geçilebilir Hücre [Q5]"></div><div class="w-full h-full bg-surface-container-lowest/90 hover:bg-primary-fixed/20 transition-colors cursor-crosshair" title="Geçilebilir Hücre [R5]"></div><div class="w-full h-full bg-surface-container-lowest/90 hover:bg-primary-fixed/20 transition-colors cursor-crosshair" title="Geçilebilir Hücre [A6]"></div><div class="w-full h-full bg-surface-container-lowest/90 hover:bg-primary-fixed/20 transition-colors cursor-crosshair" title="Geçilebilir Hücre [B6]"></div><div class="w-full h-full bg-surface-container-lowest/90 hover:bg-primary-fixed/20 transition-colors cursor-crosshair" title="Geçilebilir Hücre [C6]"></div><div class="w-full h-full bg-surface-container-lowest/90 hover:bg-primary-fixed/20 transition-colors cursor-crosshair" title="Geçilebilir Hücre [D6]"></div><div class="w-full h-full bg-surface-container-lowest/90 hover:bg-primary-fixed/20 transition-colors cursor-crosshair" title="Geçilebilir Hücre [E6]"></div><div class="w-full h-full bg-surface-container-lowest/90 hover:bg-primary-fixed/20 transition-colors cursor-crosshair" title="Geçilebilir Hücre [F6]"></div><div class="w-full h-full bg-surface-container-lowest/90 hover:bg-primary-fixed/20 transition-colors cursor-crosshair" title="Geçilebilir Hücre [G6]"></div><div class="w-full h-full bg-surface-container-lowest/90 hover:bg-primary-fixed/20 transition-colors cursor-crosshair" title="Geçilebilir Hücre [H6]"></div><div class="w-full h-full bg-surface-container-lowest/90 hover:bg-primary-fixed/20 transition-colors cursor-crosshair" title="Geçilebilir Hücre [I6]"></div><div class="w-full h-full bg-surface-container-lowest/90 hover:bg-primary-fixed/20 transition-colors cursor-crosshair" title="Geçilebilir Hücre [J6]"></div><div class="w-full h-full bg-surface-container-lowest/90 hover:bg-primary-fixed/20 transition-colors cursor-crosshair" title="Geçilebilir Hücre [K6]"></div><div class="w-full h-full bg-surface-container-lowest/90 hover:bg-primary-fixed/20 transition-colors cursor-crosshair" title="Geçilebilir Hücre [L6]"></div><div class="w-full h-full bg-surface-container-lowest/90 hover:bg-primary-fixed/20 transition-colors cursor-crosshair" title="Geçilebilir Hücre [M6]"></div><div class="w-full h-full bg-surface-container-lowest/90 hover:bg-primary-fixed/20 transition-colors cursor-crosshair" title="Geçilebilir Hücre [N6]"></div><div class="w-full h-full bg-surface-container-lowest/90 hover:bg-primary-fixed/20 transition-colors cursor-crosshair" title="Geçilebilir Hücre [O6]"></div><div class="w-full h-full bg-surface-container-lowest/90 hover:bg-primary-fixed/20 transition-colors cursor-crosshair" title="Geçilebilir Hücre [P6]"></div><div class="w-full h-full bg-surface-container-lowest/90 hover:bg-primary-fixed/20 transition-colors cursor-crosshair" title="Geçilebilir Hücre [Q6]"></div><div class="w-full h-full bg-surface-container-lowest/90 hover:bg-primary-fixed/20 transition-colors cursor-crosshair" title="Geçilebilir Hücre [R6]"></div><div class="w-full h-full bg-surface-container-lowest/90 hover:bg-primary-fixed/20 transition-colors cursor-crosshair" title="Geçilebilir Hücre [A7]"></div><div class="w-full h-full bg-surface-container-lowest/90 hover:bg-primary-fixed/20 transition-colors cursor-crosshair" title="Geçilebilir Hücre [B7]"></div><div class="w-full h-full bg-surface-container-lowest/90 hover:bg-primary-fixed/20 transition-colors cursor-crosshair" title="Geçilebilir Hücre [C7]"></div><div class="w-full h-full bg-surface-container-lowest/90 hover:bg-primary-fixed/20 transition-colors cursor-crosshair" title="Geçilebilir Hücre [D7]"></div><div class="w-full h-full bg-surface-container-lowest/90 hover:bg-primary-fixed/20 transition-colors cursor-crosshair" title="Geçilebilir Hücre [E7]"></div><div class="w-full h-full bg-surface-container-lowest/90 hover:bg-primary-fixed/20 transition-colors cursor-crosshair" title="Geçilebilir Hücre [F7]"></div><div class="w-full h-full bg-surface-container-lowest/90 hover:bg-primary-fixed/20 transition-colors cursor-crosshair" title="Geçilebilir Hücre [G7]"></div><div class="w-full h-full bg-surface-container-lowest/90 hover:bg-primary-fixed/20 transition-colors cursor-crosshair" title="Geçilebilir Hücre [H7]"></div><div class="w-full h-full bg-surface-container-lowest/90 hover:bg-primary-fixed/20 transition-colors cursor-crosshair" title="Geçilebilir Hücre [I7]"></div><div class="w-full h-full bg-surface-container-lowest/90 hover:bg-primary-fixed/20 transition-colors cursor-crosshair" title="Geçilebilir Hücre [J7]"></div><div class="w-full h-full bg-surface-container-lowest/90 hover:bg-primary-fixed/20 transition-colors cursor-crosshair" title="Geçilebilir Hücre [K7]"></div><div class="w-full h-full bg-surface-container-lowest/90 hover:bg-primary-fixed/20 transition-colors cursor-crosshair" title="Geçilebilir Hücre [L7]"></div><div class="w-full h-full bg-surface-container-lowest/90 hover:bg-primary-fixed/20 transition-colors cursor-crosshair" title="Geçilebilir Hücre [M7]"></div><div class="w-full h-full bg-surface-container-lowest/90 hover:bg-primary-fixed/20 transition-colors cursor-crosshair" title="Geçilebilir Hücre [N7]"></div><div class="w-full h-full bg-surface-container-lowest/90 hover:bg-primary-fixed/20 transition-colors cursor-crosshair" title="Geçilebilir Hücre [O7]"></div><div class="w-full h-full bg-surface-container-lowest/90 hover:bg-primary-fixed/20 transition-colors cursor-crosshair" title="Geçilebilir Hücre [P7]"></div><div class="w-full h-full bg-surface-container-lowest/90 hover:bg-primary-fixed/20 transition-colors cursor-crosshair" title="Geçilebilir Hücre [Q7]"></div><div class="w-full h-full bg-surface-container-lowest/90 hover:bg-primary-fixed/20 transition-colors cursor-crosshair" title="Geçilebilir Hücre [R7]"></div><div class="w-full h-full bg-surface-container-lowest/90 hover:bg-primary-fixed/20 transition-colors cursor-crosshair" title="Geçilebilir Hücre [A8]"></div><div class="w-full h-full bg-surface-container-lowest/90 hover:bg-primary-fixed/20 transition-colors cursor-crosshair" title="Geçilebilir Hücre [B8]"></div><div class="w-full h-full bg-surface-container-lowest/90 hover:bg-primary-fixed/20 transition-colors cursor-crosshair" title="Geçilebilir Hücre [C8]"></div><div class="w-full h-full bg-surface-container-highest flex items-center justify-center text-[9px] text-outline font-bold select-none cursor-not-allowed opacity-90" title="Raf Ünitesi (Engel) [D8]"></div><div class="w-full h-full bg-surface-container-highest flex items-center justify-center text-[9px] text-outline font-bold select-none cursor-not-allowed opacity-90" title="Raf Ünitesi (Engel) [E8]"></div><div class="w-full h-full bg-surface-container-highest flex items-center justify-center text-[9px] text-outline font-bold select-none cursor-not-allowed opacity-90" title="Raf Ünitesi (Engel) [F8]"></div><div class="w-full h-full bg-surface-container-lowest/90 hover:bg-primary-fixed/20 transition-colors cursor-crosshair" title="Geçilebilir Hücre [G8]"></div><div class="w-full h-full bg-surface-container-lowest/90 hover:bg-primary-fixed/20 transition-colors cursor-crosshair" title="Geçilebilir Hücre [H8]"></div><div class="w-full h-full bg-surface-container-lowest/90 hover:bg-primary-fixed/20 transition-colors cursor-crosshair" title="Geçilebilir Hücre [I8]"></div><div class="w-full h-full bg-surface-container-highest flex items-center justify-center text-[9px] text-outline font-bold select-none cursor-not-allowed opacity-90" title="Raf Ünitesi (Engel) [J8]"></div><div class="w-full h-full bg-surface-container-highest flex items-center justify-center text-[9px] text-outline font-bold select-none cursor-not-allowed opacity-90" title="Raf Ünitesi (Engel) [K8]"></div><div class="w-full h-full bg-surface-container-highest flex items-center justify-center text-[9px] text-outline font-bold select-none cursor-not-allowed opacity-90" title="Raf Ünitesi (Engel) [L8]"></div><div class="w-full h-full bg-surface-container-lowest/90 hover:bg-primary-fixed/20 transition-colors cursor-crosshair" title="Geçilebilir Hücre [M8]"></div><div class="w-full h-full bg-surface-container-lowest/90 hover:bg-primary-fixed/20 transition-colors cursor-crosshair" title="Geçilebilir Hücre [N8]"></div><div class="w-full h-full bg-surface-container-lowest/90 hover:bg-primary-fixed/20 transition-colors cursor-crosshair" title="Geçilebilir Hücre [O8]"></div><div class="w-full h-full bg-surface-container-lowest/90 hover:bg-primary-fixed/20 transition-colors cursor-crosshair" title="Geçilebilir Hücre [P8]"></div><div class="w-full h-full bg-surface-container-lowest/90 hover:bg-primary-fixed/20 transition-colors cursor-crosshair" title="Geçilebilir Hücre [Q8]"></div><div class="w-full h-full bg-surface-container-lowest/90 hover:bg-primary-fixed/20 transition-colors cursor-crosshair" title="Geçilebilir Hücre [R8]"></div><div class="w-full h-full bg-surface-container-lowest/90 hover:bg-primary-fixed/20 transition-colors cursor-crosshair" title="Geçilebilir Hücre [A9]"></div><div class="w-full h-full bg-surface-container-lowest/90 hover:bg-primary-fixed/20 transition-colors cursor-crosshair" title="Geçilebilir Hücre [B9]"></div><div class="w-full h-full bg-surface-container-lowest/90 hover:bg-primary-fixed/20 transition-colors cursor-crosshair" title="Geçilebilir Hücre [C9]"></div><div class="w-full h-full bg-surface-container-highest flex items-center justify-center text-[9px] text-outline font-bold select-none cursor-not-allowed opacity-90" title="Raf Ünitesi (Engel) [D9]"></div><div class="w-full h-full bg-surface-container-highest flex items-center justify-center text-[9px] text-outline font-bold select-none cursor-not-allowed opacity-90" title="Raf Ünitesi (Engel) [E9]"></div><div class="w-full h-full bg-surface-container-highest flex items-center justify-center text-[9px] text-outline font-bold select-none cursor-not-allowed opacity-90" title="Raf Ünitesi (Engel) [F9]"></div><div class="w-full h-full bg-surface-container-lowest/90 hover:bg-primary-fixed/20 transition-colors cursor-crosshair" title="Geçilebilir Hücre [G9]"></div><div class="w-full h-full bg-surface-container-lowest/90 hover:bg-primary-fixed/20 transition-colors cursor-crosshair" title="Geçilebilir Hücre [H9]"></div><div class="w-full h-full bg-surface-container-lowest/90 hover:bg-primary-fixed/20 transition-colors cursor-crosshair" title="Geçilebilir Hücre [I9]"></div><div class="w-full h-full bg-surface-container-highest flex items-center justify-center text-[9px] text-outline font-bold select-none cursor-not-allowed opacity-90" title="Raf Ünitesi (Engel) [J9]"></div><div class="w-full h-full bg-surface-container-highest flex items-center justify-center text-[9px] text-outline font-bold select-none cursor-not-allowed opacity-90" title="Raf Ünitesi (Engel) [K9]"></div><div class="w-full h-full bg-surface-container-highest flex items-center justify-center text-[9px] text-outline font-bold select-none cursor-not-allowed opacity-90" title="Raf Ünitesi (Engel) [L9]"></div><div class="w-full h-full bg-surface-container-lowest/90 hover:bg-primary-fixed/20 transition-colors cursor-crosshair" title="Geçilebilir Hücre [M9]"></div><div class="w-full h-full bg-surface-container-lowest/90 hover:bg-primary-fixed/20 transition-colors cursor-crosshair" title="Geçilebilir Hücre [N9]"></div><div class="w-full h-full bg-surface-container-lowest/90 hover:bg-primary-fixed/20 transition-colors cursor-crosshair" title="Geçilebilir Hücre [O9]"></div><div class="w-full h-full bg-surface-container-lowest/90 hover:bg-primary-fixed/20 transition-colors cursor-crosshair" title="Geçilebilir Hücre [P9]"></div><div class="w-full h-full bg-surface-container-lowest/90 hover:bg-primary-fixed/20 transition-colors cursor-crosshair" title="Geçilebilir Hücre [Q9]"></div><div class="w-full h-full bg-surface-container-lowest/90 hover:bg-primary-fixed/20 transition-colors cursor-crosshair" title="Geçilebilir Hücre [R9]"></div><div class="w-full h-full bg-surface-container-lowest/90 hover:bg-primary-fixed/20 transition-colors cursor-crosshair" title="Geçilebilir Hücre [A10]"></div><div class="w-full h-full bg-surface-container-lowest/90 hover:bg-primary-fixed/20 transition-colors cursor-crosshair" title="Geçilebilir Hücre [B10]"></div><div class="w-full h-full bg-surface-container-lowest/90 hover:bg-primary-fixed/20 transition-colors cursor-crosshair" title="Geçilebilir Hücre [C10]"></div><div class="w-full h-full bg-surface-container-highest flex items-center justify-center text-[9px] text-outline font-bold select-none cursor-not-allowed opacity-90" title="Raf Ünitesi (Engel) [D10]"></div><div class="w-full h-full bg-surface-container-highest flex items-center justify-center text-[9px] text-outline font-bold select-none cursor-not-allowed opacity-90" title="Raf Ünitesi (Engel) [E10]"></div><div class="w-full h-full bg-surface-container-highest flex items-center justify-center text-[9px] text-outline font-bold select-none cursor-not-allowed opacity-90" title="Raf Ünitesi (Engel) [F10]"></div><div class="w-full h-full bg-surface-container-lowest/90 hover:bg-primary-fixed/20 transition-colors cursor-crosshair" title="Geçilebilir Hücre [G10]"></div><div class="w-full h-full bg-surface-container-lowest/90 hover:bg-primary-fixed/20 transition-colors cursor-crosshair" title="Geçilebilir Hücre [H10]"></div><div class="w-full h-full bg-surface-container-lowest/90 hover:bg-primary-fixed/20 transition-colors cursor-crosshair" title="Geçilebilir Hücre [I10]"></div><div class="w-full h-full bg-surface-container-highest flex items-center justify-center text-[9px] text-outline font-bold select-none cursor-not-allowed opacity-90" title="Raf Ünitesi (Engel) [J10]"></div><div class="w-full h-full bg-surface-container-highest flex items-center justify-center text-[9px] text-outline font-bold select-none cursor-not-allowed opacity-90" title="Raf Ünitesi (Engel) [K10]"></div><div class="w-full h-full bg-surface-container-highest flex items-center justify-center text-[9px] text-outline font-bold select-none cursor-not-allowed opacity-90" title="Raf Ünitesi (Engel) [L10]"></div><div class="w-full h-full bg-surface-container-lowest/90 hover:bg-primary-fixed/20 transition-colors cursor-crosshair" title="Geçilebilir Hücre [M10]"></div><div class="w-full h-full bg-surface-container-lowest/90 hover:bg-primary-fixed/20 transition-colors cursor-crosshair" title="Geçilebilir Hücre [N10]"></div><div class="w-full h-full bg-surface-container-lowest/90 hover:bg-primary-fixed/20 transition-colors cursor-crosshair" title="Geçilebilir Hücre [O10]"></div><div class="w-full h-full bg-surface-container-lowest/90 hover:bg-primary-fixed/20 transition-colors cursor-crosshair" title="Geçilebilir Hücre [P10]"></div><div class="w-full h-full bg-surface-container-lowest/90 hover:bg-primary-fixed/20 transition-colors cursor-crosshair" title="Geçilebilir Hücre [Q10]"></div><div class="w-full h-full bg-surface-container-lowest/90 hover:bg-primary-fixed/20 transition-colors cursor-crosshair" title="Geçilebilir Hücre [R10]"></div><div class="w-full h-full bg-surface-container-lowest/90 hover:bg-primary-fixed/20 transition-colors cursor-crosshair" title="Geçilebilir Hücre [A11]"></div><div class="w-full h-full bg-surface-container-lowest/90 hover:bg-primary-fixed/20 transition-colors cursor-crosshair" title="Geçilebilir Hücre [B11]"></div><div class="w-full h-full bg-surface-container-lowest/90 hover:bg-primary-fixed/20 transition-colors cursor-crosshair" title="Geçilebilir Hücre [C11]"></div><div class="w-full h-full bg-surface-container-lowest/90 hover:bg-primary-fixed/20 transition-colors cursor-crosshair" title="Geçilebilir Hücre [D11]"></div><div class="w-full h-full bg-surface-container-lowest/90 hover:bg-primary-fixed/20 transition-colors cursor-crosshair" title="Geçilebilir Hücre [E11]"></div><div class="w-full h-full bg-surface-container-lowest/90 hover:bg-primary-fixed/20 transition-colors cursor-crosshair" title="Geçilebilir Hücre [F11]"></div><div class="w-full h-full bg-surface-container-lowest/90 hover:bg-primary-fixed/20 transition-colors cursor-crosshair" title="Geçilebilir Hücre [G11]"></div><div class="w-full h-full bg-surface-container-lowest/90 hover:bg-primary-fixed/20 transition-colors cursor-crosshair" title="Geçilebilir Hücre [H11]"></div><div class="w-full h-full bg-surface-container-lowest/90 hover:bg-primary-fixed/20 transition-colors cursor-crosshair" title="Geçilebilir Hücre [I11]"></div><div class="w-full h-full bg-surface-container-lowest/90 hover:bg-primary-fixed/20 transition-colors cursor-crosshair" title="Geçilebilir Hücre [J11]"></div><div class="w-full h-full bg-surface-container-lowest/90 hover:bg-primary-fixed/20 transition-colors cursor-crosshair" title="Geçilebilir Hücre [K11]"></div><div class="w-full h-full bg-surface-container-lowest/90 hover:bg-primary-fixed/20 transition-colors cursor-crosshair" title="Geçilebilir Hücre [L11]"></div><div class="w-full h-full bg-surface-container-lowest/90 hover:bg-primary-fixed/20 transition-colors cursor-crosshair" title="Geçilebilir Hücre [M11]"></div><div class="w-full h-full bg-surface-container-lowest/90 hover:bg-primary-fixed/20 transition-colors cursor-crosshair" title="Geçilebilir Hücre [N11]"></div><div class="w-full h-full bg-surface-container-lowest/90 hover:bg-primary-fixed/20 transition-colors cursor-crosshair" title="Geçilebilir Hücre [O11]"></div><div class="w-full h-full bg-surface-container-lowest/90 hover:bg-primary-fixed/20 transition-colors cursor-crosshair" title="Geçilebilir Hücre [P11]"></div><div class="w-full h-full bg-surface-container-lowest/90 hover:bg-primary-fixed/20 transition-colors cursor-crosshair" title="Geçilebilir Hücre [Q11]"></div><div class="w-full h-full bg-surface-container-lowest/90 hover:bg-primary-fixed/20 transition-colors cursor-crosshair" title="Geçilebilir Hücre [R11]"></div><div class="w-full h-full bg-surface-container-lowest/90 hover:bg-primary-fixed/20 transition-colors cursor-crosshair" title="Geçilebilir Hücre [A12]"></div><div class="w-full h-full bg-surface-container-lowest/90 hover:bg-primary-fixed/20 transition-colors cursor-crosshair" title="Geçilebilir Hücre [B12]"></div><div class="w-full h-full bg-surface-container-lowest/90 hover:bg-primary-fixed/20 transition-colors cursor-crosshair" title="Geçilebilir Hücre [C12]"></div><div class="w-full h-full bg-surface-container-lowest/90 hover:bg-primary-fixed/20 transition-colors cursor-crosshair" title="Geçilebilir Hücre [D12]"></div><div class="w-full h-full bg-surface-container-lowest/90 hover:bg-primary-fixed/20 transition-colors cursor-crosshair" title="Geçilebilir Hücre [E12]"></div><div class="w-full h-full bg-surface-container-lowest/90 hover:bg-primary-fixed/20 transition-colors cursor-crosshair" title="Geçilebilir Hücre [F12]"></div><div class="w-full h-full bg-surface-container-lowest/90 hover:bg-primary-fixed/20 transition-colors cursor-crosshair" title="Geçilebilir Hücre [G12]"></div><div class="w-full h-full bg-surface-container-lowest/90 hover:bg-primary-fixed/20 transition-colors cursor-crosshair" title="Geçilebilir Hücre [H12]"></div><div class="w-full h-full bg-surface-container-lowest/90 hover:bg-primary-fixed/20 transition-colors cursor-crosshair" title="Geçilebilir Hücre [I12]"></div><div class="w-full h-full bg-surface-container-lowest/90 hover:bg-primary-fixed/20 transition-colors cursor-crosshair" title="Geçilebilir Hücre [J12]"></div><div class="w-full h-full bg-surface-container-lowest/90 hover:bg-primary-fixed/20 transition-colors cursor-crosshair" title="Geçilebilir Hücre [K12]"></div><div class="w-full h-full bg-surface-container-lowest/90 hover:bg-primary-fixed/20 transition-colors cursor-crosshair" title="Geçilebilir Hücre [L12]"></div><div class="w-full h-full bg-surface-container-lowest/90 hover:bg-primary-fixed/20 transition-colors cursor-crosshair" title="Geçilebilir Hücre [M12]"></div><div class="w-full h-full bg-surface-container-lowest/90 hover:bg-primary-fixed/20 transition-colors cursor-crosshair" title="Geçilebilir Hücre [N12]"></div><div class="w-full h-full bg-surface-container-lowest/90 hover:bg-primary-fixed/20 transition-colors cursor-crosshair" title="Geçilebilir Hücre [O12]"></div><div class="w-full h-full bg-surface-container-lowest/90 hover:bg-primary-fixed/20 transition-colors cursor-crosshair" title="Geçilebilir Hücre [P12]"></div><div class="w-full h-full bg-surface-container-lowest/90 hover:bg-primary-fixed/20 transition-colors cursor-crosshair" title="Geçilebilir Hücre [Q12]"></div><div class="w-full h-full bg-surface-container-lowest/90 hover:bg-primary-fixed/20 transition-colors cursor-crosshair" title="Geçilebilir Hücre [R12]"></div></div><div class="absolute z-20 -translate-x-1/2 -translate-y-1/2 flex flex-col items-center group cursor-pointer" style="left: 63.88%; top: 12.5%;"><div class="w-8 h-8 rounded-lg bg-primary text-on-primary flex items-center justify-center shadow-lg transform transition-transform group-hover:scale-110 ring-2 ring-surface-container-lowest"><span class="material-symbols-outlined text-[18px]">home</span></div><span class="font-label-sm text-[10px] bg-primary text-on-primary font-bold px-1.5 py-0.5 rounded shadow mt-1 whitespace-nowrap">Depo (L2)</span></div><div class="absolute z-20 -translate-x-1/2 -translate-y-1/2 flex flex-col items-center group cursor-pointer" style="left: 13.88%; top: 37.5%;"><div class="w-7 h-7 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center font-bold text-[10px] shadow-md transform transition-transform group-hover:scale-110 ring-2 ring-surface-container-lowest"><span class="material-symbols-outlined text-[16px]">pin_drop</span></div><span class="font-label-sm text-[10px] bg-secondary-container text-on-secondary-container font-bold px-1 py-0.5 rounded shadow mt-0.5 whitespace-nowrap">TP-01 (C5)</span></div><div class="absolute z-20 -translate-x-1/2 -translate-y-1/2 flex flex-col items-center group cursor-pointer" style="left: 36.11%; top: 62.5%;"><div class="w-7 h-7 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center font-bold text-[10px] shadow-md transform transition-transform group-hover:scale-110 ring-2 ring-surface-container-lowest"><span class="material-symbols-outlined text-[16px]">pin_drop</span></div><span class="font-label-sm text-[10px] bg-secondary-container text-on-secondary-container font-bold px-1 py-0.5 rounded shadow mt-0.5 whitespace-nowrap">TP-02 (G8)</span></div><div class="absolute z-20 -translate-x-1/2 -translate-y-1/2 flex flex-col items-center group cursor-pointer" style="left: 86.11%; top: 79.16%;"><div class="w-7 h-7 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center font-bold text-[10px] shadow-md transform transition-transform group-hover:scale-110 ring-2 ring-surface-container-lowest"><span class="material-symbols-outlined text-[16px]">pin_drop</span></div><span class="font-label-sm text-[10px] bg-secondary-container text-on-secondary-container font-bold px-1 py-0.5 rounded shadow mt-0.5 whitespace-nowrap">TP-03 (P10)</span></div></div>
+</div>
+</div>
+</div>
+<!-- Grid Legend -->
+<div class="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 pt-2 text-on-surface-variant font-label-md text-label-md"><div class="flex items-center gap-1.5"><span class="w-3.5 h-3.5 rounded bg-surface-container-lowest shadow-sm border border-surface-container"></span><span>Geçilebilir Alan</span></div><div class="flex items-center gap-1.5"><span class="w-3.5 h-3.5 rounded bg-surface-container-highest shadow-sm"></span><span class="font-semibold text-on-surface">Engel / Raf (45 Hücre)</span></div><div class="flex items-center gap-1.5"><span class="w-3.5 h-3.5 rounded bg-primary shadow-sm flex items-center justify-center text-[10px] text-on-primary"><span class="material-symbols-outlined text-[10px]">home</span></span><span class="font-semibold text-primary">Başlangıç / Bitiş (L2 Depo)</span></div><div class="flex items-center gap-1.5"><span class="w-3.5 h-3.5 rounded-full bg-secondary-container shadow-sm flex items-center justify-center text-on-secondary-container"><span class="material-symbols-outlined text-[11px]">pin_drop</span></span><span class="font-semibold text-on-secondary-container">Toplama Noktaları (TP-01, TP-02, TP-03)</span></div><div class="flex items-center gap-1.5"><span class="w-5 h-1 bg-outline-variant rounded-full border border-dashed border-outline"></span><span class="font-medium text-outline">Rota Çizimi (Doğrulama Bekliyor)</span></div></div>
+<!-- Sequence & Distance Breakdown Panel -->
+<div class="bg-surface-container-low rounded-xl p-space-md flex flex-col md:flex-row md:items-center justify-between gap-space-md"><div class="flex flex-col gap-1"><span class="font-label-sm text-label-sm text-outline uppercase tracking-wider">Toplama Rota Sıralaması</span><div class="flex items-center gap-2 font-headline-sm text-headline-sm font-bold text-on-surface flex-wrap"><span class="text-primary">L2 (Depo)</span><span class="material-symbols-outlined text-[16px] text-outline">arrow_forward</span><span class="text-secondary">P10 (TP-03)</span><span class="material-symbols-outlined text-[16px] text-outline">arrow_forward</span><span class="text-secondary">G8 (TP-02)</span><span class="material-symbols-outlined text-[16px] text-outline">arrow_forward</span><span class="text-secondary">C5 (TP-01)</span><span class="material-symbols-outlined text-[16px] text-outline">arrow_forward</span><span class="text-primary">L2 (Depo)</span></div></div><div class="flex items-center gap-space-md border-t md:border-t-0 md:border-l border-surface-container-high pt-2 md:pt-0 md:pl-space-md"><div class="flex flex-col"><span class="font-label-sm text-label-sm text-outline">Adım Kırılımı</span><span class="font-body-sm text-body-sm text-on-surface-variant font-medium">Geometri analizi yürütülüyor</span></div><div class="flex flex-col text-right"><span class="font-label-sm text-label-sm text-outline uppercase font-bold">Toplam Rota</span><span class="font-headline-md text-headline-md text-on-surface-variant font-bold">Doğrulanıyor</span></div></div></div>
+</div>
+<!-- TWO-COLUMN SECTION (Methods Comparison vs Orders) -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-md">
+<!-- Column A (Left - 6 cols): ROTA YÖNTEMLERİ KARŞILAŞTIRMASI -->
+<div class="lg:col-span-6 bg-surface-container-lowest rounded-xl p-space-lg shadow-sm flex flex-col justify-between"><div class="flex flex-col"><div class="flex items-center justify-between pb-space-sm border-b border-surface-container"><div class="flex flex-col"><h3 class="font-headline-sm text-headline-sm text-on-surface font-bold">Rota Yöntemleri Karşılaştırması</h3><span class="font-body-sm text-body-sm text-on-surface-variant">SIP-2024-0841 siparişi için yöntem karşılaştırması</span></div><span class="material-symbols-outlined text-outline">bar_chart</span></div><div class="my-space-lg p-space-md rounded-xl bg-surface-container-low border border-surface-container flex flex-col items-center justify-center text-center gap-space-sm"><div class="w-12 h-12 rounded-full bg-primary-fixed/40 flex items-center justify-center text-primary"><span class="material-symbols-outlined text-[24px]">hourglass_empty</span></div><div class="flex flex-col max-w-md"><span class="font-label-lg text-label-lg font-bold text-on-surface">Yöntem Karşılaştırması Doğrulanıyor</span><p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Yöntem karşılaştırması ve rota metrikleri güncel depo engel yerleşimi üzerinde doğrulanıyor. Sonuçlar doğrulama tamamlandığında listelenecektir.</p></div><div class="flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container text-outline font-label-sm text-[11px]"><span class="material-symbols-outlined text-[14px]">info</span><span>NN, NN + 2-opt ve Sıralı Başlangıç algoritmaları analiz ediliyor</span></div></div><div class="p-space-sm rounded-lg bg-surface-container-low text-on-surface-variant font-body-sm text-[11px] leading-relaxed flex items-start gap-2"><span class="material-symbols-outlined text-[16px] text-primary shrink-0 mt-0.5">info</span><p><strong>Metodolojik Not:</strong> Dijkstra engelleri dikkate alan en kısa yol motorudur; bağımsız bir rota sıralama yöntemi değildir. NN ve 2-opt yerel arama sonuçları doğrulama adımı tamamlandıktan sonra karşılaştırmalı olarak sunulacaktır.</p></div></div><div class="pt-space-md mt-space-md border-t border-surface-container flex items-center justify-end"><a class="px-4 py-2 rounded-lg bg-surface-container-low hover:bg-surface-container text-primary font-label-lg text-label-lg font-bold transition-colors flex items-center gap-1" href="#"><span>Rota Karşılaştırmasını Aç</span><span class="material-symbols-outlined text-[16px]">chevron_right</span></a></div></div>
+<!-- Column B (Right - 6 cols): SİPARİŞLER -->
+<div class="lg:col-span-6 bg-surface-container-lowest rounded-xl p-space-lg shadow-sm flex flex-col justify-between">
+<div class="flex flex-col">
+<div class="flex items-center justify-between pb-space-sm border-b border-surface-container">
+<div class="flex flex-col">
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-bold">Siparişler</h3>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Seçili depodaki siparişlerin güncel görünümü</span>
+</div>
+<span class="material-symbols-outlined text-outline">receipt_long</span>
+</div>
+<!-- Orders Table -->
+<div class="overflow-x-auto mt-space-md">
+<table class="w-full text-left">
+<thead>
+<tr class="bg-surface-container-low text-on-surface-variant font-label-sm text-label-sm uppercase tracking-wider">
+<th class="py-2.5 px-3 rounded-l-lg">Sipariş No</th>
+<th class="py-2.5 px-3">Ürün Satırı</th>
+<th class="py-2.5 px-3">Toplama Noktası</th>
+<th class="py-2.5 px-3">Rota Durumu</th>
+<th class="py-2.5 px-3 text-right rounded-r-lg">İşlem</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-container font-body-md text-body-md">
+<tr class="hover:bg-surface-container-low/60 transition-colors">
+<td class="py-3 px-3 font-semibold text-on-surface">SIP-2024-0841</td>
+<td class="py-3 px-3 text-on-surface-variant">4 Satır</td>
+<td class="py-3 px-3 text-on-surface-variant">3 Nokta</td>
+<td class="py-3 px-3">
+<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-tertiary-fixed text-on-tertiary-fixed border border-tertiary-fixed-dim/40">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+                    Rota Hesaplandı
+                  </span>
+</td>
+<td class="py-3 px-3 text-right">
+<a class="font-label-md text-label-md text-primary hover:underline font-bold" href="#">Görüntüle</a>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Subtle Informational Empty State Note -->
+<div class="mt-space-md p-space-md rounded-lg bg-surface-container-low/50 text-center flex flex-col items-center justify-center">
+<span class="material-symbols-outlined text-outline text-[24px] mb-1">inventory_2</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+            Diğer siparişler oluşturulduğunda burada listelenecektir.
+          </p>
+</div>
+</div>
+<div class="pt-space-md mt-space-md border-t border-surface-container flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-outline">Toplam 1 kayıt listeleniyor</span>
+<a class="px-4 py-2 rounded-lg bg-primary hover:bg-primary-container text-on-primary font-label-lg text-label-lg font-bold shadow-sm transition-colors" href="#">
+          Tüm Siparişleri Görüntüle
+        </a>
+</div>
+</div>
+</div>
+<!-- BOTTOM TWO-COLUMN SECTION (Experiment Runs vs Quick Actions) -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-md">
+<!-- Column A (Left - 7 cols): DENEY ÇALIŞMALARI -->
+<div class="lg:col-span-7 bg-surface-container-lowest rounded-xl p-space-lg shadow-sm flex flex-col justify-between">
+<div class="flex flex-col">
+<div class="flex items-center justify-between pb-space-sm border-b border-surface-container">
+<div class="flex flex-col">
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-bold">Deney Çalışmaları</h3>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Rota yöntemlerinin farklı toplama noktası sayılarında karşılaştırılması</span>
+</div>
+<span class="material-symbols-outlined text-outline">biotech</span>
+</div>
+<!-- Summary Counters -->
+<div class="grid grid-cols-2 sm:grid-cols-4 gap-space-xs mt-space-md text-center">
+<div class="p-2.5 rounded-lg bg-surface-container-low">
+<span class="font-label-sm text-[11px] text-outline block">Toplam Senaryo</span>
+<span class="font-headline-sm text-headline-sm font-bold text-on-surface">5</span>
+</div>
+<div class="p-2.5 rounded-lg bg-primary-fixed/40">
+<span class="font-label-sm text-[11px] text-on-primary-fixed-variant block">Aktif Senaryo</span>
+<span class="font-headline-sm text-headline-sm font-bold text-primary">4</span>
+</div>
+<div class="p-2.5 rounded-lg bg-surface-container-high">
+<span class="font-label-sm text-[11px] text-outline block">Pasif Senaryo</span>
+<span class="font-headline-sm text-headline-sm font-bold text-on-surface-variant">1</span>
+</div>
+<div class="p-2.5 rounded-lg bg-surface-container-low">
+<span class="font-label-sm text-[11px] text-outline block">Tamamlanan Tekrar</span>
+<span class="font-headline-sm text-headline-sm font-bold text-on-surface">0</span>
+</div>
+</div>
+<!-- Scenario Definitions List -->
+<div class="flex flex-col gap-1.5 mt-space-md">
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider mb-0.5">Tanımlı Senaryolar</span>
+<div class="flex items-center justify-between p-2 rounded-lg bg-surface-container-low/60 hover:bg-surface-container-low transition-colors">
+<div class="flex items-center gap-space-sm">
+<span class="font-label-sm text-[10px] font-bold px-1.5 py-0.5 rounded bg-primary-fixed text-on-primary-fixed-variant">DNY-001</span>
+<span class="font-body-md text-body-md text-on-surface font-semibold">Küçük Ölçekli Sipariş Deneyi</span>
+</div>
+<div class="flex items-center gap-space-sm">
+<span class="font-body-sm text-[11px] text-outline">3 Nokta · 20 Tekrar</span>
+<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-tertiary-fixed text-on-tertiary-fixed">Aktif</span>
+</div>
+</div>
+<div class="flex items-center justify-between p-2 rounded-lg bg-surface-container-low/60 hover:bg-surface-container-low transition-colors">
+<div class="flex items-center gap-space-sm">
+<span class="font-label-sm text-[10px] font-bold px-1.5 py-0.5 rounded bg-primary-fixed text-on-primary-fixed-variant">DNY-002</span>
+<span class="font-body-md text-body-md text-on-surface font-semibold">Orta Ölçekli Sipariş Deneyi</span>
+</div>
+<div class="flex items-center gap-space-sm">
+<span class="font-body-sm text-[11px] text-outline">6 Nokta · 20 Tekrar</span>
+<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-tertiary-fixed text-on-tertiary-fixed">Aktif</span>
+</div>
+</div>
+<div class="flex items-center justify-between p-2 rounded-lg bg-surface-container-low/60 hover:bg-surface-container-low transition-colors">
+<div class="flex items-center gap-space-sm">
+<span class="font-label-sm text-[10px] font-bold px-1.5 py-0.5 rounded bg-primary-fixed text-on-primary-fixed-variant">DNY-003</span>
+<span class="font-body-md text-body-md text-on-surface font-semibold">Büyük Ölçekli Sipariş Deneyi</span>
+</div>
+<div class="flex items-center gap-space-sm">
+<span class="font-body-sm text-[11px] text-outline">12 Nokta · 20 Tekrar</span>
+<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-tertiary-fixed text-on-tertiary-fixed">Aktif</span>
+</div>
+</div>
+<div class="flex items-center justify-between p-2 rounded-lg bg-surface-container-low/60 hover:bg-surface-container-low transition-colors">
+<div class="flex items-center gap-space-sm">
+<span class="font-label-sm text-[10px] font-bold px-1.5 py-0.5 rounded bg-primary-fixed text-on-primary-fixed-variant">DNY-004</span>
+<span class="font-body-md text-body-md text-on-surface font-semibold">Yoğun Toplama Noktası Deneyi</span>
+</div>
+<div class="flex items-center gap-space-sm">
+<span class="font-body-sm text-[11px] text-outline">20 Nokta · 25 Tekrar</span>
+<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-tertiary-fixed text-on-tertiary-fixed">Aktif</span>
+</div>
+</div>
+<div class="flex items-center justify-between p-2 rounded-lg bg-surface-container-low/60 opacity-60">
+<div class="flex items-center gap-space-sm">
+<span class="font-label-sm text-[10px] font-bold px-1.5 py-0.5 rounded bg-surface-container-high text-on-surface-variant">DNY-005</span>
+<span class="font-body-md text-body-md text-on-surface font-medium">Tek Noktalı Sipariş Kontrolü</span>
+</div>
+<div class="flex items-center gap-space-sm">
+<span class="font-body-sm text-[11px] text-outline">1 Nokta · 10 Tekrar</span>
+<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-surface-container text-outline">Pasif</span>
+</div>
+</div>
+</div>
+<!-- Honest Status Box -->
+<div class="p-space-md rounded-lg bg-surface-container-low mt-space-md flex flex-col gap-2">
+<div class="flex items-center justify-between text-[11px] font-label-md">
+<span class="text-on-surface-variant font-bold">Kayıtlı Çalıştırmalar:</span>
+<span class="text-outline">Tamamlanan: 0 / 85 Tekrar</span>
+</div>
+<div class="flex flex-wrap gap-1.5 text-[10px] font-semibold">
+<span class="px-2 py-0.5 rounded bg-surface-container-highest text-on-surface-variant">EXP-2026-0004 (Bekliyor)</span>
+<span class="px-2 py-0.5 rounded bg-surface-container-highest text-on-surface-variant">EXP-2026-0003 (Bekliyor)</span>
+<span class="px-2 py-0.5 rounded bg-error-container text-on-error-container">EXP-2026-0002 (Başarısız)</span>
+<span class="px-2 py-0.5 rounded bg-surface-container-highest text-on-surface-variant">EXP-2026-0001 (Bekliyor)</span>
+</div>
+<p class="font-body-sm text-[11px] text-outline mt-1 italic">
+            Henüz tamamlanmış deney sonucu bulunmuyor. Algoritma performans karşılaştırmaları deneyler yürütüldüğünde görüntülenecektir.
+          </p>
+</div>
+</div>
+<div class="pt-space-md mt-space-md border-t border-surface-container flex flex-wrap items-center justify-end gap-space-sm">
+<a class="px-3 py-1.5 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface font-label-md text-label-md transition-colors" href="#">
+          Deney Senaryolarına Git
+        </a>
+<a class="px-3 py-1.5 rounded-lg bg-primary hover:bg-primary-container text-on-primary font-label-md text-label-md shadow-sm transition-colors" href="#">
+          Deney Sonuçlarını Görüntüle
+        </a>
+</div>
+</div>
+<!-- Column B (Right - 5 cols): HIZLI İŞLEMLER -->
+<div class="lg:col-span-5 bg-surface-container-lowest rounded-xl p-space-lg shadow-sm flex flex-col justify-between">
+<div class="flex flex-col">
+<div class="flex items-center justify-between pb-space-sm border-b border-surface-container">
+<div class="flex flex-col">
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-bold">Hızlı İşlemler</h3>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Sık kullanılan operasyonel ve analiz adımları</span>
+</div>
+<span class="material-symbols-outlined text-outline">bolt</span>
+</div>
+<!-- 4 Action Tiles -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-space-sm mt-space-md">
+<!-- Action 1 -->
+<a class="group p-space-md rounded-xl bg-surface-container-low hover:bg-surface-container transition-all flex items-start gap-space-md shadow-[0_2px_8px_rgba(0,0,0,0.02)]" href="#">
+<div class="w-10 h-10 rounded-lg bg-primary-fixed flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+<span class="material-symbols-outlined text-primary text-[20px]">add_shopping_cart</span>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-1">
+<span class="font-label-lg text-label-lg font-bold text-on-surface group-hover:text-primary transition-colors">Yeni Sipariş</span>
+<span class="material-symbols-outlined text-[14px] text-outline group-hover:translate-x-0.5 transition-transform">arrow_forward</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Yeni bir toplama siparişi oluşturun.</span>
+</div>
+</a>
+<!-- Action 2 -->
+<a class="group p-space-md rounded-xl bg-surface-container-low hover:bg-surface-container transition-all flex items-start gap-space-md shadow-[0_2px_8px_rgba(0,0,0,0.02)]" href="#">
+<div class="w-10 h-10 rounded-lg bg-secondary-fixed flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+<span class="material-symbols-outlined text-secondary text-[20px]">alt_route</span>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-1">
+<span class="font-label-lg text-label-lg font-bold text-on-surface group-hover:text-secondary transition-colors">Rota Hesapla</span>
+<span class="material-symbols-outlined text-[14px] text-outline group-hover:translate-x-0.5 transition-transform">arrow_forward</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Seçili sipariş için toplama sırasını hesaplayın.</span>
+</div>
+</a>
+<!-- Action 3 -->
+<a class="group p-space-md rounded-xl bg-surface-container-low hover:bg-surface-container transition-all flex items-start gap-space-md shadow-[0_2px_8px_rgba(0,0,0,0.02)]" href="#">
+<div class="w-10 h-10 rounded-lg bg-surface-container-high flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+<span class="material-symbols-outlined text-on-surface text-[20px]">grid_view</span>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-1">
+<span class="font-label-lg text-label-lg font-bold text-on-surface group-hover:text-primary transition-colors">Depo Yerleşimi</span>
+<span class="material-symbols-outlined text-[14px] text-outline group-hover:translate-x-0.5 transition-transform">arrow_forward</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Rafları, geçiş alanlarını ve toplama noktalarını inceleyin.</span>
+</div>
+</a>
+<!-- Action 4 -->
+<a class="group p-space-md rounded-xl bg-surface-container-low hover:bg-surface-container transition-all flex items-start gap-space-md shadow-[0_2px_8px_rgba(0,0,0,0.02)]" href="#">
+<div class="w-10 h-10 rounded-lg bg-tertiary-fixed flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+<span class="material-symbols-outlined text-tertiary text-[20px]">science</span>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-1">
+<span class="font-label-lg text-label-lg font-bold text-on-surface group-hover:text-tertiary transition-colors">Deney Senaryoları</span>
+<span class="material-symbols-outlined text-[14px] text-outline group-hover:translate-x-0.5 transition-transform">arrow_forward</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Rota yöntemlerini karşılaştırmak için deney hazırlayın.</span>
+</div>
+</a>
+</div>
+</div>
+
+</div>
+</div>
+<!-- INLINE CLIENT SCRIPT: Dynamic Grid Cells & Refresh Micro-interaction -->
+<script>
+    (function initDashboardGrid() {
+      // 18 columns (x: 1..18), 12 rows (y: 1..12)
+      // 5 distinct obstacle/shelf blocks (9 cells each = 45 cells total)
+      const isShelf = (col, row) => {
+        // Shelf Block 1: D3..F5 (col: 4..6, row: 3..5)
+        if (col >= 4 && col <= 6 && row >= 3 && row <= 5) return true;
+        // Shelf Block 2: H3..J5 (col: 8..10, row: 3..5)
+        if (col >= 8 && col <= 10 && row >= 3 && row <= 5) return true;
+        // Shelf Block 3: N3..P5 (col: 14..16, row: 3..5)
+        if (col >= 14 && col <= 16 && row >= 3 && row <= 5) return true;
+        // Shelf Block 4: D8..F10 (col: 4..6, row: 8..10)
+        if (col >= 4 && col <= 6 && row >= 8 && row <= 10) return true;
+        // Shelf Block 5: J8..L10 (col: 10..12, row: 8..10)
+        if (col >= 10 && col <= 12 && row >= 8 && row <= 10) return true;
+        return false;
+      };
+
+      const container = document.querySelector('#warehouse-grid-stage > div');
+      if (!container) return;
+
+      const fragment = document.createDocumentFragment();
+
+      for (let r = 1; r <= 12; r++) {
+        for (let c = 1; c <= 18; c++) {
+          const cell = document.createElement('div');
+          const blocked = isShelf(c, r);
+          
+          if (blocked) {
+            cell.className = 'w-full h-full bg-surface-container-highest flex items-center justify-center text-[9px] text-outline font-bold select-none cursor-not-allowed opacity-90';
+            cell.title = `Raf Ünitesi (Engel) [${String.fromCharCode(64 + c)}${r}]`;
+          } else {
+            cell.className = 'w-full h-full bg-surface-container-lowest/90 hover:bg-primary-fixed/20 transition-colors cursor-crosshair';
+            cell.title = `Geçilebilir Hücre [${String.fromCharCode(64 + c)}${r}]`;
+          }
+          fragment.appendChild(cell);
+        }
+      }
+      container.appendChild(fragment);
+
+      // Micro-interaction for Refresh Button
+      const refreshBtn = document.getElementById('refresh-dashboard-btn');
+      const refreshIcon = document.getElementById('refresh-icon');
+      if (refreshBtn && refreshIcon) {
+        refreshBtn.addEventListener('click', () => {
+          refreshIcon.classList.add('rotate-180');
+          setTimeout(() => {
+            refreshIcon.classList.remove('rotate-180');
+          }, 500);
+        });
+      }
+    })();
+  </script>
+</div></main><footer class="w-full bg-surface-container-lowest py-space-sm px-space-lg shadow-[0_-1px_6px_rgba(0,0,0,0.02)]"><div class="flex flex-col sm:flex-row items-center justify-between gap-space-xs text-on-surface-variant font-body-sm text-body-sm"><p>© 2026 RouteOpt</p><p class="font-body-sm text-body-sm text-on-surface-variant"><a class="text-primary hover:underline font-semibold" href="https://www.linkedin.com/in/barbarosberk34" rel="noopener noreferrer" target="_blank">Barbaros Berk Gelenbe</a> tarafından tasarlandı.</p></div></footer></div>
+
+</body></html>

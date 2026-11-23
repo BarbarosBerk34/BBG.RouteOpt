@@ -1,0 +1,133 @@
+@using BBG.RouteOpt.Persistence.Identity
+@model BBG.RouteOpt.WebUI.Models.Users.EditUserViewModel
+@{
+    ViewData["Title"] = "Kullanıcı Düzenle";
+    var availableRoles = ViewBag.AvailableRoles as List<AppRole> ?? new List<AppRole>();
+}
+
+<section class="section">
+    <div class="section-header">
+        <h1>Kullanıcı Düzenle</h1>
+        <div class="section-header-breadcrumb">
+            <div class="breadcrumb-item"><a asp-action="Index">Kullanıcılar</a></div>
+            <div class="breadcrumb-item active">@Model.UserName</div>
+        </div>
+    </div>
+
+    <div class="section-body">
+        <div class="row">
+            <div class="col-12 col-lg-8">
+                <div class="card card-primary shadow-sm">
+                    <div class="card-header">
+                        <h4>Kullanıcı Bilgilerini Güncelle: <code>@Model.UserName</code></h4>
+                    </div>
+                    <div class="card-body">
+                        <form asp-action="Edit" method="post">
+                            @Html.AntiForgeryToken()
+                            <input type="hidden" asp-for="Id" />
+                            <input type="hidden" asp-for="UserName" />
+                            <input type="hidden" asp-for="IsLastActiveAdmin" />
+
+                            <div asp-validation-summary="ModelOnly" class="alert alert-danger p-2 text-small mb-3"></div>
+
+                            @if (Model.IsLastActiveAdmin)
+                            {
+                                <div class="alert alert-warning py-2 mb-3">
+                                    <i class="fas fa-shield-alt mr-1"></i>
+                                    <strong>Kritik Hesap Koruması:</strong> Bu kullanıcı sistemdeki <u>son aktif yönetici (Admin)</u> hesabıdır. Pasifleştirilemez ve Admin rolü kaldırılamaz.
+                                </div>
+                            }
+
+                            <div class="form-row">
+                                <div class="form-group col-md-6">
+                                    <label asp-for="UserName" class="control-label font-weight-600"></label>
+                                    <input asp-for="UserName" class="form-control" disabled />
+                                    <small class="form-text text-muted">Kullanıcı adı değiştirilemez.</small>
+                                </div>
+                                <div class="form-group col-md-6">
+                                    <label asp-for="FullName" class="control-label font-weight-600"></label>
+                                    <input asp-for="FullName" class="form-control" required />
+                                    <span asp-validation-for="FullName" class="text-danger text-small"></span>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label asp-for="Email" class="control-label font-weight-600"></label>
+                                <input asp-for="Email" class="form-control" type="email" placeholder="ornek@routeopt.local" />
+                                <span asp-validation-for="Email" class="text-danger text-small"></span>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="control-label font-weight-600 d-block">Roller</label>
+                                <div class="row">
+                                    @foreach (var role in availableRoles)
+                                    {
+                                        var isRoleSelected = Model.SelectedRoles.Contains(role.Name ?? "", StringComparer.OrdinalIgnoreCase);
+                                        var isRoleLocked = Model.IsLastActiveAdmin && string.Equals(role.Name, SystemRoles.Admin, StringComparison.OrdinalIgnoreCase);
+
+                                        <div class="col-md-6 mb-2">
+                                            <div class="custom-control custom-checkbox">
+                                                @if (isRoleLocked)
+                                                {
+                                                    <input type="checkbox" name="SelectedRoles" value="@role.Name" class="custom-control-input" id="role_@role.Id" checked="checked" onclick="return false;" />
+                                                }
+                                                else if (isRoleSelected)
+                                                {
+                                                    <input type="checkbox" name="SelectedRoles" value="@role.Name" class="custom-control-input" id="role_@role.Id" checked="checked" />
+                                                }
+                                                else
+                                                {
+                                                    <input type="checkbox" name="SelectedRoles" value="@role.Name" class="custom-control-input" id="role_@role.Id" />
+                                                }
+                                                <label class="custom-control-label" for="role_@role.Id">
+                                                    <strong>@role.DisplayName</strong> <small class="text-muted">(@role.Name)</small>
+                                                    @if (isRoleLocked)
+                                                    {
+                                                        <span class="badge badge-warning ml-1">Korumalı</span>
+                                                    }
+                                                    @if (!string.IsNullOrEmpty(role.Description))
+                                                    {
+                                                        <br><small class="text-muted">@role.Description</small>
+                                                    }
+                                                </label>
+                                            </div>
+                                        </div>
+                                    }
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <div class="custom-control custom-switch">
+                                    @if (Model.IsLastActiveAdmin)
+                                    {
+                                        <input type="checkbox" asp-for="IsActive" class="custom-control-input" id="customSwitchActive" disabled="disabled" />
+                                    }
+                                    else
+                                    {
+                                        <input type="checkbox" asp-for="IsActive" class="custom-control-input" id="customSwitchActive" />
+                                    }
+                                    <label class="custom-control-label font-weight-600" for="customSwitchActive">Hesap Aktif</label>
+                                </div>
+                                @if (Model.IsLastActiveAdmin)
+                                {
+                                    <small class="form-text text-danger">Son aktif Admin hesabı pasifleştirilemez.</small>
+                                }
+                                else
+                                {
+                                    <small class="form-text text-muted">Pasif hesapların oturumları otomatik sonlandırılır.</small>
+                                }
+                            </div>
+
+                            <div class="form-group text-right mb-0">
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="fas fa-save mr-1"></i> Güncelle
+                                </button>
+                                <a asp-action="Index" class="btn btn-outline-secondary ml-2">İptal</a>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

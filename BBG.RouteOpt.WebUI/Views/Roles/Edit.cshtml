@@ -1,0 +1,76 @@
+@model BBG.RouteOpt.WebUI.Models.Roles.EditRoleViewModel
+@{
+    ViewData["Title"] = "Rol Düzenle";
+}
+
+<section class="section">
+    <div class="section-header">
+        <h1>Rol Düzenle</h1>
+        <div class="section-header-breadcrumb">
+            <div class="breadcrumb-item"><a asp-action="Index">Roller</a></div>
+            <div class="breadcrumb-item active">@Model.DisplayName</div>
+        </div>
+    </div>
+
+    <div class="section-body">
+        <div class="row">
+            <div class="col-12 col-md-8 col-lg-6">
+                <div class="card card-primary shadow-sm">
+                    <div class="card-header">
+                        <h4>Rol Bilgilerini Güncelle</h4>
+                    </div>
+                    <div class="card-body">
+                        <form asp-action="Edit" method="post">
+                            @Html.AntiForgeryToken()
+                            <input type="hidden" asp-for="Id" />
+                            <input type="hidden" asp-for="IsSystemRole" />
+
+                            <div asp-validation-summary="ModelOnly" class="alert alert-danger p-2 text-small mb-3"></div>
+
+                            @if (Model.IsSystemRole)
+                            {
+                                <div class="alert alert-info py-2 mb-3">
+                                    <i class="fas fa-info-circle mr-1"></i>
+                                    <strong>Sistem Rolü:</strong> Bu rol temel sistem rollerindendir. Teknik rol adı değiştirilemez, görünen ad ve açıklama güncellenebilir.
+                                </div>
+                                <input type="hidden" asp-for="Name" />
+                                <div class="form-group">
+                                    <label class="control-label font-weight-600">Teknik Rol Kodu</label>
+                                    <input value="@Model.Name" class="form-control" disabled />
+                                    <small class="form-text text-muted">Sistem rol kodları sabittir.</small>
+                                </div>
+                            }
+                            else
+                            {
+                                <div class="form-group">
+                                    <label asp-for="Name" class="control-label font-weight-600"></label>
+                                    <input asp-for="Name" class="form-control" required />
+                                    <span asp-validation-for="Name" class="text-danger text-small"></span>
+                                </div>
+                            }
+
+                            <div class="form-group">
+                                <label asp-for="DisplayName" class="control-label font-weight-600"></label>
+                                <input asp-for="DisplayName" class="form-control" required autofocus />
+                                <span asp-validation-for="DisplayName" class="text-danger text-small"></span>
+                            </div>
+
+                            <div class="form-group">
+                                <label asp-for="Description" class="control-label font-weight-600"></label>
+                                <textarea asp-for="Description" class="form-control" rows="3"></textarea>
+                                <span asp-validation-for="Description" class="text-danger text-small"></span>
+                            </div>
+
+                            <div class="form-group text-right mb-0">
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="fas fa-save mr-1"></i> Güncelle
+                                </button>
+                                <a asp-action="Index" class="btn btn-outline-secondary ml-2">İptal</a>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

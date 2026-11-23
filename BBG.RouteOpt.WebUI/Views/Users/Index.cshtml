@@ -1,0 +1,112 @@
+@model List<BBG.RouteOpt.WebUI.Models.Users.UserItemViewModel>
+@inject IPermissionEvaluator PermissionEvaluator
+@{
+    ViewData["Title"] = "Kullanıcı Yönetimi";
+    var canCreate = PermissionEvaluator.HasPermission(User, Permissions.Users.Create);
+    var canEdit = PermissionEvaluator.HasPermission(User, Permissions.Users.Edit);
+    var canDeactivate = PermissionEvaluator.HasPermission(User, Permissions.Users.Deactivate);
+}
+
+<section class="section">
+    <div class="section-header d-flex justify-content-between align-items-center">
+        <h1>Kullanıcı Yönetimi</h1>
+        @if (canCreate)
+        {
+            <a asp-action="Create" class="btn btn-primary">
+                <i class="fas fa-user-plus mr-1"></i> Yeni Kullanıcı Oluştur
+            </a>
+        }
+    </div>
+
+    <div class="section-body">
+        <div class="card shadow-sm">
+            <div class="card-header">
+                <h4>Sistem Kullanıcıları</h4>
+            </div>
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-striped table-hover mb-0">
+                        <thead class="thead-light">
+                            <tr>
+                                <th>Ad Soyad</th>
+                                <th>Kullanıcı Adı</th>
+                                <th>E-posta</th>
+                                <th>Roller</th>
+                                <th class="text-center">Durum</th>
+                                <th>Kayıt Tarihi</th>
+                                <th class="text-right">İşlemler</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @if (!Model.Any())
+                            {
+                                <tr>
+                                    <td colspan="7" class="text-center py-4 text-muted">
+                                        Kayıtlı kullanıcı bulunamadı.
+                                    </td>
+                                </tr>
+                            }
+                            @foreach (var user in Model)
+                            {
+                                <tr>
+                                    <td class="font-weight-600">@user.FullName</td>
+                                    <td><code>@user.UserName</code></td>
+                                    <td>@(string.IsNullOrEmpty(user.Email) ? "-" : user.Email)</td>
+                                    <td>
+                                        @foreach (var role in user.Roles)
+                                        {
+                                            var badgeClass = role switch
+                                            {
+                                                SystemRoles.Admin => "badge-danger",
+                                                SystemRoles.WarehouseManager => "badge-primary",
+                                                SystemRoles.Researcher => "badge-info",
+                                                SystemRoles.Picker => "badge-warning",
+                                                _ => "badge-secondary"
+                                            };
+                                            <span class="badge @badgeClass mr-1">@role</span>
+                                        }
+                                    </td>
+                                    <td class="text-center">
+                                        @if (user.IsActive)
+                                        {
+                                            <span class="badge badge-success"><i class="fas fa-check-circle mr-1"></i> Aktif</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge badge-danger"><i class="fas fa-ban mr-1"></i> Pasif</span>
+                                        }
+                                    </td>
+                                    <td>@user.CreatedAt.ToString("dd.MM.yyyy HH:mm")</td>
+                                    <td class="text-right">
+                                        <div class="btn-group" role="group">
+                                            @if (canEdit)
+                                            {
+                                                <a asp-action="Edit" asp-route-id="@user.Id" class="btn btn-sm btn-outline-primary" title="Düzenle">
+                                                    <i class="fas fa-edit"></i>
+                                                </a>
+                                                <a asp-action="ResetPassword" asp-route-id="@user.Id" class="btn btn-sm btn-outline-warning" title="Parola Sıfırla">
+                                                    <i class="fas fa-key"></i>
+                                                </a>
+                                            }
+                                            @if (canDeactivate)
+                                            {
+                                                <form asp-action="ToggleStatus" asp-route-id="@user.Id" method="post" class="d-inline ml-1"
+                                                      onsubmit="return confirm('@user.UserName kullanıcısının durumunu değiştirmek istediğinize emin misiniz?');">
+                                                    @Html.AntiForgeryToken()
+                                                    <button type="submit" class="btn btn-sm @(user.IsActive ? "btn-outline-danger" : "btn-outline-success")"
+                                                            title="@(user.IsActive ? "Pasifleştir" : "Aktifleştir")">
+                                                        <i class="fas @(user.IsActive ? "fa-user-slash" : "fa-user-check")"></i>
+                                                    </button>
+                                                </form>
+                                            }
+                                        </div>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

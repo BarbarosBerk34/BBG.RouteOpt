@@ -1,0 +1,1380 @@
+<!DOCTYPE html>
+
+<html lang="tr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Ürünler ve Toplama Noktaları - RouteOpt</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@300;400;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            otika: {
+              primary: "#6777ef",
+              "primary-hover": "#5a67d8",
+              "primary-light": "#eef2ff",
+              sidebar: "#ffffff",
+              body: "#f4f6f9",
+              card: "#ffffff",
+              border: "#e4e6fc",
+              text: "#34395e",
+              muted: "#98a6ad",
+              success: "#47c363",
+              "success-light": "#eafaf1",
+              danger: "#fc544b",
+              "danger-light": "#fdeeed",
+              warning: "#ffc107",
+              "warning-light": "#fff9e6",
+              info: "#3abaf4"
+            }
+          },
+          fontFamily: {
+            sans: ['"Nunito Sans"', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+<style>
+    body {
+      background-color: #f4f6f9;
+      color: #34395e;
+      font-family: 'Nunito Sans', sans-serif;
+    }
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: #f1f3f9;
+      border-radius: 4px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: #c5cbd5;
+      border-radius: 4px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+      background: #9ea7b4;
+    }
+    .grid-cell-preview {
+      width: 14px;
+      height: 14px;
+      min-width: 14px;
+      min-height: 14px;
+    }
+    .grid-cell-modal {
+      width: 22px;
+      height: 22px;
+      min-width: 22px;
+      min-height: 22px;
+    }
+  </style>
+</head>
+<body class="bg-otika-body text-otika-text antialiased">
+<div class="min-h-screen flex flex-row">
+<!-- ROUTEOPT UNIFIED SIDEBAR -->
+<aside class="w-64 bg-otika-sidebar border-r border-otika-border flex flex-col justify-between shrink-0 shadow-sm z-30 fixed inset-y-0 left-0">
+<div class="flex flex-col">
+<!-- Centered Branding: Logo + RouteOpt in one single row -->
+<div class="h-16 px-5 border-b border-otika-border flex items-center justify-center">
+<div class="flex flex-row items-center justify-center gap-2.5">
+<div class="w-9 h-9 rounded-lg bg-otika-primary flex items-center justify-center text-white shadow-md shadow-indigo-200">
+<span class="material-symbols-outlined text-[22px]">route</span>
+</div>
+<span class="font-extrabold text-[20px] tracking-tight text-otika-text leading-none">RouteOpt</span>
+</div>
+</div>
+<!-- Navigation Links -->
+<nav class="p-3 space-y-1 overflow-y-auto max-h-[calc(100vh-80px)] custom-scrollbar">
+<div class="px-3 pt-2 pb-1 text-[11px] font-bold text-otika-muted uppercase tracking-wider">GENEL BAKIŞ</div>
+<a class="flex items-center gap-3 px-3 py-2 rounded-md text-sm font-semibold text-otika-text/80 hover:bg-slate-100 hover:text-otika-primary transition-colors" href="#">
+<span class="material-symbols-outlined text-[19px]">dashboard</span>
+<span>Dashboard</span>
+</a>
+<div class="px-3 pt-3 pb-1 text-[11px] font-bold text-otika-muted uppercase tracking-wider">DEPO VE SİPARİŞ</div>
+<div class="space-y-1">
+<div class="flex items-center justify-between px-3 py-2 rounded-md text-sm font-bold bg-slate-100 text-otika-text cursor-pointer">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-[19px]">warehouse</span>
+<span>Depolar</span>
+</div>
+<span class="material-symbols-outlined text-[16px]">expand_more</span>
+</div>
+<div class="pl-7 pr-1 space-y-1 py-1">
+<a class="block px-3 py-1.5 rounded-md text-[13px] font-medium text-otika-text/70 hover:text-otika-primary hover:bg-slate-100 transition-colors" href="#">Depo Listesi</a>
+<a class="block px-3 py-1.5 rounded-md text-[13px] font-medium text-otika-text/70 hover:text-otika-primary hover:bg-slate-100 transition-colors" href="#">Depo Yerleşimi Yönetimi</a>
+<a class="block px-3 py-1.5 rounded-md text-[13px] font-bold text-otika-primary bg-otika-primary-light border-l-2 border-otika-primary" href="#">Ürünler ve Toplama Noktaları</a>
+<a class="block px-3 py-1.5 rounded-md text-[13px] font-medium text-otika-text/70 hover:text-otika-primary hover:bg-slate-100 transition-colors" href="#">Siparişler</a>
+</div>
+</div>
+<div class="px-3 pt-3 pb-1 text-[11px] font-bold text-otika-muted uppercase tracking-wider">ALGORİTMA &amp; GRAF</div>
+<a class="flex items-center gap-3 px-3 py-2 rounded-md text-sm font-semibold text-otika-text/80 hover:bg-slate-100 hover:text-otika-primary transition-colors" href="#">
+<span class="material-symbols-outlined text-[19px]">alt_route</span>
+<span>Rota Optimizasyonu</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-md text-sm font-semibold text-otika-text/80 hover:bg-slate-100 hover:text-otika-primary transition-colors" href="#">
+<span class="material-symbols-outlined text-[19px]">science</span>
+<span>Deney Senaryoları</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-md text-sm font-semibold text-otika-text/80 hover:bg-slate-100 hover:text-otika-primary transition-colors" href="#">
+<span class="material-symbols-outlined text-[19px]">query_stats</span>
+<span>Sonuçlar &amp; Karşılaştırma</span>
+</a>
+<div class="px-3 pt-3 pb-1 text-[11px] font-bold text-otika-muted uppercase tracking-wider">YÖNETİM</div>
+<a class="flex items-center gap-3 px-3 py-2 rounded-md text-sm font-semibold text-otika-text/80 hover:bg-slate-100 hover:text-otika-primary transition-colors" href="#">
+<span class="material-symbols-outlined text-[19px]">manage_accounts</span>
+<span>Kullanıcı Yönetimi</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-md text-sm font-semibold text-otika-text/80 hover:bg-slate-100 hover:text-otika-primary transition-colors" href="#">
+<span class="material-symbols-outlined text-[19px]">admin_panel_settings</span>
+<span>Rol ve Yetkiler</span>
+</a>
+</nav>
+</div>
+</aside>
+<!-- MAIN VIEWPORT -->
+<div class="flex-1 pl-64 flex flex-col min-h-screen">
+<!-- TOP NAVBAR -->
+<header class="h-16 bg-white border-b border-otika-border sticky top-0 z-20 px-6 flex items-center justify-between">
+<div class="flex items-center gap-4">
+<button class="text-slate-500 hover:text-otika-primary transition-colors" type="button">
+<span class="material-symbols-outlined text-[22px]">menu</span>
+</button>
+<div class="relative w-80">
+<span class="material-symbols-outlined absolute left-3 top-2.5 text-slate-400 text-[18px]">search</span>
+<input class="w-full h-9 pl-9 pr-3 text-xs bg-slate-50 border border-slate-200 rounded-md focus:outline-none focus:border-otika-primary focus:bg-white text-otika-text transition-colors" placeholder="Depo, ürün veya toplama noktası ara... [Ctrl+K]" type="text"/>
+</div>
+<span class="hidden md:inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-emerald-50 text-emerald-700 text-xs font-semibold border border-emerald-200">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>Yetki: Düzenleme Aktif (Sistem Yöneticisi)
+        </span>
+</div>
+<div class="flex items-center gap-3">
+<button class="w-8 h-8 rounded-full hover:bg-slate-100 flex items-center justify-center text-slate-500 transition-colors" title="Tam Ekran" type="button">
+<span class="material-symbols-outlined text-[19px]">fullscreen</span>
+</button>
+<button class="w-8 h-8 rounded-full hover:bg-slate-100 flex items-center justify-center text-slate-500 transition-colors" title="Bildirimler" type="button">
+<span class="material-symbols-outlined text-[19px]">notifications</span>
+</button>
+<div class="h-6 w-px bg-slate-200 mx-1"></div>
+<div class="flex items-center gap-2.5 pl-1 cursor-pointer">
+<div class="w-8 h-8 rounded-full bg-slate-800 text-white flex items-center justify-center text-xs font-bold shadow-sm">BG</div>
+<div class="flex flex-col text-left">
+<span class="text-xs font-bold text-slate-800 leading-none">Berk Gelenbe</span>
+<span class="text-[11px] text-slate-400 leading-tight mt-0.5">Sistem Yöneticisi</span>
+</div>
+<span class="material-symbols-outlined text-slate-400 text-[16px]">arrow_drop_down</span>
+</div>
+</div>
+</header>
+<!-- CONTENT BODY -->
+<main class="flex-1 p-6 space-y-5">
+<!-- BREADCRUMB & EXACT PAGE TITLE -->
+<div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+<div>
+<nav class="flex items-center gap-1.5 text-xs text-slate-400 mb-1">
+<a class="hover:text-otika-primary transition-colors" href="#">Depo ve Sipariş</a>
+<span>/</span>
+<span class="text-slate-700 font-bold">Ürünler ve Toplama Noktaları</span>
+</nav>
+<div class="flex flex-col">
+<h1 class="text-xl font-extrabold text-otika-text tracking-tight">Ürünler ve Toplama Noktaları</h1>
+<p class="text-xs text-slate-500 mt-0.5">Ürünlerin depo konumlarını ve toplama noktası eşleşmelerini yönetin.</p>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<a class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md border border-slate-300 bg-white text-xs font-bold text-slate-700 hover:bg-slate-50 transition-colors shadow-sm" href="#">
+<span class="material-symbols-outlined text-[16px] text-otika-primary">warehouse</span>
+<span>Depo Yerleşimini Görüntüle</span>
+</a>
+<button class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-md bg-otika-primary hover:bg-otika-primary-hover text-white text-xs font-bold shadow-sm shadow-indigo-200 transition-colors" onclick="openProductModal('create')" type="button">
+<span class="material-symbols-outlined text-[16px]">add</span>
+<span>+ Yeni Ürün Ekle</span>
+</button>
+</div>
+</div>
+<!-- WAREHOUSE SELECTOR (Merkez Depo Kat 1 Only) -->
+<div class="bg-white border border-otika-border rounded-lg shadow-sm p-4">
+<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+<div class="flex flex-col sm:flex-row sm:items-center gap-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-indigo-50 text-otika-primary flex items-center justify-center shadow-sm">
+<span class="material-symbols-outlined text-[22px]">domain</span>
+</div>
+<div>
+<span class="block text-[11px] font-bold uppercase tracking-wider text-slate-400">Aktif Depo Tesis Seçimi</span>
+<div class="relative inline-block mt-0.5">
+<select class="h-8 pl-2 pr-7 bg-slate-50 border border-slate-200 text-xs font-bold text-otika-text rounded-md focus:outline-none focus:border-otika-primary cursor-pointer" id="warehouseSelect">
+<option selected="" value="gebze">Merkez Depo (Kat 1)</option>
+</select>
+</div>
+</div>
+</div>
+<div class="hidden sm:block h-8 w-px bg-slate-200"></div>
+<div class="flex flex-wrap items-center gap-2">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-slate-100 text-xs font-semibold text-slate-700 border border-slate-200">
+<span class="w-2 h-2 rounded-full bg-emerald-500"></span> 18 × 12 Izgara (216 Hücre)
+              </span>
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-emerald-50 text-emerald-700 text-xs font-bold border border-emerald-200">
+<span class="w-2 h-2 rounded-full bg-emerald-500"></span> Başlangıç / Bitiş Kapısı: L2 (Sütun L, Satır 2)
+              </span>
+</div>
+</div>
+<div class="flex items-center gap-2 text-slate-500 text-xs bg-slate-50 border border-slate-200 px-3 py-1.5 rounded-md">
+<span class="material-symbols-outlined text-otika-primary text-[16px]">info</span>
+<span>Seçilen depo, ürünlerin atanabilir yürünebilir koridor noktalarını filtreler.</span>
+</div>
+</div>
+</div>
+<!-- SYNCHRONIZED SUMMARY CARDS (6 Products in Dataset) -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+<div class="bg-white border border-otika-border rounded-lg shadow-sm p-4 flex items-center justify-between">
+<div class="flex flex-col">
+<span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Toplam Kayıtlı Ürün</span>
+<span class="text-2xl font-extrabold text-otika-text tracking-tight mt-0.5">6 Ürün</span>
+<span class="text-xs text-slate-500 mt-0.5">Aktif depoda kayıtlı katalog</span>
+</div>
+<div class="w-11 h-11 rounded-lg bg-indigo-50 text-otika-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-[22px]">inventory_2</span>
+</div>
+</div>
+<div class="bg-white border border-otika-border rounded-lg shadow-sm p-4 flex items-center justify-between">
+<div class="flex flex-col">
+<span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Eşleşmiş Ürünler</span>
+<span class="text-2xl font-extrabold text-emerald-600 tracking-tight mt-0.5">4 Ürün</span>
+<div class="flex items-center gap-1 text-emerald-600 text-xs font-semibold mt-0.5">
+<span class="material-symbols-outlined text-[14px]">check_circle</span>
+<span>Geçerli Koridor Noktası</span>
+</div>
+</div>
+<div class="w-11 h-11 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center">
+<span class="material-symbols-outlined text-[22px]">task_alt</span>
+</div>
+</div>
+<div class="bg-white border border-otika-border rounded-lg shadow-sm p-4 flex items-center justify-between">
+<div class="flex flex-col">
+<span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Atama Bekleyen</span>
+<span class="text-2xl font-extrabold text-rose-600 tracking-tight mt-0.5">2 Ürün</span>
+<div class="flex items-center gap-1 text-rose-600 text-xs font-semibold mt-0.5">
+<span class="material-symbols-outlined text-[14px]">warning</span>
+<span>1 Atanmamış, 1 Hatalı Raf</span>
+</div>
+</div>
+<div class="w-11 h-11 rounded-lg bg-rose-50 text-rose-600 flex items-center justify-center">
+<span class="material-symbols-outlined text-[22px]">pending_actions</span>
+</div>
+</div>
+<div class="bg-white border border-otika-border rounded-lg shadow-sm p-4 flex items-center justify-between">
+<div class="flex flex-col">
+<span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Tanımlı Toplama Noktası</span>
+<span class="text-2xl font-extrabold text-otika-text tracking-tight mt-0.5">3 Nokta</span>
+<div class="flex items-center gap-1 text-slate-500 text-xs font-semibold mt-0.5">
+<span class="material-symbols-outlined text-[14px]">pin_drop</span>
+<span>TP-01, TP-02, TP-03</span>
+</div>
+</div>
+<div class="w-11 h-11 rounded-lg bg-slate-100 text-slate-700 flex items-center justify-center">
+<span class="material-symbols-outlined text-[22px]">share_location</span>
+</div>
+</div>
+</div>
+<!-- MAIN CONTENT LAYOUT: TABLE & QUICK PREVIEW PANEL -->
+<div class="grid grid-cols-1 xl:grid-cols-12 gap-5 items-start">
+<!-- LEFT: Product Management Table (6 Real Prototype Items) -->
+<div class="xl:col-span-8 bg-white border border-otika-border rounded-lg shadow-sm overflow-hidden flex flex-col">
+<!-- Table Header Filter Bar -->
+<div class="p-3.5 border-b border-slate-100 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 bg-white">
+<div class="relative flex-1 max-w-md">
+<span class="material-symbols-outlined absolute left-3 top-2 text-slate-400 text-[18px]">search</span>
+<input class="w-full h-8 pl-9 pr-3 rounded-md bg-slate-50 border border-slate-200 text-xs text-otika-text placeholder:text-slate-400 focus:outline-none focus:border-otika-primary focus:bg-white transition-all" id="searchInput" oninput="applyFilters()" placeholder="Ürün kodu (SKU) veya ürün adı ile ara..." type="text"/>
+</div>
+<div class="flex items-center gap-2">
+<div class="relative">
+<select class="appearance-none h-8 pl-3 pr-7 bg-slate-50 border border-slate-200 text-slate-700 font-semibold text-xs rounded-md focus:outline-none focus:border-otika-primary cursor-pointer" id="locationStatusFilter" onchange="applyFilters()">
+<option value="all">Toplama Noktası: Tümü</option>
+<option value="TP-01">TP-01 (C5)</option>
+<option value="TP-02">TP-02 (G8)</option>
+<option value="TP-03">TP-03 (P10)</option>
+<option value="unassigned">Atanmamış / Hatalı</option>
+</select>
+<span class="material-symbols-outlined absolute right-2 top-2 text-slate-400 pointer-events-none text-[15px]">expand_more</span>
+</div>
+<div class="relative">
+<select class="appearance-none h-8 pl-3 pr-7 bg-slate-50 border border-slate-200 text-slate-700 font-semibold text-xs rounded-md focus:outline-none focus:border-otika-primary cursor-pointer" id="productStatusFilter" onchange="applyFilters()">
+<option value="all">Atama Durumu: Tümü</option>
+<option value="valid">Geçerli Koridor</option>
+<option value="pending">Atama Bekliyor</option>
+<option value="invalid">Raf Hatası</option>
+</select>
+<span class="material-symbols-outlined absolute right-2 top-2 text-slate-400 pointer-events-none text-[15px]">expand_more</span>
+</div>
+<button class="h-8 px-3 rounded-md border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 flex items-center gap-1 text-xs font-semibold transition-colors" title="Dışa Aktar" type="button">
+<span class="material-symbols-outlined text-[15px]">download</span>
+<span class="hidden sm:inline">Dışa Aktar</span>
+</button>
+</div>
+</div>
+<!-- Table Container -->
+<div class="overflow-x-auto w-full">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-slate-50 border-b border-slate-200 text-slate-500 text-[11px] font-bold uppercase tracking-wider">
+<th class="py-2.5 px-4">Ürün Kodu (SKU)</th>
+<th class="py-2.5 px-4">Ürün Adı</th>
+<th class="py-2.5 px-4">Depo</th>
+<th class="py-2.5 px-4">Toplama Noktası</th>
+<th class="py-2.5 px-4">Izgara Koordinatı</th>
+<th class="py-2.5 px-4">Nokta Durumu</th>
+<th class="py-2.5 px-4 text-right">İşlemler</th>
+</tr>
+</thead>
+<tbody class="text-xs text-slate-700 divide-y divide-slate-100" id="productTableBody">
+<!-- SKU-8821 -->
+<tr class="hover:bg-slate-50 cursor-pointer transition-colors" onclick="selectProductDetail('SKU-8821')">
+<td class="py-3 px-4">
+<span class="font-bold text-otika-primary px-2 py-0.5 rounded bg-indigo-50 border border-indigo-200">SKU-8821</span>
+</td>
+<td class="py-3 px-4 font-semibold text-slate-800">Hidrolik Sıvısı 4L</td>
+<td class="py-3 px-4 text-slate-600">Merkez Depo (Kat 1)</td>
+<td class="py-3 px-4">
+<div class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-indigo-50 text-otika-primary border border-indigo-200 font-bold text-[11px]">
+<span class="material-symbols-outlined text-[14px]">pin_drop</span>
+<span>TP-01</span>
+</div>
+</td>
+<td class="py-3 px-4 font-mono text-xs text-slate-700 font-semibold">C5 <span class="text-slate-400 font-sans font-normal">(Sütun C, Satır 5)</span></td>
+<td class="py-3 px-4">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 font-semibold text-[11px] border border-emerald-200">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>Geçerli Koridor
+                    </span>
+</td>
+<td class="py-3 px-4 text-right" onclick="event.stopPropagation()">
+<button class="px-2.5 py-1 rounded border border-slate-200 hover:border-otika-primary text-slate-700 hover:text-otika-primary text-xs font-semibold transition-colors" onclick="openProductModal('edit', 'SKU-8821')" type="button">Düzenle</button>
+</td>
+</tr>
+<!-- SKU-1024 -->
+<tr class="bg-indigo-50/50 hover:bg-indigo-50 cursor-pointer transition-colors border-l-2 border-otika-primary" id="row-SKU-1024" onclick="selectProductDetail('SKU-1024')">
+<td class="py-3 px-4">
+<span class="font-bold text-otika-primary px-2 py-0.5 rounded bg-indigo-100 border border-indigo-200">SKU-1024</span>
+</td>
+<td class="py-3 px-4 font-bold text-slate-900">LED Far Ampul Seti</td>
+<td class="py-3 px-4 text-slate-600">Merkez Depo (Kat 1)</td>
+<td class="py-3 px-4">
+<div class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-white text-otika-primary border border-indigo-200 font-bold text-[11px]">
+<span class="material-symbols-outlined text-[14px]">pin_drop</span>
+<span>TP-02</span>
+</div>
+</td>
+<td class="py-3 px-4 font-mono text-xs text-slate-900 font-bold">G8 <span class="text-slate-500 font-sans font-normal">(Sütun G, Satır 8)</span></td>
+<td class="py-3 px-4">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 font-semibold text-[11px] border border-emerald-200">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>Geçerli Koridor
+                    </span>
+</td>
+<td class="py-3 px-4 text-right" onclick="event.stopPropagation()">
+<button class="px-2.5 py-1 rounded bg-otika-primary text-white text-xs font-bold hover:bg-otika-primary-hover shadow-sm transition-colors" onclick="openProductModal('edit', 'SKU-1024')" type="button">Düzenle</button>
+</td>
+</tr>
+<!-- SKU-3199 -->
+<tr class="hover:bg-slate-50 cursor-pointer transition-colors" onclick="selectProductDetail('SKU-3199')">
+<td class="py-3 px-4">
+<span class="font-bold text-otika-primary px-2 py-0.5 rounded bg-indigo-50 border border-indigo-200">SKU-3199</span>
+</td>
+<td class="py-3 px-4 font-semibold text-slate-800">Hava Filtresi HEPA</td>
+<td class="py-3 px-4 text-slate-600">Merkez Depo (Kat 1)</td>
+<td class="py-3 px-4">
+<div class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-slate-100 text-slate-700 border border-slate-200 font-bold text-[11px]">
+<span class="material-symbols-outlined text-[14px]">pin_drop</span>
+<span>TP-03</span>
+</div>
+</td>
+<td class="py-3 px-4 font-mono text-xs text-slate-700 font-semibold">P10 <span class="text-slate-400 font-sans font-normal">(Sütun P, Satır 10)</span></td>
+<td class="py-3 px-4">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 font-semibold text-[11px] border border-emerald-200">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>Geçerli Koridor
+                    </span>
+</td>
+<td class="py-3 px-4 text-right" onclick="event.stopPropagation()">
+<button class="px-2.5 py-1 rounded border border-slate-200 hover:border-otika-primary text-slate-700 hover:text-otika-primary text-xs font-semibold transition-colors" onclick="openProductModal('edit', 'SKU-3199')" type="button">Düzenle</button>
+</td>
+</tr>
+<!-- SKU-8825 -->
+<tr class="hover:bg-slate-50 cursor-pointer transition-colors" onclick="selectProductDetail('SKU-8825')">
+<td class="py-3 px-4">
+<span class="font-bold text-otika-primary px-2 py-0.5 rounded bg-indigo-50 border border-indigo-200">SKU-8825</span>
+</td>
+<td class="py-3 px-4 font-semibold text-slate-800">Hidrolik Conta Takımı M8</td>
+<td class="py-3 px-4 text-slate-600">Merkez Depo (Kat 1)</td>
+<td class="py-3 px-4">
+<div class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-indigo-50 text-otika-primary border border-indigo-200 font-bold text-[11px]">
+<span class="material-symbols-outlined text-[14px]">pin_drop</span>
+<span>TP-01</span>
+<span class="text-[10px] text-slate-500 font-normal">(Ortak)</span>
+</div>
+</td>
+<td class="py-3 px-4 font-mono text-xs text-slate-700 font-semibold">C5 <span class="text-slate-400 font-sans font-normal">(Sütun C, Satır 5)</span></td>
+<td class="py-3 px-4">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 font-semibold text-[11px] border border-emerald-200">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>Geçerli Koridor
+                    </span>
+</td>
+<td class="py-3 px-4 text-right" onclick="event.stopPropagation()">
+<button class="px-2.5 py-1 rounded border border-slate-200 hover:border-otika-primary text-slate-700 hover:text-otika-primary text-xs font-semibold transition-colors" onclick="openProductModal('edit', 'SKU-8825')" type="button">Düzenle</button>
+</td>
+</tr>
+<!-- SKU-4012 -->
+<tr class="bg-slate-50/50 hover:bg-slate-100/50 cursor-pointer transition-colors" onclick="selectProductDetail('SKU-4012')">
+<td class="py-3 px-4">
+<span class="font-bold text-slate-700 px-2 py-0.5 rounded bg-slate-200 border border-slate-300">SKU-4012</span>
+</td>
+<td class="py-3 px-4 font-semibold text-slate-800">Karbon Fiber Fren Balatası</td>
+<td class="py-3 px-4 text-slate-600">Merkez Depo (Kat 1)</td>
+<td class="py-3 px-4">
+<span class="text-slate-400 font-bold">—</span>
+</td>
+<td class="py-3 px-4 text-slate-400 text-xs italic">Toplama noktası atanmadı</td>
+<td class="py-3 px-4">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-slate-100 text-slate-700 font-bold text-[11px] border border-slate-300">
+<span class="w-1.5 h-1.5 rounded-full bg-slate-400"></span>Atama Bekliyor
+                    </span>
+</td>
+<td class="py-3 px-4 text-right" onclick="event.stopPropagation()">
+<button class="px-2.5 py-1 rounded bg-otika-primary text-white text-xs font-bold hover:bg-otika-primary-hover shadow-sm transition-colors" onclick="openProductModal('edit', 'SKU-4012')" type="button">Konum Ata</button>
+</td>
+</tr>
+<!-- SKU-5509 -->
+<tr class="bg-rose-50/60 hover:bg-rose-100/60 cursor-pointer transition-colors" onclick="selectProductDetail('SKU-5509')">
+<td class="py-3 px-4">
+<span class="font-bold text-rose-700 px-2 py-0.5 rounded bg-rose-100 border border-rose-300">SKU-5509</span>
+</td>
+<td class="py-3 px-4 font-semibold text-slate-800">
+<div class="flex items-center gap-1.5">
+<span>Metal Sabitleme Kelepçesi 40mm</span>
+<span class="material-symbols-outlined text-rose-600 text-[16px]" title="Engel Hücre Çakışması">error</span>
+</div>
+</td>
+<td class="py-3 px-4 text-slate-600">Merkez Depo (Kat 1)</td>
+<td class="py-3 px-4">
+<div class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-rose-100 text-rose-700 border border-rose-300 font-bold text-[11px]">
+<span class="material-symbols-outlined text-[14px]">block</span>
+<span>TP-Eski</span>
+</div>
+</td>
+<td class="py-3 px-4 font-mono text-xs text-rose-700 font-bold">D4 <span class="text-rose-600 font-sans font-normal">(Engel / Raf)</span></td>
+<td class="py-3 px-4">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-rose-100 text-rose-700 font-bold text-[11px] border border-rose-200">
+<span class="w-1.5 h-1.5 rounded-full bg-rose-600"></span>Raf hücresine atanamaz
+                    </span>
+</td>
+<td class="py-3 px-4 text-right" onclick="event.stopPropagation()">
+<button class="px-2.5 py-1 rounded bg-rose-600 text-white font-bold text-xs shadow-sm hover:bg-rose-700 transition-colors" onclick="openProductModal('edit', 'SKU-5509')" type="button">Düzelt</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination Footer -->
+<div class="p-3 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+<span>Toplam 6 kayıttan 1-6 arası gösteriliyor</span>
+<div class="flex items-center gap-1">
+<button class="px-2.5 py-1 rounded border border-slate-200 bg-slate-50 text-slate-400 cursor-not-allowed text-xs font-semibold" disabled="" type="button">Önceki</button>
+<button class="px-3 py-1 rounded bg-otika-primary text-white text-xs font-bold" type="button">1</button>
+<button class="px-2.5 py-1 rounded border border-slate-200 bg-slate-50 text-slate-400 cursor-not-allowed text-xs font-semibold" disabled="" type="button">Sonraki</button>
+</div>
+</div>
+</div>
+<!-- RIGHT: CONTEXTUAL PRODUCT DETAIL & 18x12 MINI MAP -->
+<div class="xl:col-span-4 bg-white border border-otika-border rounded-lg shadow-sm p-4 flex flex-col space-y-4">
+<div class="flex items-center justify-between pb-2 border-b border-slate-100">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-otika-primary text-[18px]">assignment_turned_in</span>
+<h3 class="text-xs font-bold text-otika-text uppercase tracking-wide">Seçili Ürün ve Konum Önizlemesi</h3>
+</div>
+<span class="px-2 py-0.5 rounded text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200" id="detailBadgeStatus">Geçerli Koridor</span>
+</div>
+<div class="space-y-3" id="quickDetailPanel">
+<div class="flex items-start justify-between">
+<div>
+<span class="text-xs font-extrabold px-2 py-0.5 rounded bg-indigo-100 text-otika-primary border border-indigo-200" id="detailSku">SKU-1024</span>
+<h4 class="text-sm font-bold text-slate-800 mt-1.5" id="detailTitle">LED Far Ampul Seti</h4>
+</div>
+<div class="w-9 h-9 rounded-lg bg-indigo-50 flex items-center justify-center text-otika-primary">
+<span class="material-symbols-outlined text-[20px]">inventory_2</span>
+</div>
+</div>
+<div class="p-3 rounded-md bg-slate-50 border border-slate-200 space-y-2 text-xs">
+<div class="flex justify-between items-center">
+<span class="text-slate-500 font-medium">Atanmış Depo:</span>
+<span class="font-bold text-slate-800">Merkez Depo (Kat 1)</span>
+</div>
+<div class="flex justify-between items-center">
+<span class="text-slate-500 font-medium">Toplama Noktası:</span>
+<span class="font-bold text-otika-primary px-2 py-0.5 rounded bg-indigo-50 border border-indigo-100" id="detailPointBadge">TP-02</span>
+</div>
+<div class="flex justify-between items-center">
+<span class="text-slate-500 font-medium">Hücre Koordinatı:</span>
+<span class="font-mono font-bold text-slate-800" id="detailCoord">G8 (Sütun G, Satır 8)</span>
+</div>
+<div class="flex justify-between items-center">
+<span class="text-slate-500 font-medium">Yürünebilirlik Durumu:</span>
+<span class="text-emerald-700 font-bold flex items-center gap-1" id="detailGraph">
+<span class="w-2 h-2 rounded-full bg-emerald-500"></span>Geçerli Koridor Hücresi (Erişilebilir)
+                </span>
+</div>
+<div class="flex justify-between items-center">
+<span class="text-slate-500 font-medium">L2 Başlangıç Kapısına Mesafe:</span>
+<span class="font-medium text-slate-600" id="detailDistance">Hesaplanmadı (Rota Optimizasyonu modülünde doğrulanır)</span>
+</div>
+<div class="flex justify-between items-center pt-1 border-t border-slate-200">
+<span class="text-slate-500 font-medium">Bu Noktayı Paylaşan Ürünler:</span>
+<span class="text-slate-800 font-bold" id="detailShare">Tekil Kullanım</span>
+</div>
+</div>
+<!-- Mini Map Preview with Exact 18x12 Coordinates (Columns A-R, Rows 1-12) -->
+<div>
+<div class="flex items-center justify-between mb-1.5">
+<span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">18 × 12 Depo Topolojisi &amp; Konum</span>
+<span class="text-[11px] font-bold text-rose-600" id="detailCellHighlightText">Seçili: G8 (TP-02)</span>
+</div>
+<div class="border border-slate-200 rounded-md bg-[#fafbfe] p-2 overflow-x-auto custom-scrollbar">
+<div class="inline-block">
+<!-- Header Row: Columns A through R -->
+<div class="flex items-center pl-4 mb-0.5">
+<div class="grid grid-cols-18 gap-[2px]" style="grid-template-columns: repeat(18, minmax(14px, 14px));">
+<div class="text-[8px] text-center text-slate-400 font-bold">A</div>
+<div class="text-[8px] text-center text-slate-400 font-bold">B</div>
+<div class="text-[8px] text-center text-slate-400 font-bold">C</div>
+<div class="text-[8px] text-center text-slate-400 font-bold">D</div>
+<div class="text-[8px] text-center text-slate-400 font-bold">E</div>
+<div class="text-[8px] text-center text-slate-400 font-bold">F</div>
+<div class="text-[8px] text-center text-slate-400 font-bold">G</div>
+<div class="text-[8px] text-center text-slate-400 font-bold">H</div>
+<div class="text-[8px] text-center text-slate-400 font-bold">I</div>
+<div class="text-[8px] text-center text-slate-400 font-bold">J</div>
+<div class="text-[8px] text-center text-slate-400 font-bold">K</div>
+<div class="text-[8px] text-center text-slate-400 font-bold">L</div>
+<div class="text-[8px] text-center text-slate-400 font-bold">M</div>
+<div class="text-[8px] text-center text-slate-400 font-bold">N</div>
+<div class="text-[8px] text-center text-slate-400 font-bold">O</div>
+<div class="text-[8px] text-center text-slate-400 font-bold">P</div>
+<div class="text-[8px] text-center text-slate-400 font-bold">Q</div>
+<div class="text-[8px] text-center text-slate-400 font-bold">R</div>
+</div>
+</div>
+<!-- Rows 1 to 12 with Left Row Headers -->
+<div class="flex items-start">
+<div class="flex flex-col gap-[2px] pr-1 w-4 shrink-0 text-[8px] font-bold text-slate-400 text-right">
+<div class="h-[14px] flex items-center justify-end">1</div>
+<div class="h-[14px] flex items-center justify-end">2</div>
+<div class="h-[14px] flex items-center justify-end">3</div>
+<div class="h-[14px] flex items-center justify-end">4</div>
+<div class="h-[14px] flex items-center justify-end">5</div>
+<div class="h-[14px] flex items-center justify-end">6</div>
+<div class="h-[14px] flex items-center justify-end">7</div>
+<div class="h-[14px] flex items-center justify-end">8</div>
+<div class="h-[14px] flex items-center justify-end">9</div>
+<div class="h-[14px] flex items-center justify-end">10</div>
+<div class="h-[14px] flex items-center justify-end">11</div>
+<div class="h-[14px] flex items-center justify-end">12</div>
+</div>
+<div class="grid gap-[2px] bg-slate-200 p-1 rounded select-none" id="previewGridContainer" style="grid-template-columns: repeat(18, minmax(14px, 14px)); grid-template-rows: repeat(12, minmax(14px, 14px));"></div>
+</div>
+</div>
+</div>
+<!-- Legend -->
+<div class="flex items-center justify-between text-[10px] font-semibold text-slate-500 pt-1.5 flex-wrap gap-1">
+<div class="flex items-center gap-1">
+<span class="w-2.5 h-2.5 rounded-sm bg-emerald-500 text-white flex items-center justify-center text-[7px] font-bold">S</span>
+<span>Başlangıç (L2)</span>
+</div>
+<div class="flex items-center gap-1">
+<span class="w-2.5 h-2.5 rounded-sm bg-slate-300 border border-slate-400"></span>
+<span>Raf / Engel (45)</span>
+</div>
+<div class="flex items-center gap-1">
+<span class="w-2.5 h-2.5 rounded-sm bg-white border border-slate-300"></span>
+<span>Koridor</span>
+</div>
+<div class="flex items-center gap-1">
+<span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span>
+<span class="text-rose-600 font-bold">Seçili Nokta</span>
+</div>
+</div>
+<!-- Click Feedback Banner -->
+<div class="mt-2 text-[11px] text-slate-600 bg-slate-100 rounded px-2.5 py-1.5 border border-slate-200 hidden" id="previewMapFeedback">
+<span class="material-symbols-outlined text-[14px] align-middle text-amber-500 mr-1">info</span>
+<span id="previewMapFeedbackText">Bu hücrede tanımlı toplama noktası bulunmuyor.</span>
+</div>
+</div>
+<div class="flex items-center gap-2 pt-1 border-t border-slate-100">
+<button class="flex-1 py-1.5 px-3 rounded-md bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 text-xs font-bold text-center transition-colors" id="btnDetailChangeLocation" onclick="openProductModal('edit', 'SKU-1024')" type="button">Toplama Noktasını Değiştir</button>
+<button class="py-1.5 px-3 rounded-md bg-otika-primary hover:bg-otika-primary-hover text-white text-xs font-bold transition-colors shadow-sm" id="btnDetailEdit" onclick="openProductModal('edit', 'SKU-1024')" type="button">Ürün Bilgilerini Düzenle</button>
+</div>
+</div>
+</div>
+</div>
+<!-- FOOTER -->
+<footer class="bg-white border-t border-otika-border py-3 px-6 mt-8 rounded-lg shadow-sm">
+<div class="flex flex-col md:flex-row items-center justify-between gap-1 text-xs text-slate-500">
+<p>© 2026 RouteOpt</p>
+<p class="text-slate-400 text-xs">
+<a class="text-slate-600 font-semibold hover:text-otika-primary hover:underline transition-colors" href="https://www.linkedin.com/in/barbarosberk34" rel="noopener noreferrer" target="_blank">Barbaros Berk Gelenbe</a> tarafından tasarlandı.
+          </p>
+</div>
+</footer>
+</main>
+</div>
+</div>
+<!-- MODAL: ÜRÜN TANIMLA / DÜZENLE & HARİTADAN SEÇİM (Columns A-R, Rows 1-12) -->
+<div class="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-xs hidden" id="productModal">
+<div class="bg-white rounded-lg shadow-2xl border border-otika-border w-full max-w-4xl max-h-[92vh] flex flex-col overflow-hidden mx-4 animate-in fade-in duration-150">
+<!-- Modal Header -->
+<div class="px-5 py-4 border-b border-otika-border flex items-center justify-between bg-white">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-lg bg-otika-primary-light text-otika-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]" id="modalHeaderIcon">edit_location_alt</span>
+</div>
+<div>
+<h3 class="text-base font-extrabold text-otika-text" id="modalTitle">Toplama Noktasını Güncelle</h3>
+<p class="text-xs text-slate-500">Tanımlı 3 toplama noktasından birini seçerek ürün konumunu güncelleyin.</p>
+</div>
+</div>
+<button class="w-8 h-8 rounded-md flex items-center justify-center text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors" onclick="closeProductModal()" type="button">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</button>
+</div>
+<!-- Modal Body (Scrollable) -->
+<div class="p-5 overflow-y-auto flex flex-col space-y-4 custom-scrollbar">
+<!-- Form Fields -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+<div>
+<label class="block text-xs font-bold text-slate-700 mb-1">Ürün Kodu (SKU) <span class="text-rose-500">*</span></label>
+<input class="w-full h-9 px-3 bg-slate-50 border border-slate-200 rounded-md text-xs font-bold text-slate-800 focus:outline-none focus:border-otika-primary focus:bg-white" id="modalProductSku" type="text" value="SKU-1024"/>
+</div>
+<div class="md:col-span-2">
+<label class="block text-xs font-bold text-slate-700 mb-1">Ürün Adı <span class="text-rose-500">*</span></label>
+<input class="w-full h-9 px-3 bg-slate-50 border border-slate-200 rounded-md text-xs font-semibold text-slate-800 focus:outline-none focus:border-otika-primary focus:bg-white" id="modalProductName" type="text" value="LED Far Ampul Seti"/>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-3 items-center">
+<div>
+<label class="block text-xs font-bold text-slate-700 mb-1">Depo (Salt Okunur)</label>
+<div class="relative">
+<input class="w-full h-9 pl-3 pr-8 bg-slate-100 border border-slate-200 rounded-md text-xs font-semibold text-slate-600 cursor-not-allowed" readonly="" type="text" value="Merkez Depo (Kat 1)"/>
+<span class="material-symbols-outlined absolute right-2.5 top-2 text-slate-400 text-[18px]">lock</span>
+</div>
+</div>
+<div>
+<label class="block text-xs font-bold text-slate-700 mb-1">Ürün Durumu</label>
+<div class="flex items-center gap-4 h-9">
+<label class="inline-flex items-center gap-1.5 cursor-pointer text-xs font-bold text-slate-700">
+<input checked="" class="w-4 h-4 text-otika-primary focus:ring-0 border-slate-300" name="productStatusRadio" type="radio" value="active"/>
+<span>Aktif (Optimizasyona Dahil)</span>
+</label>
+<label class="inline-flex items-center gap-1.5 cursor-pointer text-xs font-medium text-slate-500">
+<input class="w-4 h-4 text-otika-primary focus:ring-0 border-slate-300" name="productStatusRadio" type="radio" value="inactive"/>
+<span>Pasif</span>
+</label>
+</div>
+</div>
+</div>
+<!-- Validation Alert for Invalid Products (e.g. SKU-5509) -->
+<div class="p-3 rounded-md bg-rose-50 border border-rose-200 text-xs hidden" id="modalInvalidAlert">
+<div class="flex items-start gap-2">
+<span class="material-symbols-outlined text-rose-600 text-[18px] shrink-0 mt-0.5">error</span>
+<div class="space-y-1">
+<div class="font-bold text-rose-900" id="modalInvalidHeader">Mevcut Konum: D4 (Sütun D, Satır 4) - Raf Engeli Çakışması</div>
+<p class="text-rose-800 text-[11px] leading-relaxed">
+              Bu ürün raf hücresine atanmış görünmektedir. Rota optimizasyonunun doğru çalışabilmesi için tanımlı geçerli bir toplama noktası (TP-01, TP-02 veya TP-03) seçilmelidir.
+            </p>
+</div>
+</div>
+</div>
+<!-- Toplama Noktası Seçimi (Dropdown: ONLY TP-01, TP-02, TP-03, Atanmamış) -->
+<div class="border border-slate-200 rounded-lg p-4 bg-slate-50 space-y-3">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+<div>
+<span class="text-xs font-bold text-slate-800 uppercase tracking-wide">Sabit Toplama Noktası Seçimi</span>
+<p class="text-[11px] text-slate-500">Mevcut 3 noktadan birini seçin veya ızgaradaki ilgili noktaya (C5, G8, P10) tıklayın.</p>
+</div>
+<div class="relative min-w-[280px]">
+<select class="appearance-none w-full h-8 pl-3 pr-8 bg-white border border-slate-300 rounded-md text-xs font-bold text-slate-800 focus:outline-none focus:border-otika-primary cursor-pointer" id="modalPointSelect" onchange="onModalDropdownChange(this.value)">
+<option value="TP-01">TP-01: C5 (Sütun C, Satır 5)</option>
+<option value="TP-02">TP-02: G8 (Sütun G, Satır 8)</option>
+<option value="TP-03">TP-03: P10 (Sütun P, Satır 10)</option>
+<option value="unassigned">Atanmamış (Konum Yok)</option>
+</select>
+<span class="material-symbols-outlined absolute right-2 top-1.5 text-slate-400 pointer-events-none text-[18px]">expand_more</span>
+</div>
+</div>
+<!-- Interactive 18x12 Grid: Columns A-R on Top, Rows 1-12 on Left -->
+<div class="bg-white border border-slate-200 rounded-md p-3">
+<div class="flex items-center justify-between mb-2">
+<span class="text-[11px] font-bold text-slate-600">Depo Koridor Matrisi (Sütunlar A–R, Satırlar 1–12)</span>
+<span class="text-[10px] font-semibold text-slate-400">18 Sütun × 12 Satır (216 Hücre)</span>
+</div>
+<div class="overflow-x-auto border border-slate-200 rounded bg-[#fafbfe] p-2 custom-scrollbar">
+<div class="inline-block select-none">
+<!-- Modal Top Column Headers (A..R) -->
+<div class="flex items-center pl-6 mb-1">
+<div class="grid grid-cols-18 gap-[3px]" style="grid-template-columns: repeat(18, minmax(22px, 22px));">
+<div class="text-[9px] text-center text-slate-400 font-bold">A</div>
+<div class="text-[9px] text-center text-slate-400 font-bold">B</div>
+<div class="text-[9px] text-center text-slate-400 font-bold">C</div>
+<div class="text-[9px] text-center text-slate-400 font-bold">D</div>
+<div class="text-[9px] text-center text-slate-400 font-bold">E</div>
+<div class="text-[9px] text-center text-slate-400 font-bold">F</div>
+<div class="text-[9px] text-center text-slate-400 font-bold">G</div>
+<div class="text-[9px] text-center text-slate-400 font-bold">H</div>
+<div class="text-[9px] text-center text-slate-400 font-bold">I</div>
+<div class="text-[9px] text-center text-slate-400 font-bold">J</div>
+<div class="text-[9px] text-center text-slate-400 font-bold">K</div>
+<div class="text-[9px] text-center text-slate-400 font-bold">L</div>
+<div class="text-[9px] text-center text-slate-400 font-bold">M</div>
+<div class="text-[9px] text-center text-slate-400 font-bold">N</div>
+<div class="text-[9px] text-center text-slate-400 font-bold">O</div>
+<div class="text-[9px] text-center text-slate-400 font-bold">P</div>
+<div class="text-[9px] text-center text-slate-400 font-bold">Q</div>
+<div class="text-[9px] text-center text-slate-400 font-bold">R</div>
+</div>
+</div>
+<!-- Modal Rows 1..12 -->
+<div class="flex items-start">
+<div class="flex flex-col gap-[3px] pr-1.5 w-6 shrink-0 text-[10px] font-bold text-slate-400 text-right">
+<div class="h-[22px] flex items-center justify-end">1</div>
+<div class="h-[22px] flex items-center justify-end">2</div>
+<div class="h-[22px] flex items-center justify-end">3</div>
+<div class="h-[22px] flex items-center justify-end">4</div>
+<div class="h-[22px] flex items-center justify-end">5</div>
+<div class="h-[22px] flex items-center justify-end">6</div>
+<div class="h-[22px] flex items-center justify-end">7</div>
+<div class="h-[22px] flex items-center justify-end">8</div>
+<div class="h-[22px] flex items-center justify-end">9</div>
+<div class="h-[22px] flex items-center justify-end">10</div>
+<div class="h-[22px] flex items-center justify-end">11</div>
+<div class="h-[22px] flex items-center justify-end">12</div>
+</div>
+<div class="grid gap-[3px] bg-slate-200 p-1.5 rounded" id="modalGridCells" style="grid-template-columns: repeat(18, minmax(22px, 22px)); grid-template-rows: repeat(12, minmax(22px, 22px));"></div>
+</div>
+</div>
+</div>
+<!-- Modal Feedback Toast / Banner -->
+<div class="mt-2 text-[11px] text-slate-700 bg-amber-50 rounded px-2.5 py-1.5 border border-amber-200 hidden" id="modalMapFeedback">
+<span class="material-symbols-outlined text-[14px] align-middle text-amber-600 mr-1">info</span>
+<span id="modalMapFeedbackText">Bu hücrede tanımlı toplama noktası bulunmuyor.</span>
+</div>
+<!-- Selection status banner -->
+<div class="flex flex-col sm:flex-row sm:items-center justify-between p-2.5 rounded-md bg-white border border-slate-200 gap-2 mt-2">
+<div class="flex items-center gap-2">
+<span class="w-6 h-6 rounded bg-rose-500 text-white font-bold text-xs flex items-center justify-center" id="modalSyncPointId">2</span>
+<div>
+<div class="text-xs font-bold text-slate-800" id="modalSyncTitle">Seçilen Toplama Noktası: TP-02 — G8 (Sütun G, Satır 8)</div>
+<div class="text-[11px] text-emerald-600 font-semibold flex items-center gap-1" id="modalSyncSub">
+<span class="material-symbols-outlined text-[13px]">check_circle</span>
+<span>Mevcut Toplama Noktası (TP-02)</span>
+</div>
+</div>
+</div>
+<span class="px-2 py-0.5 rounded text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 shrink-0" id="modalSyncBadge">Mevcut Nokta</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Modal Footer Actions -->
+<div class="px-5 py-3 border-t border-otika-border bg-slate-50 flex items-center justify-between">
+<span class="text-[11px] text-slate-500 font-medium">Toplama noktası eşleşmesi anlık olarak güncellenir.</span>
+<div class="flex items-center gap-2">
+<button class="px-3 py-1.5 rounded-md border border-slate-300 bg-white text-xs font-bold text-slate-700 hover:bg-slate-100 transition-colors" onclick="closeProductModal()" type="button">
+          İptal
+        </button>
+<button class="px-4 py-1.5 rounded-md bg-otika-primary hover:bg-otika-primary-hover text-white text-xs font-bold shadow-sm shadow-indigo-200 transition-colors flex items-center gap-1.5 disabled:opacity-50 disabled:cursor-not-allowed" id="modalSaveBtn" onclick="saveProductModal()" type="button">
+<span class="material-symbols-outlined text-[16px]">save</span>
+<span id="modalSaveButtonText">Kaydet</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- JAVASCRIPT: EXACT TOPOLOGY (Merkez Depo Kat 1) & DATASET -->
+<script>
+  // EXACT SHARED WAREHOUSE SPECIFICATION (SCREEN_4 & SCREEN_8):
+  // 18 Columns (A through R: A=0, B=1, ... R=17)
+  // 12 Rows (1 through 12: row numbers 1..12)
+  // Total 216 Nodes.
+  // Depot Start/End at L2 (Column L, Row 2).
+  // 45 Blocked Shelf Cells across 5 distinct blocks:
+  // 1) D3–F5 (Cols D,E,F = 3,4,5; Rows 3..5) => 9 cells
+  // 2) H3–J5 (Cols H,I,J = 7,8,9; Rows 3..5) => 9 cells
+  // 3) N3–P5 (Cols N,O,P = 13,14,15; Rows 3..5) => 9 cells
+  // 4) D8–F10 (Cols D,E,F = 3,4,5; Rows 8..10) => 9 cells
+  // 5) J8–L10 (Cols J,K,L = 9,10,11; Rows 8..10) => 9 cells
+  // Total shelves = 45 cells.
+  // 171 Walkable corridor cells.
+  // ONLY 3 Picking Points:
+  // TP-01 at C5 (Column C, Row 5)
+  // TP-02 at G8 (Column G, Row 8)
+  // TP-03 at P10 (Column P, Row 10)
+
+  const COL_LETTERS = ['A','B','C','D','E','F','G','H','I','J','K','L','M','N','O','P','Q','R'];
+  const NUM_COLS = 18;
+  const NUM_ROWS = 12;
+
+  // Shelf cell checker
+  function isShelfCell(colLetter, rowNum) {
+    const colIdx = COL_LETTERS.indexOf(colLetter); // 0..17
+    // Block 1: D3-F5 (Cols 3..5, Rows 3..5)
+    if (colIdx >= 3 && colIdx <= 5 && rowNum >= 3 && rowNum <= 5) return true;
+    // Block 2: H3-J5 (Cols 7..9, Rows 3..5)
+    if (colIdx >= 7 && colIdx <= 9 && rowNum >= 3 && rowNum <= 5) return true;
+    // Block 3: N3-P5 (Cols 13..15, Rows 3..5)
+    if (colIdx >= 13 && colIdx <= 15 && rowNum >= 3 && rowNum <= 5) return true;
+    // Block 4: D8-F10 (Cols 3..5, Rows 8..10)
+    if (colIdx >= 3 && colIdx <= 5 && rowNum >= 8 && rowNum <= 10) return true;
+    // Block 5: J8-L10 (Cols 9..11, Rows 8..10)
+    if (colIdx >= 9 && colIdx <= 11 && rowNum >= 8 && rowNum <= 10) return true;
+    return false;
+  }
+
+  // Predefined EXACT Picking Points (Only 3)
+  const pickingPointsMaster = {
+    'TP-01': { id: 1, key: 'C5', col: 'C', row: 5, label: 'C5 (Sütun C, Satır 5)' },
+    'TP-02': { id: 2, key: 'G8', col: 'G', row: 8, label: 'G8 (Sütun G, Satır 8)' },
+    'TP-03': { id: 3, key: 'P10', col: 'P', row: 10, label: 'P10 (Sütun P, Satır 10)' }
+  };
+
+  // Exact 6 Prototype Products
+  const productCatalog = {
+    'SKU-8821': {
+      sku: 'SKU-8821',
+      name: 'Hidrolik Sıvısı 4L',
+      point: 'TP-01',
+      cell: 'C5',
+      col: 'C',
+      row: 5,
+      coord: 'C5 (Sütun C, Satır 5)',
+      valid: true,
+      status: 'Aktif',
+      share: '1 Ürün (SKU-8825 ile ortak)'
+    },
+    'SKU-1024': {
+      sku: 'SKU-1024',
+      name: 'LED Far Ampul Seti',
+      point: 'TP-02',
+      cell: 'G8',
+      col: 'G',
+      row: 8,
+      coord: 'G8 (Sütun G, Satır 8)',
+      valid: true,
+      status: 'Aktif',
+      share: 'Tekil Kullanım'
+    },
+    'SKU-3199': {
+      sku: 'SKU-3199',
+      name: 'Hava Filtresi HEPA',
+      point: 'TP-03',
+      cell: 'P10',
+      col: 'P',
+      row: 10,
+      coord: 'P10 (Sütun P, Satır 10)',
+      valid: true,
+      status: 'Aktif',
+      share: 'Tekil Kullanım'
+    },
+    'SKU-8825': {
+      sku: 'SKU-8825',
+      name: 'Hidrolik Conta Takımı M8',
+      point: 'TP-01',
+      cell: 'C5',
+      col: 'C',
+      row: 5,
+      coord: 'C5 (Sütun C, Satır 5)',
+      valid: true,
+      status: 'Aktif',
+      share: 'SKU-8821 ile ortak nokta'
+    },
+    'SKU-4012': {
+      sku: 'SKU-4012',
+      name: 'Karbon Fiber Fren Balatası',
+      point: '—',
+      cell: '—',
+      col: '—',
+      row: 0,
+      coord: 'Toplama noktası atanmadı',
+      valid: false,
+      isPending: true,
+      status: 'Aktif',
+      share: 'Konum Yok'
+    },
+    'SKU-5509': {
+      sku: 'SKU-5509',
+      name: 'Metal Sabitleme Kelepçesi 40mm',
+      point: 'TP-Eski',
+      cell: 'D4',
+      col: 'D',
+      row: 4,
+      coord: 'D4 (Sütun D, Satır 4)',
+      valid: false,
+      isShelfConflict: true,
+      status: 'Aktif',
+      share: 'Hatalı Hücre (Raf Çakışması)'
+    }
+  };
+
+  let currentSelectedSku = 'SKU-1024';
+  let modalActivePointCode = 'TP-02';
+  let modalSelectedCellKey = 'G8';
+  let modalIsFormValid = true;
+
+  // Render Mini Preview (18 Columns A-R x 12 Rows 1-12)
+  function renderMiniPreview(highlightCellKey) {
+    const container = document.getElementById('previewGridContainer');
+    if (!container) return;
+    container.innerHTML = '';
+
+    for (let r = 1; r <= NUM_ROWS; r++) {
+      for (let c = 0; c < NUM_COLS; c++) {
+        const colLetter = COL_LETTERS[c];
+        const key = colLetter + r;
+        const cell = document.createElement('div');
+        cell.className = 'grid-cell-preview rounded-[2px] flex items-center justify-center cursor-pointer transition-transform hover:scale-125';
+        cell.setAttribute('data-key', key);
+
+        if (key === 'L2') {
+          // Depot Door L2 (Column L, Row 2)
+          cell.className += ' bg-emerald-500 text-white font-bold text-[7px]';
+          cell.textContent = 'S';
+          cell.title = 'Başlangıç / Bitiş Kapısı: L2 (Sütun L, Satır 2)';
+        } else if (key === highlightCellKey) {
+          // Highlighted active product location
+          cell.className += ' bg-rose-500 text-white font-bold text-[7px] ring-2 ring-rose-400 ring-offset-1 z-10';
+          cell.textContent = '●';
+          cell.title = `Seçili Konum: ${key} (Sütun ${colLetter}, Satır ${r})`;
+        } else if (isShelfCell(colLetter, r)) {
+          // Shelf cell (45 blocked cells)
+          cell.className += ' bg-slate-300 border border-slate-400';
+          cell.title = `Raf / Engel (${key})`;
+        } else {
+          // Walkable corridor cell
+          const ptMatch = Object.entries(pickingPointsMaster).find(([code, val]) => val.key === key);
+          if (ptMatch) {
+            cell.className += ' bg-indigo-100 border border-indigo-300 text-otika-primary font-bold text-[7px]';
+            cell.textContent = ptMatch[0].replace('TP-0', 'P');
+            cell.title = `${ptMatch[0]}: ${key} (Sütun ${colLetter}, Satır ${r})`;
+          } else {
+            cell.className += ' bg-white border border-slate-200/80';
+            cell.title = `Koridor: ${key} (Sütun ${colLetter}, Satır ${r})`;
+          }
+        }
+
+        cell.addEventListener('click', () => {
+          handleMiniPreviewCellClick(key, colLetter, r);
+        });
+
+        container.appendChild(cell);
+      }
+    }
+  }
+
+  function handleMiniPreviewCellClick(key, colLetter, r) {
+    const feedback = document.getElementById('previewMapFeedback');
+    const feedbackText = document.getElementById('previewMapFeedbackText');
+
+    if (isShelfCell(colLetter, r)) {
+      feedback.classList.remove('hidden');
+      feedbackText.textContent = `${key} hücresi raf engelidir, toplama noktası barındıramaz.`;
+      return;
+    }
+
+    if (key === 'L2') {
+      feedback.classList.remove('hidden');
+      feedbackText.textContent = `L2 (Sütun L, Satır 2) başlangıç ve bitiş kapısıdır, toplama noktası seçilemez.`;
+      return;
+    }
+
+    const ptMatch = Object.entries(pickingPointsMaster).find(([code, val]) => val.key === key);
+    if (ptMatch) {
+      feedback.classList.remove('hidden');
+      feedbackText.textContent = `${ptMatch[0]} — ${key} (Sütun ${colLetter}, Satır ${r}) tanımlı toplama noktasıdır.`;
+      // Find product matching this point and select it
+      const matchedProd = Object.values(productCatalog).find(p => p.point === ptMatch[0]);
+      if (matchedProd) {
+        selectProductDetail(matchedProd.sku);
+      }
+    } else {
+      feedback.classList.remove('hidden');
+      feedbackText.textContent = 'Bu hücrede tanımlı toplama noktası bulunmuyor.';
+    }
+  }
+
+  // Select Product and update Quick Detail Drawer
+  function selectProductDetail(sku) {
+    const p = productCatalog[sku];
+    if (!p) return;
+    currentSelectedSku = sku;
+
+    // Highlight row in table
+    const allRows = document.querySelectorAll('#productTableBody tr');
+    allRows.forEach(r => {
+      r.classList.remove('bg-indigo-50/50', 'border-l-2', 'border-otika-primary');
+    });
+    const clickedRow = Array.from(allRows).find(r => r.innerText.includes(sku));
+    if (clickedRow) {
+      clickedRow.classList.add('bg-indigo-50/50', 'border-l-2', 'border-otika-primary');
+    }
+
+    document.getElementById('detailSku').textContent = sku;
+    document.getElementById('detailTitle').textContent = p.name;
+    document.getElementById('detailPointBadge').textContent = p.point;
+    document.getElementById('detailCoord').textContent = p.coord;
+    document.getElementById('detailShare').textContent = p.share;
+    
+    // FIX 2: Do not show hardcoded distance or steps
+    const distEl = document.getElementById('detailDistance');
+    if (p.valid) {
+      distEl.textContent = 'Hesaplanmadı (Rota Optimizasyonu modülünde doğrulanır)';
+    } else if (p.isShelfConflict) {
+      distEl.textContent = 'Erişilemez (Engel Hücre)';
+    } else {
+      distEl.textContent = 'Hesaplanmadı (Konum Yok)';
+    }
+
+    document.getElementById('detailCellHighlightText').textContent = p.cell !== '—' ? `Seçili: ${p.cell} (${p.point})` : 'Konum Atanmadı';
+
+    const badge = document.getElementById('detailBadgeStatus');
+    const graph = document.getElementById('detailGraph');
+    const editBtn = document.getElementById('btnDetailEdit');
+    const changeLocBtn = document.getElementById('btnDetailChangeLocation');
+
+    if (editBtn) editBtn.setAttribute('onclick', `openProductModal('edit', '${sku}')`);
+    if (changeLocBtn) changeLocBtn.setAttribute('onclick', `openProductModal('edit', '${sku}')`);
+
+    if (p.valid) {
+      badge.className = 'px-2 py-0.5 rounded text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200';
+      badge.textContent = 'Geçerli Koridor';
+      graph.className = 'text-emerald-700 font-bold flex items-center gap-1';
+      graph.innerHTML = '<span class="w-2 h-2 rounded-full bg-emerald-500"></span> Geçerli Koridor Hücresi (Erişilebilir)';
+    } else if (p.isShelfConflict) {
+      badge.className = 'px-2 py-0.5 rounded text-[11px] font-bold bg-rose-50 text-rose-700 border border-rose-200';
+      badge.textContent = 'Raf Engeli Hatası';
+      graph.className = 'text-rose-700 font-bold flex items-center gap-1';
+      graph.innerHTML = '<span class="w-2 h-2 rounded-full bg-rose-500"></span> Raf Hücresine Atanamaz (Geçersiz)';
+    } else {
+      badge.className = 'px-2 py-0.5 rounded text-[11px] font-bold bg-slate-100 text-slate-700 border border-slate-300';
+      badge.textContent = 'Atama Bekliyor';
+      graph.className = 'text-slate-600 font-semibold flex items-center gap-1';
+      graph.innerHTML = '<span class="w-2 h-2 rounded-full bg-slate-400"></span> Toplama Noktası Tanımlanmamış';
+    }
+
+    // Hide feedback note when selecting a new product
+    const feedback = document.getElementById('previewMapFeedback');
+    if (feedback) feedback.classList.add('hidden');
+
+    renderMiniPreview(p.cell);
+  }
+
+  // Render Modal 18x12 Grid: Columns A-R horizontally, Rows 1-12 vertically
+  function renderModalGrid() {
+    const grid = document.getElementById('modalGridCells');
+    if (!grid) return;
+    grid.innerHTML = '';
+
+    for (let r = 1; r <= NUM_ROWS; r++) {
+      for (let c = 0; c < NUM_COLS; c++) {
+        const colLetter = COL_LETTERS[c];
+        const key = colLetter + r;
+        const cell = document.createElement('div');
+        cell.className = 'grid-cell-modal rounded-[2px] flex items-center justify-center font-mono text-[9px] relative';
+        cell.setAttribute('data-key', key);
+
+        if (key === 'L2') {
+          // Depot Door L2 - cannot be picked as item point
+          cell.className += ' bg-emerald-500 text-white font-bold cursor-not-allowed';
+          cell.textContent = 'S/B';
+          cell.title = 'Başlangıç/Bitiş Kapısı: L2 (Sütun L, Satır 2) - Toplama noktası seçilemez';
+        } else if (isShelfCell(colLetter, r)) {
+          // Shelf cell: Blocked!
+          if (key === modalSelectedCellKey && !modalIsFormValid) {
+            cell.className = 'grid-cell-modal rounded-[2px] flex items-center justify-center font-mono text-[9px] bg-rose-600 text-white font-bold ring-2 ring-rose-500';
+            cell.textContent = 'RAF';
+            cell.title = `Geçersiz: ${key} (Sütun ${colLetter}, Satır ${r}) raf engelidir!`;
+          } else {
+            cell.className += ' bg-slate-300 border border-slate-400 text-slate-500 cursor-not-allowed';
+            cell.textContent = 'RAF';
+            cell.title = `Raf Engeli: ${key} (Sütun ${colLetter}, Satır ${r}) - Seçilemez`;
+          }
+        } else {
+          // Walkable corridor cell
+          const ptMatch = Object.entries(pickingPointsMaster).find(([code, val]) => val.key === key);
+
+          if (ptMatch) {
+            // Defined picking point (TP-01, TP-02, TP-03)
+            cell.className += ' bg-white border border-indigo-300 hover:border-otika-primary hover:bg-indigo-50 cursor-pointer font-bold text-slate-700';
+            if (key === modalSelectedCellKey && modalIsFormValid) {
+              cell.className = 'grid-cell-modal rounded-[2px] flex items-center justify-center font-mono text-[9px] bg-rose-500 text-white font-extrabold ring-2 ring-rose-400 ring-offset-1 z-10 shadow-sm cursor-pointer';
+              cell.textContent = '●';
+            } else {
+              cell.innerHTML = `<span class="text-[8px] text-otika-primary font-bold">P${ptMatch[1].id}</span>`;
+            }
+          } else {
+            // Ordinary walkable corridor cell without assigned picking point
+            cell.className += ' bg-white border border-slate-200 cursor-pointer text-slate-400 hover:border-slate-300';
+          }
+        }
+
+        cell.addEventListener('click', () => {
+          handleModalCellSelection(key, colLetter, r);
+        });
+
+        grid.appendChild(cell);
+      }
+    }
+  }
+
+  // FIX 1: Handle cell click on modal grid - Strictly reject undefined points & obstacles
+  function handleModalCellSelection(key, colLetter, r) {
+    const feedback = document.getElementById('modalMapFeedback');
+    const feedbackText = document.getElementById('modalMapFeedbackText');
+
+    if (isShelfCell(colLetter, r)) {
+      if (feedback) {
+        feedback.classList.remove('hidden');
+        feedbackText.textContent = `${key} hücresi raf engelidir, toplama noktası olarak seçilemez.`;
+      }
+      return;
+    }
+
+    if (key === 'L2') {
+      if (feedback) {
+        feedback.classList.remove('hidden');
+        feedbackText.textContent = `L2 (Sütun L, Satır 2) başlangıç/bitiş kapısıdır, toplama noktası olarak seçilemez.`;
+      }
+      return;
+    }
+
+    // Check if cell is one of the 3 defined picking points
+    const match = Object.entries(pickingPointsMaster).find(([code, val]) => val.key === key);
+    const select = document.getElementById('modalPointSelect');
+
+    if (match) {
+      if (feedback) feedback.classList.add('hidden');
+      modalSelectedCellKey = key;
+      modalActivePointCode = match[0];
+      modalIsFormValid = true;
+      if (select) select.value = match[0];
+      updateModalSyncBanner(match[0], match[1].id, key, colLetter, r, true);
+      renderModalGrid();
+      validateModalForm();
+    } else {
+      // Ordinary corridor cell with no defined picking point: DO NOT CREATE TP-ÖZEL
+      if (feedback) {
+        feedback.classList.remove('hidden');
+        feedbackText.textContent = 'Bu hücrede tanımlı toplama noktası bulunmuyor.';
+      }
+    }
+  }
+
+  // Handle dropdown selection in modal
+  function onModalDropdownChange(ptCode) {
+    const feedback = document.getElementById('modalMapFeedback');
+    if (feedback) feedback.classList.add('hidden');
+
+    if (ptCode === 'unassigned') {
+      modalActivePointCode = '—';
+      modalSelectedCellKey = '—';
+      modalIsFormValid = true;
+      updateModalSyncBanner('Atanmamış', '—', '—', '—', 0, true);
+      renderModalGrid();
+      validateModalForm();
+      return;
+    }
+
+    const pt = pickingPointsMaster[ptCode];
+    if (pt) {
+      modalActivePointCode = ptCode;
+      modalSelectedCellKey = pt.key;
+      modalIsFormValid = true;
+      updateModalSyncBanner(ptCode, pt.id, pt.key, pt.col, pt.row, true);
+      renderModalGrid();
+      validateModalForm();
+    }
+  }
+
+  function updateModalSyncBanner(ptCode, ptId, key, colLetter, rowNum, isValid) {
+    const idEl = document.getElementById('modalSyncPointId');
+    const titleEl = document.getElementById('modalSyncTitle');
+    const subEl = document.getElementById('modalSyncSub');
+    const badgeEl = document.getElementById('modalSyncBadge');
+
+    idEl.textContent = ptId;
+
+    if (ptCode === 'Atanmamış' || key === '—') {
+      titleEl.textContent = 'Toplama Noktası: Atanmamış';
+      subEl.innerHTML = `<span class="material-symbols-outlined text-[13px] text-slate-500">info</span> <span class="text-slate-500 font-semibold">Bu ürün için henüz bir toplama noktası belirlenmedi</span>`;
+      badgeEl.className = 'px-2 py-0.5 rounded text-[11px] font-bold bg-slate-100 text-slate-700 border border-slate-300 shrink-0';
+      badgeEl.textContent = 'Atama Bekliyor';
+      return;
+    }
+
+    if (isValid) {
+      titleEl.textContent = `Seçilen Toplama Noktası: ${ptCode} — ${key} (Sütun ${colLetter}, Satır ${rowNum})`;
+      subEl.innerHTML = `<span class="material-symbols-outlined text-[13px] text-emerald-600">check_circle</span> <span class="text-emerald-600 font-semibold">Mevcut Toplama Noktası (${ptCode})</span>`;
+      badgeEl.className = 'px-2 py-0.5 rounded text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 shrink-0';
+      badgeEl.textContent = 'Mevcut Nokta';
+    } else {
+      titleEl.textContent = `Hatalı Konum: ${ptCode} — ${key} (Sütun ${colLetter}, Satır ${rowNum})`;
+      subEl.innerHTML = `<span class="material-symbols-outlined text-[13px] text-rose-600">error</span> <span class="text-rose-600 font-bold">Raf engeline dönüşmüş! Geçerli bir koridor (TP-01, TP-02 veya TP-03) seçilmelidir.</span>`;
+      badgeEl.className = 'px-2 py-0.5 rounded text-[11px] font-bold bg-rose-50 text-rose-700 border border-rose-300 shrink-0';
+      badgeEl.textContent = 'Geçersiz Engel';
+    }
+  }
+
+  function validateModalForm() {
+    const saveBtn = document.getElementById('modalSaveBtn');
+    if (modalIsFormValid) {
+      saveBtn.removeAttribute('disabled');
+    } else {
+      saveBtn.setAttribute('disabled', 'true');
+    }
+  }
+
+  // Modal open/close controls
+  function openProductModal(mode, sku) {
+    const modal = document.getElementById('productModal');
+    const title = document.getElementById('modalTitle');
+    const skuInput = document.getElementById('modalProductSku');
+    const nameInput = document.getElementById('modalProductName');
+    const saveBtnText = document.getElementById('modalSaveButtonText');
+    const invalidAlert = document.getElementById('modalInvalidAlert');
+    const select = document.getElementById('modalPointSelect');
+    const feedback = document.getElementById('modalMapFeedback');
+    if (feedback) feedback.classList.add('hidden');
+
+    if (mode === 'edit' && sku && productCatalog[sku]) {
+      const p = productCatalog[sku];
+      title.textContent = `Toplama Noktasını Güncelle: ${sku}`;
+      skuInput.value = sku;
+      skuInput.setAttribute('disabled', 'true');
+      nameInput.value = p.name;
+      saveBtnText.textContent = 'Toplama Noktasını Güncelle';
+
+      if (p.isShelfConflict) {
+        // Invalid item SKU-5509 at D4
+        modalIsFormValid = false;
+        modalSelectedCellKey = p.cell;
+        modalActivePointCode = p.point;
+        invalidAlert.classList.remove('hidden');
+        document.getElementById('modalInvalidHeader').textContent = `Mevcut Konum: ${p.cell} (Sütun ${p.col}, Satır ${p.row}) - Raf Engeli Çakışması`;
+        if (select) select.value = 'unassigned';
+        updateModalSyncBanner('TP-Eski', '!', p.cell, p.col, p.row, false);
+      } else if (p.isPending) {
+        // Pending item SKU-4012
+        modalIsFormValid = true;
+        modalSelectedCellKey = '—';
+        modalActivePointCode = '—';
+        invalidAlert.classList.add('hidden');
+        if (select) select.value = 'unassigned';
+        updateModalSyncBanner('Atanmamış', '—', '—', '—', 0, true);
+      } else {
+        modalIsFormValid = true;
+        modalSelectedCellKey = p.cell;
+        modalActivePointCode = p.point;
+        invalidAlert.classList.add('hidden');
+        if (select) select.value = p.point;
+        updateModalSyncBanner(p.point, pickingPointsMaster[p.point].id, p.cell, p.col, p.row, true);
+      }
+    } else {
+      // Create new
+      title.textContent = 'Yeni Ürün Tanımla';
+      skuInput.value = 'SKU-9901';
+      skuInput.removeAttribute('disabled');
+      nameInput.value = '';
+      saveBtnText.textContent = 'Kaydet';
+      invalidAlert.classList.add('hidden');
+      modalIsFormValid = true;
+      modalSelectedCellKey = 'C5';
+      modalActivePointCode = 'TP-01';
+      if (select) select.value = 'TP-01';
+      updateModalSyncBanner('TP-01', '1', 'C5', 'C', 5, true);
+    }
+
+    renderModalGrid();
+    validateModalForm();
+    modal.classList.remove('hidden');
+  }
+
+  function closeProductModal() {
+    const feedback = document.getElementById('modalMapFeedback');
+    if (feedback) feedback.classList.add('hidden');
+    document.getElementById('productModal').classList.add('hidden');
+  }
+
+  function saveProductModal() {
+    if (!modalIsFormValid) return;
+    const sku = document.getElementById('modalProductSku').value;
+    if (productCatalog[sku] && modalActivePointCode !== '—') {
+      const pt = pickingPointsMaster[modalActivePointCode];
+      if (pt) {
+        productCatalog[sku].point = modalActivePointCode;
+        productCatalog[sku].cell = pt.key;
+        productCatalog[sku].coord = pt.label;
+        productCatalog[sku].col = pt.col;
+        productCatalog[sku].row = pt.row;
+        productCatalog[sku].valid = true;
+        productCatalog[sku].isShelfConflict = false;
+        productCatalog[sku].isPending = false;
+      }
+    } else if (productCatalog[sku] && modalActivePointCode === '—') {
+      productCatalog[sku].point = '—';
+      productCatalog[sku].cell = '—';
+      productCatalog[sku].coord = 'Toplama noktası atanmadı';
+      productCatalog[sku].col = '—';
+      productCatalog[sku].row = 0;
+      productCatalog[sku].valid = false;
+      productCatalog[sku].isShelfConflict = false;
+      productCatalog[sku].isPending = true;
+    }
+    closeProductModal();
+    selectProductDetail(sku);
+  }
+
+  // Filter products in table
+  function applyFilters() {
+    const search = (document.getElementById('searchInput').value || '').toLowerCase();
+    const locFilter = document.getElementById('locationStatusFilter').value;
+    const statusFilter = document.getElementById('productStatusFilter').value;
+    const rows = document.querySelectorAll('#productTableBody tr');
+
+    rows.forEach(row => {
+      const text = row.innerText.toLowerCase();
+      const isInvalid = text.includes('raf hücresine atanamaz') || text.includes('engel');
+      const isPending = text.includes('atama bekliyor');
+      const isValid = text.includes('geçerli koridor');
+
+      let matchSearch = text.includes(search);
+
+      let matchLoc = true;
+      if (locFilter === 'TP-01') matchLoc = text.includes('tp-01');
+      else if (locFilter === 'TP-02') matchLoc = text.includes('tp-02');
+      else if (locFilter === 'TP-03') matchLoc = text.includes('tp-03');
+      else if (locFilter === 'unassigned') matchLoc = isPending || isInvalid;
+
+      let matchStatus = true;
+      if (statusFilter === 'valid') matchStatus = isValid;
+      else if (statusFilter === 'pending') matchStatus = isPending;
+      else if (statusFilter === 'invalid') matchStatus = isInvalid;
+
+      if (matchSearch && matchLoc && matchStatus) {
+        row.style.display = '';
+      } else {
+        row.style.display = 'none';
+      }
+    });
+  }
+
+  // Initial Boot
+  selectProductDetail('SKU-1024');
+</script>
+</body></html>

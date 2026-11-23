@@ -8,7 +8,7 @@ namespace BBG.RouteOpt.Persistence.Identity;
 /// </summary>
 public class AppUser : IdentityUser<Guid>
 {
-    public string? FullName { get; set; }
+    public string FullName { get; set; } = string.Empty;
     public bool IsActive { get; set; } = true;
     public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
     public DateTime? UpdatedAt { get; set; }
@@ -18,10 +18,10 @@ public class AppUser : IdentityUser<Guid>
         Id = Guid.NewGuid();
     }
 
-    public AppUser(string userName, string email, string? fullName = null) : this()
+    public AppUser(string userName, string? email = null, string? fullName = null) : this()
     {
         UserName = userName;
         Email = email;
-        FullName = fullName;
+        FullName = fullName ?? string.Empty;
     }
 }

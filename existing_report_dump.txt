@@ -1,0 +1,319 @@
+TOTAL PARAGRAPHS: 224
+TOTAL TABLES: 4
+
+[P0] [Normal]: BÖLÜM I
+[P1] [Normal]: GİRİŞ
+[P2] [Normal]: Depolama ve sipariş hazırlama faaliyetleri, ürünlerin belirli konumlardan alınarak sevkiyata hazır hale getirilmesini içeren operasyonel süreçlerden oluşmaktadır. Bu süreçlerin önemli aşamalarından biri olan sipariş toplama, depo personelinin siparişte yer alan ürünlere ulaşmak amacıyla depo içerisinde farklı konumlar arasında hareket etmesini gerektirmektedir.
+[P3] [Normal]: Sipariş toplama sırasında izlenen güzergâh, ürünlerin depo içerisindeki konumlarına, koridorların yerleşimine ve ürünlerin ziyaret edilme sırasına bağlı olarak değişmektedir. Uygun olmayan toplama sıraları, aynı koridorların tekrar kullanılmasına ve gereksiz mesafelerin kat edilmesine neden olabilmektedir.
+[P4] [Normal]: Bu çalışmada, depo içi sipariş toplama güzergâhlarının graf tabanlı yöntemlerle modellenmesi ve sezgisel optimizasyon algoritmalarıyla iyileştirilmesi ele alınmaktadır. Bu amaçla RouteOpt adı verilen web tabanlı bir rota optimizasyon ve karar destek sisteminin geliştirilmesi planlanmaktadır.
+[P5] [Normal]: Çalışma kapsamında yazılım geliştirme yaşam döngüsünün analiz, tasarım, gerçekleştirim ve test aşamaları izlenecek; geliştirilen algoritmaların doğruluğu ve performansı farklı deney senaryoları üzerinden değerlendirilecektir.
+[P6] [Normal]: 1.1. Problem
+[P7] [Normal]: Depo içi sipariş toplama süreçlerinde, bir siparişte bulunan ürünlerin farklı raf ve koridorlarda konumlandırılmış olması, ürünlerin hangi sırayla ziyaret edileceğinin belirlenmesini önemli bir problem haline getirmektedir.
+[P8] [Normal]: Ürünlerin sipariş listesinde yer aldıkları sıraya göre toplanması veya toplama sırasının yalnızca personelin tercihine bırakılması, depo yerleşiminin sunduğu alternatif güzergâhların yeterince değerlendirilememesine neden olabilir. Bu durumda personelin aynı koridorlardan birden fazla kez geçmesi, birbirine yakın ürünleri farklı zamanlarda toplaması ve gereğinden uzun bir güzergâh izlemesi söz konusu olabilmektedir.
+[P9] [Normal]: Problemin diğer bir boyutu, depo içerisindeki fiziksel erişim kısıtlarıdır. Raflar ve geçişe kapalı alanlar nedeniyle iki ürün konumu arasındaki en kısa doğrusal mesafe, personelin gerçekte yürüyebileceği güzergâhı temsil etmemektedir. Bu nedenle rota hesaplamasında yalnızca ürün koordinatlarının değil, yürünebilir koridorların ve bunlar arasındaki bağlantıların da dikkate alınması gerekmektedir.
+[P10] [Normal]: Bir siparişteki toplama noktalarının sayısı arttıkça olası ziyaret sıralarının sayısı da artmaktadır. Bu durum, bütün olasılıkların değerlendirilmesi yerine uygun hesaplama maliyetleriyle iyi sonuçlar üretebilen sezgisel optimizasyon yöntemlerinin kullanılmasını anlamlı hale getirmektedir.
+[P11] [Normal]: Bu çalışma kapsamında ele alınan temel problem, bir siparişte bulunan tüm ürün toplama noktalarını, depo içerisindeki erişim kısıtlarına uygun biçimde ziyaret eden ve toplam yürüyüş mesafesini mümkün olduğunca azaltan bir güzergâhın belirlenmesidir.
+[P12] [Normal]: Bu doğrultuda çalışmanın temel araştırma sorusu şu şekilde ifade edilmiştir:
+[P13] [Normal]: Depo yerleşimi ve yürünebilir koridorlar dikkate alınarak uygulanan sezgisel rota optimizasyon algoritmaları, sipariş listesindeki mevcut ziyaret sırasına kıyasla toplam yürüyüş mesafesini ne ölçüde iyileştirebilir?
+[P14] [Normal]: 1.2. Araştırmanın Amacı
+[P15] [Normal]: Bu çalışmanın temel amacı, depo içi sipariş toplama işlemlerinde izlenecek güzergâhların hesaplanmasını ve iyileştirilmesini sağlayan, graf tabanlı algoritmalar kullanan web tabanlı bir yazılım sistemi geliştirmektir.
+[P16] [Normal]: Geliştirilecek sistem aracılığıyla depo yerleşiminin bilgisayar ortamında modellenmesi, siparişlerde bulunan ürünlerin konumlarının belirlenmesi, alternatif toplama güzergâhlarının oluşturulması ve bu güzergâhların ölçülebilir kriterler üzerinden karşılaştırılması amaçlanmaktadır.
+[P17] [Normal]: Bu temel amaç doğrultusunda aşağıdaki alt hedefler belirlenmiştir:
+[P18] [Normal]: Depo içerisindeki raf, koridor, başlangıç noktası ve ürün toplama konumlarının iki boyutlu bir model üzerinde temsil edilmesi.
+[P19] [Normal]: Yürünebilir koridorlardan oluşan ağırlıklı graf yapısının oluşturulması.
+[P20] [Normal]: Dijkstra algoritması kullanılarak erişilebilir noktalar arasındaki en kısa yolların hesaplanması.
+[P21] [Normal]: Nearest Neighbor (En Yakın Komşu) algoritmasıyla ürün toplama noktaları için bir ziyaret sırası oluşturulması.
+[P22] [Normal]: Oluşturulan ziyaret sırasının 2-opt algoritmasıyla iyileştirilmesi.
+[P23] [Normal]: Farklı yöntemlerle hesaplanan güzergâhların depo haritası üzerinde görselleştirilmesi.
+[P24] [Normal]: Algoritmaların toplam yürüyüş mesafesi, hesaplama süresi ve iyileşme oranı bakımından karşılaştırılması.
+[P25] [Normal]: Farklı depo yerleşimleri ve sipariş büyüklükleri kullanılarak tekrarlanabilir deneylerin gerçekleştirilmesi.
+[P26] [Normal]: Çalışmanın sonunda, belirlenen gereksinimleri karşılayan çalışan bir yazılım prototipi geliştirilmesi ve kullanılan algoritmaların farklı koşullardaki performanslarının deneysel bulgularla değerlendirilmesi hedeflenmektedir.
+[P27] [Normal]: 1.3. Araştırmanın Önemi
+[P28] [Normal]: Depo içi sipariş toplama güzergâhlarının belirlenmesi, graf teorisi ve kombinatoryal optimizasyon yöntemlerinin gerçek bir operasyonel probleme uygulanabileceği alanlardan biridir.
+[P29] [Normal]: Bu çalışmanın önemi, depo içi rota hesaplama problemini yalnızca iki nokta arasındaki mesafenin belirlenmesi olarak değil, birden fazla toplama noktasının uygun sırayla ziyaret edilmesini gerektiren bir optimizasyon problemi olarak ele almasından kaynaklanmaktadır.
+[P30] [Normal]: Çalışmada Dijkstra algoritması ile koridorlar arasındaki en kısa yollar hesaplanırken, Nearest Neighbor ve 2-opt algoritmalarıyla toplama noktalarının ziyaret sırası belirlenecek ve iyileştirilecektir. Böylece farklı amaçlara hizmet eden algoritmaların bütünleşik bir yazılım çözümü içerisinde nasıl kullanılabileceği gösterilecektir.
+[P31] [Normal]: Projenin bir diğer önemli yönü, geliştirilen yöntemlerin yalnızca teorik olarak açıklanmasıyla sınırlı kalınmamasıdır. Algoritmaların sonuçları aynı depo ve sipariş senaryoları üzerinde karşılaştırılarak toplam yürüyüş mesafesindeki değişim ve hesaplama maliyetleri ölçülecektir.
+[P32] [Normal]: Yazılım mühendisliği açısından çalışma; gereksinimlerin belirlenmesi, sistem mimarisinin tasarlanması, algoritmaların modüler olarak gerçekleştirilmesi ve test edilmesi aşamalarını içeren bütüncül bir geliştirme süreci sunacaktır.
+[P33] [Normal]: Çalışmanın özgün katkısı, yeni bir optimizasyon algoritması önerilmesinden ziyade, bilinen algoritmaların depo koridor kısıtlarını dikkate alan bir sistem içerisinde bütünleştirilmesi, görselleştirilmesi ve farklı senaryolardaki sonuçlarının karşılaştırmalı olarak değerlendirilmesidir.
+[P34] [Normal]: 1.4. Sayıltılar
+[P35] [Normal]: Bu çalışmada geliştirilecek sistemin modellenmesi ve değerlendirilmesi sırasında aşağıdaki varsayımlar esas alınacaktır:
+[P36] [Normal]: Depo yerleşiminin rota hesaplama işlemi boyunca değişmediği kabul edilmektedir.
+[P37] [Normal]: Her siparişin tek bir personel tarafından toplandığı varsayılmaktadır.
+[P38] [Normal]: Siparişte bulunan tüm ürünlerin tek bir toplama turunda taşınabileceği kabul edilmektedir.
+[P39] [Normal]: Personelin toplama işlemine belirlenmiş bir başlangıç noktasından başlayarak aynı noktaya geri döndüğü varsayılmaktadır.
+[P40] [Normal]: Raflar geçişe kapalı, koridorlar ise yürünebilir alanlar olarak değerlendirilmektedir.
+[P41] [Normal]: Depo içerisindeki hareketlerin yatay ve dikey olmak üzere dört yönde gerçekleştirildiği kabul edilmektedir.
+[P42] [Normal]: Ürünlerin depo içerisindeki konum bilgilerinin doğru ve güncel olduğu varsayılmaktadır.
+[P43] [Normal]: Aynı toplama noktasında bulunan birden fazla ürünün tek ziyaret sırasında toplanabileceği kabul edilmektedir.
+[P44] [Normal]: Koridorlar arasındaki geçiş maliyetlerinin negatif olmadığı ve rota hesaplama öncesinde bilindiği varsayılmaktadır.
+[P45] [Normal]: Bu varsayımlar, gerçek depo operasyonlarının bütün değişkenlerini kapsamak yerine, rota optimizasyon probleminin belirli ve kontrol edilebilir koşullar altında incelenebilmesini sağlamak amacıyla belirlenmiştir.
+[P46] [Normal]: 1.5. Sınırlılıklar
+[P47] [Normal]: Bu çalışma, bireysel bir akademik uygulama projesi kapsamında gerçekleştirileceğinden, geliştirilecek sistemin işlevsel ve teknik sınırları aşağıdaki şekilde belirlenmiştir:
+[P48] [Normal]: Sistem, tek depo ve tek sipariş toplama personeli senaryosuna odaklanacaktır.
+[P49] [Normal]: Depo yerleşimi iki boyutlu ızgara yapısıyla modellenecektir.
+[P50] [Normal]: Optimizasyonun temel ölçütü toplam yürüyüş mesafesi olacaktır.
+[P51] [Normal]: Çoklu personel koordinasyonu, iş dağıtımı ve eş zamanlı rota optimizasyonu çalışma kapsamı dışında tutulacaktır.
+[P52] [Normal]: Personel veya taşıma araçlarının ağırlık ve hacim kapasiteleri optimizasyon modeline dahil edilmeyecektir.
+[P53] [Normal]: Gerçek zamanlı personel konum takibi ve dinamik koridor yoğunluğu dikkate alınmayacaktır.
+[P54] [Normal]: ERP ve depo yönetim sistemleriyle canlı veri entegrasyonu gerçekleştirilmeyecektir.
+[P55] [Normal]: Sistem, örnek veya sentetik depo yerleşimleri ve sipariş verileriyle geliştirilecek ve değerlendirilecektir.
+[P56] [Normal]: Nearest Neighbor ve 2-opt algoritmaları sezgisel yöntemler olduğundan, her senaryoda matematiksel olarak en iyi güzergâhın bulunması garanti edilmeyecektir.
+[P57] [Normal]: Fiziksel depo ortamında gerçek personel hareketleri ölçülmeyeceğinden, elde edilen sonuçlar doğrudan operasyonel süre veya maliyet tasarrufu olarak yorumlanmayacaktır.
+[P58] [Normal]: Bu sınırlılıklar doğrultusunda proje, genel amaçlı bir depo yönetim sistemi geliştirmekten ziyade, depo içi sipariş toplama güzergâhlarının algoritmik olarak hesaplanması ve değerlendirilmesine odaklanmaktadır.
+[P59] [Normal]: 1.6. Tanımlar
+[P60] [Normal]: Depo İçi Sipariş Toplama (Order Picking): Bir müşteri veya işlem siparişinde yer alan ürünlerin, depo içerisindeki saklama konumlarından alınarak bir araya getirilmesi işlemidir.
+[P61] [Normal]: Rota Optimizasyonu: Belirli başlangıç, hedef ve kısıtlar altında izlenecek güzergâhın tanımlanmış bir amaç fonksiyonuna göre iyileştirilmesi işlemidir.
+[P62] [Normal]: Graf (Graph): Düğümler ve bu düğümler arasındaki bağlantılardan oluşan matematiksel yapıdır.
+[P63] [Normal]: Ağırlıklı Graf (Weighted Graph): Bağlantılarına mesafe, süre veya benzeri sayısal maliyetlerin atandığı graf türüdür.
+[P64] [Normal]: Düğüm (Vertex): Graf üzerinde belirli bir konumu veya bağlantı noktasını temsil eden elemandır.
+[P65] [Normal]: Kenar (Edge): Graf içerisindeki iki düğüm arasındaki bağlantıyı temsil eden elemandır.
+[P66] [Normal]: En Kısa Yol Problemi (Shortest Path Problem): Bir graf üzerinde belirlenen iki düğüm arasındaki toplam bağlantı maliyeti en düşük yolun bulunması problemidir.
+[P67] [Normal]: Dijkstra Algoritması: Negatif olmayan kenar ağırlıklarına sahip graflarda, bir başlangıç düğümünden diğer erişilebilir düğümlere en kısa yolların hesaplanmasını sağlayan algoritmadır.
+[P68] [Normal]: Nearest Neighbor (En Yakın Komşu): Rota oluşturma sırasında mevcut konuma en yakın ziyaret edilmemiş noktayı seçerek ilerleyen sezgisel yöntemdir.
+[P69] [Normal]: 2-opt Algoritması: Bir rotanın belirli bölümlerindeki ziyaret sırasını değiştirerek daha düşük toplam maliyetli alternatif güzergâhlar arayan yerel iyileştirme yöntemidir.
+[P70] [Normal]: Toplama Noktası (Picking Location): Siparişteki bir ürünün personel tarafından alınabileceği erişilebilir depo konumudur.
+[P71] [Normal]: Mesafe Matrisi (Distance Matrix): Başlangıç, bitiş ve toplama noktaları arasındaki en kısa yürünebilir mesafeleri içeren veri yapısıdır.
+[P72] [Normal]: Sezgisel Algoritma (Heuristic Algorithm): Bir optimizasyon problemi için kabul edilebilir hesaplama maliyetiyle uygun çözümler üretmeyi amaçlayan, her durumda küresel optimum sonucu garanti etmeyen yöntemdir.
+[P73] [Normal]: RouteOpt: Bu çalışma kapsamında geliştirilmesi planlanan, depo içi sipariş toplama güzergâhlarını hesaplayan, görselleştiren ve alternatif algoritmaların sonuçlarını karşılaştıran web tabanlı yazılım sistemidir.
+[P74] [Normal]: 3.1. Yazılım Geliştirme Yöntemi
+[P75] [Normal]: Bu çalışma kapsamında, depo içi sipariş toplama süreçlerinde rota optimizasyonunu desteklemek amacıyla RouteOpt adlı web tabanlı bir yazılım sisteminin geliştirilmesi planlanmaktadır. Projede, yazılım geliştirme sürecinin sistematik ve izlenebilir biçimde yürütülmesi amacıyla gereksinim analizi, sistem tasarımı, yazılım gerçekleştirme, test ve doğrulama aşamalarını içeren aşamalı ve yinelemeli bir geliştirme yaklaşımı benimsenmiştir.
+[P76] [Normal]: Geliştirme sürecinde öncelikle sistemin karşılaması gereken işlevsel ve işlevsel olmayan gereksinimler belirlenecektir. Bu kapsamda depo yerleşiminin tanımlanması, ürünlerin toplama noktalarıyla ilişkilendirilmesi, siparişlerin oluşturulması, rota hesaplama işlemlerinin gerçekleştirilmesi ve alternatif algoritma sonuçlarının karşılaştırılması gibi temel işlevler analiz edilecektir. Gereksinimler, benzersiz tanımlayıcılarla kayıt altına alınarak sonraki tasarım ve test faaliyetleriyle ilişkilendirilecektir.
+[P77] [Normal]: Analiz aşamasının ardından sistemin yazılım mimarisi, veri modeli ve kullanıcı arayüzü tasarımları oluşturulacaktır. Yazılımın farklı sorumluluklarının birbirinden ayrılabilmesi amacıyla katmanlı bir mimari yaklaşım kullanılacaktır. Kullanıcı etkileşimleri, uygulama iş akışları, algoritmik hesaplamalar ve veri erişimi ayrı bileşenler halinde ele alınacaktır. Böylece rota optimizasyon algoritmalarının kullanıcı arayüzünden ve veri saklama teknolojilerinden bağımsız olarak geliştirilmesi ve test edilmesi hedeflenmektedir.
+[P78] [Normal]: Gerçekleştirim aşamasında C# programlama dili ve .NET 10 platformu kullanılacaktır. Web uygulaması ASP.NET Core MVC ile geliştirilecek, kalıcı verilerin yönetimi için Entity Framework Core ve Microsoft SQL Server 2022 Developer Edition kullanılacaktır. Kullanıcı arayüzünde HTML5, CSS3, JavaScript ve Bootstrap teknolojilerinden yararlanılacaktır. Depo yerleşiminin ve hesaplanan güzergâhların görselleştirilmesinde SVG tabanlı bir gösterim yaklaşımı uygulanacaktır.
+[P79] [Normal]: Sistemin rota hesaplama bileşeninde depo içerisindeki yürünebilir alanlar ağırlıklı bir graf yapısı üzerinde temsil edilecektir. Dijkstra algoritmasıyla toplama noktaları arasındaki en kısa yürünebilir mesafeler hesaplanacak, Nearest Neighbor algoritmasıyla bir ziyaret sırası oluşturulacak ve 2-opt algoritmasıyla bu sıra iyileştirilmeye çalışılacaktır. Algoritmaların karşılaştırılabilmesi için aynı depo yerleşimi ve sipariş verileri üzerinde başlangıç sırası, Nearest Neighbor ve Nearest Neighbor ile 2-opt yöntemlerinin sonuçları değerlendirilecektir.
+[P80] [Normal]: Yazılım geliştirme sürecinde bileşenlerin birbirinden bağımsız olarak doğrulanabilmesine önem verilecektir. Özellikle graf oluşturma, en kısa yol hesaplama ve rota iyileştirme işlemleri için birim testleri hazırlanacaktır. Bunun yanında kullanıcı arayüzü ile uygulama bileşenleri arasındaki veri akışının doğrulanması amacıyla entegrasyon ve işlevsel testler gerçekleştirilecektir.
+[P81] [Normal]: Geliştirilen algoritmaların performansının değerlendirilmesinde farklı depo yerleşimleri, sipariş büyüklükleri ve ürün dağılımları içeren kontrollü deney senaryoları kullanılacaktır. Deneylerde toplam yürüyüş mesafesi, hesaplama süresi ve başlangıç rotasına göre elde edilen iyileşme oranı ölçülecektir. Tekrarlanabilirliğin sağlanması amacıyla deney senaryoları ve kullanılan örnek veriler kayıt altına alınacaktır.
+[P82] [Normal]: Proje boyunca kaynak kodun ve yapılan değişikliklerin yönetimi için Git sürüm kontrol sistemi kullanılacaktır. Analiz, tasarım, gerçekleştirim ve test çıktıları arasında temel düzeyde izlenebilirlik sağlanacaktır. Bu yaklaşımda yazılım süreçlerinin disiplinli yürütülmesi amaçlanmakla birlikte, herhangi bir yazılım süreç olgunluk modeline yönelik resmî uygunluk veya sertifikasyon hedeflenmemektedir.
+[P83] [Normal]: Geliştirme faaliyetleri yinelemeli olarak yürütülecek; testlerde veya tasarım değerlendirmelerinde belirlenen eksiklikler doğrultusunda ilgili bileşenler gözden geçirilecektir. Böylece akademik proje takvimi içerisinde çalışabilir bir prototip geliştirilmesi ve bu prototipin deneysel olarak değerlendirilmesi amaçlanmaktadır.
+[P84] [Normal]: 3.2. Gereksinim Analizi
+[P85] [Normal]: Gereksinim analizi, geliştirilecek yazılım sisteminin hangi işlevleri yerine getireceğinin, hangi koşullar altında çalışacağının ve kullanıcıların sistemle nasıl etkileşim kuracağının belirlenmesi sürecidir. Bu aşamada, sistemin kapsamı ve hedefleri doğrultusunda fonksiyonel gereksinimler, fonksiyonel olmayan gereksinimler, kullanım senaryoları ve temel iş kuralları tanımlanmıştır.
+[P86] [Normal]: RouteOpt projesinin gereksinimleri, depo içi sipariş toplama probleminin incelenmesi ve proje kapsamında geliştirilecek yazılım prototipinin hedeflenen yetenekleri esas alınarak oluşturulmuştur. Gerçek bir depo işletmesinden gereksinim toplama çalışması yürütülmediğinden, tanımlanan gereksinimler saha görüşmeleriyle doğrulanmış kullanıcı talepleri olarak değil, proje kapsamında belirlenen sistem gereksinimleri olarak değerlendirilmiştir.
+[P87] [Normal]: Gereksinimlerin izlenebilirliğini sağlamak amacıyla her gereksinime benzersiz bir tanımlayıcı atanmıştır. Bu tanımlayıcılar, sistem tasarımı ve test aşamalarında ilgili yazılım bileşenleri ve doğrulama senaryolarıyla ilişkilendirilecektir.
+[P88] [Normal]: 3.2.1. Paydaşlar ve Kullanıcılar
+[P89] [Normal]: RouteOpt, depo içi sipariş toplama süreçlerini modelleyen ve alternatif toplama güzergâhlarını karşılaştıran bir karar destek prototipi olarak tasarlanmıştır.
+[P90] [Normal]: Sistem kapsamında dört temel kullanıcı rolü tanımlanmıştır:
+[P91] [Normal]: Depo Yöneticisi: Depo yerleşimini, raf ve koridor yapılarını, ürün konumlarını ve örnek siparişleri tanımlayan kullanıcıdır. Optimizasyon sonuçlarını inceleyerek alternatif toplama güzergâhlarını karşılaştırabilir.
+[P92] [Normal]: Sipariş Toplama Personeli: Kendisine ait sipariş için oluşturulan toplama sırasını ve depo haritası üzerindeki güzergâhı görüntüleyen kullanıcıyı temsil eder. Prototip kapsamında personel yönetimi veya gerçek zamanlı görev takibi gerçekleştirilmesi hedeflenmemektedir.
+[P93] [Normal]: Araştırmacı / Sistem Kullanıcısı: Farklı depo yerleşimleri ve sipariş senaryoları üzerinde algoritmaları çalıştıran, sonuçları karşılaştıran ve deneysel ölçümleri değerlendiren kullanıcıdır.
+[P94] [Normal]: Sistem Yöneticisi: Kullanıcı hesaplarını ve rol atamalarını yöneten, yetkilendirme kurallarının uygulanmasını sağlayan kullanıcıdır.
+[P95] [Normal]: Kullanıcıların sisteme hesaplarıyla giriş yapması ve işlemlere rol bazında erişmesi zorunlu kapsamda değerlendirilmiştir. Kimlik doğrulama ve rol yönetiminde ASP.NET Core Identity kullanılması planlanmaktadır. Her rolün gerçekleştirebileceği işlemler yetki matrisiyle tanımlanacak; erişim denetimi sunucu tarafında uygulanacaktır.
+[P96] [Normal]: 3.2.2. Fonksiyonel Gereksinimler
+[P97] [Normal]: Fonksiyonel gereksinimler, sistemin kullanıcıya sunması gereken işlevleri ve gerçekleştirmesi beklenen işlemleri tanımlamaktadır.
+[P98] [Normal]: Tablo 3.1. RouteOpt Fonksiyonel Gereksinimleri
+[P99] [Normal]: Fonksiyonel gereksinimlerin karşılanma durumu, geliştirme ve test aşamalarında hazırlanacak test senaryolarıyla doğrulanacaktır.
+[P100] [Normal]: 3.2.3. Fonksiyonel Olmayan Gereksinimler
+[P101] [Normal]: Fonksiyonel olmayan gereksinimler, sistemin gerçekleştirdiği işlevlerin hangi kalite ve teknik koşullar altında sunulacağını tanımlamaktadır.
+[P102] [Normal]: Tablo 3.2. RouteOpt Fonksiyonel Olmayan Gereksinimleri
+[P103] [Normal]: Performans değerlendirmesinde sabit ve doğrulanmamış bir süre sınırı belirlemek yerine, farklı senaryolarda hesaplama sürelerinin ölçülmesi ve sonuçların deneysel olarak raporlanması benimsenmiştir.
+[P104] [Normal]: 3.2.4. Kullanım Senaryoları
+[P105] [Normal]: Sistemin temel kullanım senaryoları, kullanıcıların gerçekleştireceği işlemler ve bu işlemler sonucunda beklenen sistem davranışları üzerinden belirlenmiştir.
+[P106] [Normal]: Tablo 3.3. Temel Kullanım Senaryoları
+[P107] [Normal]: UC-004 — Sipariş İçin Rota Hesaplama
+[P108] [Normal]: Amaç: Seçilen siparişin ürün toplama noktaları için alternatif güzergâhlar oluşturmak.
+[P109] [Normal]: Birincil aktör: Sistem Kullanıcısı.
+[P110] [Normal]: Ön koşullar: Kullanıcı oturum açmış ve rota hesaplama işlemine yetkili olmalıdır. Geçerli bir depo yerleşimi ve bu yerleşimle ilişkilendirilmiş bir sipariş bulunmalıdır.
+[P111] [Normal]: Tetikleyici: Kullanıcının rota hesaplama işlemini başlatması.
+[P112] [Normal]: Temel işlem akışı:
+[P113] [Normal]: Kullanıcı, rota hesaplanacak depo ve siparişi seçer.
+[P114] [Normal]: Sistem, siparişte bulunan ürünlerin toplama noktalarını belirler.
+[P115] [Normal]: Depo yerleşiminden yürünebilir koridor grafı oluşturulur veya mevcut geçerli graf kullanılır.
+[P116] [Normal]: Dijkstra algoritmasıyla gerekli noktalar arasındaki en kısa mesafeler hesaplanır.
+[P117] [Normal]: Siparişin mevcut ürün sırasına göre başlangıç rotası oluşturulur.
+[P118] [Normal]: Nearest Neighbor algoritmasıyla alternatif ziyaret sırası belirlenir.
+[P119] [Normal]: Belirlenen sıra, 2-opt algoritmasıyla iyileştirilmeye çalışılır.
+[P120] [Normal]: Her yöntem için toplam rota mesafesi ve hesaplama süresi belirlenir.
+[P121] [Normal]: Sistem, sonuçları karşılaştırmalı olarak kullanıcıya sunar.
+[P122] [Normal]: Kullanıcı, seçilen güzergâhı depo haritası üzerinde görüntüleyebilir.
+[P123] [Normal]: Alternatif akışlar:
+[P124] [Normal]: Siparişte ürün bulunmuyorsa hesaplama başlatılmaz ve kullanıcı bilgilendirilir.
+[P125] [Normal]: Ürünlerden birinin erişilebilir toplama noktası tanımlanmamışsa ilgili ürün belirtilerek işlem durdurulur.
+[P126] [Normal]: Herhangi bir toplama noktasına yürünebilir koridorlar üzerinden ulaşılamıyorsa sistem geçerli bir rota üretmez ve erişim problemini bildirir.
+[P127] [Normal]: Son koşul: Geçerli girdiler için alternatif güzergâhlar hesaplanmış, sonuçlar kullanıcıya sunulmuş ve hesaplamada kullanılan girdi sürümüyle ilişkilendirilerek kaydedilebilir hale gelmiş olur.
+[P128] [Normal]: 3.2.5. İş Kuralları ve Kısıtlar
+[P129] [Normal]: Sistemin rota hesaplama ve veri yönetimi işlemlerinde aşağıdaki iş kuralları uygulanacaktır.
+[P130] [Normal]: Tablo 3.4. Temel İş Kuralları
+[P131] [Normal]: Bu kurallar, rota hesaplama sonuçlarının tutarlı, güvenilir ve karşılaştırılabilir olmasını sağlamayı amaçlamaktadır. Her fonksiyonel gereksinimin doğrulanması için test aşamasında kabul kriterleri ve gereksinim-test eşleştirmeleri oluşturulacaktır.
+[P132] [Normal]: Gereksinim analizi sonucunda tanımlanan fonksiyonel gereksinimler, fonksiyonel olmayan gereksinimler, kullanım senaryoları ve iş kuralları, sistem tasarımının temel girdilerini oluşturmaktadır. Sonraki aşamada bu gereksinimler doğrultusunda yazılım mimarisi, veri modeli, depo graf yapısı ve kullanıcı arayüzü tasarımları hazırlanacaktır.
+[P133] [Normal]: 3.3.1. Yazılım Mimarisi
+[P134] [Normal]: RouteOpt, depo içi sipariş toplama süreçlerinin modellenmesini, alternatif toplama güzergâhlarının hesaplanmasını ve algoritma sonuçlarının karşılaştırılmasını sağlayan web tabanlı bir yazılım sistemi olarak tasarlanmıştır. Sistemin geliştirilmesinde, yazılım bileşenlerinin sorumluluklarını birbirinden ayırmak, bakım ve geliştirme süreçlerini kolaylaştırmak ve algoritmik hesaplamaların bağımsız olarak test edilmesini sağlamak amacıyla katmanlı mimari yaklaşımı benimsenmiştir.
+[P135] [Normal]: Uygulamanın geliştirilmesinde C# programlama dili, .NET 10 platformu ve ASP.NET Core MVC çatısı kullanılacaktır. Veri erişim işlemleri Entity Framework Core aracılığıyla gerçekleştirilecek ve kalıcı veriler Microsoft SQL Server 2022 Developer Edition üzerinde saklanacaktır. Kullanıcı kimlik doğrulama ve rol tabanlı yetkilendirme işlemlerinde ASP.NET Core Identity altyapısından yararlanılacaktır.
+[P136] [Normal]: Sistem mimarisi, sorumluluklarına göre ayrılmış beş temel katmandan oluşacaktır.
+[P137] [Normal]: Sunum Katmanı (RouteOpt.WebUI): Kullanıcıların uygulamayla etkileşim kurmasını sağlayan web arayüzlerini içerecektir. Depo yerleşimi düzenleme, ürün ve sipariş yönetimi, rota optimizasyonu, deney senaryoları ve sonuç görüntüleme işlemleri bu katman üzerinden gerçekleştirilecektir. Kullanıcı arayüzünde HTML5, CSS3, JavaScript, Bootstrap ve AG Grid Community kullanılacaktır. Depo yerleşimleri ve hesaplanan güzergâhlar SVG tabanlı iki boyutlu gösterimlerle sunulacaktır. Kullanıcı arayüzlerinin ön tasarımında Google Stitch aracından yararlanılması planlanmaktadır.
+[P138] [Normal]: Uygulama Katmanı (RouteOpt.Application): Sistemin kullanım senaryolarına karşılık gelen iş akışlarını yönetecektir. Depo ve sipariş bilgilerinin doğrulanması, rota hesaplama işlemlerinin başlatılması, algoritma sonuçlarının karşılaştırılması, optimizasyon sonuçlarının kaydedilmesi ve deney çalışmalarının yürütülmesi bu katmanda koordine edilecektir. Veri erişimi ve diğer teknik hizmetler için gerekli soyutlamalar bu katmanda tanımlanacaktır.
+[P139] [Normal]: Alan Katmanı (RouteOpt.Domain): Depo, depo hücresi, ürün, sipariş, sipariş satırı, toplama noktası ve optimizasyon gibi temel kavramları temsil eden alan modellerini ve iş kurallarını içerecektir. Depo yerleşiminin graf yapısına dönüştürülmesi, Dijkstra algoritmasıyla en kısa yolların hesaplanması, Nearest Neighbor yöntemiyle ziyaret sırasının oluşturulması ve 2-opt yöntemiyle rotanın iyileştirilmesi bu katmanda gerçekleştirilecektir. Algoritmaların kullanıcı arayüzü ve veri tabanı teknolojilerinden bağımsız geliştirilmesi hedeflenmektedir.
+[P140] [Normal]: Veri Kalıcılığı Katmanı (RouteOpt.Persistence): Uygulamanın kalıcı veri yönetiminden sorumlu olacaktır. Entity Framework Core DbContext sınıfları, varlık eşlemeleri, migration dosyaları ve veri erişim arayüzlerinin somut uygulamaları bu katmanda yer alacaktır. ASP.NET Core Identity altyapısının kullanıcı ve rol veri modeli de bu katmanda yapılandırılacaktır. Identity tabloları, varsayılan AspNet önekleri kaldırılarak User, Role, UserRole, UserClaim, UserLogin, UserToken ve RoleClaim adlarıyla oluşturulacaktır.
+[P141] [Normal]: Altyapı Katmanı (RouteOpt.Infrastructure): Veri tabanı erişimi dışında kalan teknik hizmetlerin gerçekleştirilmesini sağlayacaktır. Optimizasyon ve deney sonuçlarının CSV gibi dosya biçimlerinde dışa aktarılması ve uygulamanın ihtiyaç duyduğu diğer yardımcı teknik servisler bu katmanda ele alınacaktır. Bu hizmetler, uygulama katmanında tanımlanan soyutlamalar aracılığıyla kullanılacaktır.
+[P142] [Normal]: Katmanlar arasındaki bağımlılıklar, bağımlılıkların tersine çevrilmesi ilkesi doğrultusunda düzenlenecektir. Alan katmanı diğer katmanlara bağımlı olmayacak; uygulama katmanı alan katmanını kullanacaktır. Veri kalıcılığı ve altyapı katmanları, uygulama katmanında tanımlanan arayüzleri gerçekleştirecektir. Sunum katmanı ise uygulama işlemlerini başlatacak ve gerekli servislerin yapılandırılmasında bağımlılık enjeksiyonu mekanizmasından yararlanacaktır.
+[P143] [Normal]: Rota optimizasyonu sürecinde öncelikle depo yerleşimi ve sipariş bilgileri doğrulanacaktır. Ardından yürünebilir koridorlardan ağırlıklı graf yapısı oluşturulacak, Dijkstra algoritmasıyla gerekli toplama noktaları arasındaki en kısa mesafeler hesaplanacaktır. Elde edilen mesafe matrisi kullanılarak başlangıç sırası, Nearest Neighbor ve Nearest Neighbor + 2-opt yöntemleriyle alternatif güzergâhlar oluşturulacaktır.
+[P144] [Normal]: Algoritmaların hesaplama mantığı ile sonuçların kalıcı olarak saklanması birbirinden ayrılacaktır. Böylece aynı algoritma bileşenleri hem kullanıcı tarafından başlatılan tekil optimizasyon işlemlerinde hem de kayıtlı deney senaryolarının toplu çalıştırılmasında kullanılabilecektir.
+[P145] [Normal]: Kullanıcı hesapları ve roller ASP.NET Core Identity aracılığıyla yönetilecektir. Depo düzenleme, ürün ve sipariş yönetimi, rota görüntüleme, deney çalıştırma ve kullanıcı yönetimi gibi işlemlere erişim, kullanıcıların rollerine göre sunucu tarafında denetlenecektir. Kullanıcı ve rol bilgileri, özelleştirilmiş Identity varlıkları üzerinden saklanacaktır.
+[P146] [Normal]: Yazılımın doğrulanması amacıyla ayrı bir test projesi oluşturulacaktır. Özellikle graf oluşturma, Dijkstra, Nearest Neighbor, 2-opt ve rota mesafesi hesaplama bileşenleri birim testleriyle değerlendirilecektir. Uygulama ile veri kalıcılığı katmanı arasındaki işlemler ve yetkilendirme davranışları için entegrasyon testleri hazırlanacaktır.
+[P147] [Normal]: Bu mimariyle RouteOpt'un temel işlevlerinin modüler, test edilebilir, sürdürülebilir ve geliştirilmeye açık bir yapıda gerçekleştirilmesi amaçlanmaktadır.
+[P148] [Normal]: 3.3.2. Veri Modeli ve Veri Tabanı Tasarımı
+[P149] [Normal]: RouteOpt'un veri modeli, depo yerleşimlerinin, ürünlerin, siparişlerin, optimizasyon çalışmalarının, deney senaryolarının ve kullanıcı bilgilerinin ilişkisel veri tabanı üzerinde yönetilmesini sağlayacak şekilde tasarlanacaktır. Veri modelinin oluşturulmasında varlıklar arasındaki ilişkilerin açık biçimde tanımlanması, veri bütünlüğünün korunması ve algoritma sonuçlarının tekrarlanabilirliğinin sağlanması esas alınacaktır.
+[P150] [Normal]: Veri tabanı yönetim sistemi olarak Microsoft SQL Server 2022 Developer Edition kullanılacak ve veri erişim işlemleri Entity Framework Core aracılığıyla gerçekleştirilecektir. Veri tabanı tablolarının oluşturulması ve şema değişikliklerinin yönetilmesi için Entity Framework Core Migrations mekanizmasından yararlanılacaktır.
+[P151] [Normal]: Sistemin temel veri varlıkları aşağıda açıklanmıştır.
+[P152] [Normal]: Warehouse (Depo): Depoların temel bilgilerini ve yerleşim özelliklerini içerecektir. Depo adı, açıklaması, satır ve sütun sayısı gibi bilgiler bu varlıkta saklanacaktır. Sistem birden fazla depo kaydını destekleyebilecek; ancak her optimizasyon işlemi tek bir depo yerleşimi üzerinde gerçekleştirilecektir.
+[P153] [Normal]: WarehouseTemplate (Depo Şablonu): Önceden hazırlanmış örnek depo yerleşimlerini temsil edecektir. Kullanıcılar bu şablonlardan birini seçerek yeni bir depo oluşturabilecek ve oluşturulan yerleşim üzerinde temel hücre düzenlemeleri yapabilecektir. Şablondan oluşturulan depo, kaynak şablondan bağımsız olarak yönetilecektir.
+[P154] [Normal]: WarehouseCell (Depo Hücresi): Depo yerleşimini oluşturan iki boyutlu ızgaradaki hücreleri temsil edecektir. Her hücrenin satır ve sütun koordinatları ile raf, koridor veya başlangıç noktası gibi tür bilgileri saklanacaktır. Aynı depo içerisinde aynı koordinatlara sahip birden fazla hücre bulunmasına izin verilmeyecektir.
+[P155] [Normal]: Product (Ürün): Depo içerisinde tanımlanan ürünlerin kod, ad ve ilgili depo bilgilerini içerecektir. Her ürün, ilgili depo yerleşiminde tek bir sabit toplama noktasıyla ilişkilendirilecektir.
+[P156] [Normal]: PickingLocation (Toplama Noktası): Ürünün sipariş toplama personeli tarafından alınabileceği erişilebilir konumu temsil edecektir. Toplama noktası, depo içerisindeki yürünebilir bir hücreye karşılık gelecektir. Birden fazla ürün aynı toplama noktasını kullanabilecek; ancak her ürün için yalnızca bir sabit toplama noktası tanımlanacaktır.
+[P157] [Normal]: Order (Sipariş): Siparişin numarası, oluşturulma tarihi, ilişkili depo ve durumu gibi temel bilgilerini içerecektir. Siparişler, ürünlerin hangi sırayla toplanacağının belirlenmesi amacıyla optimizasyon işlemlerinde kullanılacaktır.
+[P158] [Normal]: OrderLine (Sipariş Satırı): Siparişte yer alan ürünleri, miktarlarını ve başlangıç toplama sırasını temsil edecektir. Her sipariş satırı bir sipariş ve bir ürünle ilişkilendirilecektir. Başlangıç toplama sırasının açık biçimde saklanması, sezgisel algoritmalarla elde edilen sonuçların aynı referans rota üzerinden karşılaştırılabilmesini sağlayacaktır.
+[P159] [Normal]: OptimizationRun (Optimizasyon Çalıştırması): Belirli bir sipariş ve depo yerleşimi için başlatılan rota hesaplama işlemini temsil edecektir. Çalıştırma tarihi, işlemi başlatan kullanıcı ve kullanılan girdi bilgileri bu varlıkla ilişkilendirilecektir. Hesaplama sırasında kullanılan depo ve sipariş verilerinin değişmez bir anlık görüntüsü veya eşdeğer sürüm bilgileri saklanacaktır.
+[P160] [Normal]: OptimizationResult (Optimizasyon Sonucu): Bir optimizasyon çalıştırmasında kullanılan her yöntemin sonuçlarını temsil edecektir. Başlangıç sırası, Nearest Neighbor ve Nearest Neighbor + 2-opt yöntemleri için toplam yürüyüş mesafesi, hesaplama süresi, ziyaret sırası ve güzergâh bilgileri ayrı kayıtlar halinde tutulacaktır.
+[P161] [Normal]: ExperimentScenario (Deney Senaryosu): Algoritmaların karşılaştırmalı olarak değerlendirilmesi amacıyla oluşturulan deney tanımlarını içerecektir. Depo yerleşimi, sipariş büyüklüğü, tekrar sayısı, rastgelelik tohumu ve deney parametreleri bu varlık üzerinden yönetilecektir.
+[P162] [Normal]: ExperimentRun (Deney Çalıştırması): Kayıtlı bir deney senaryosunun belirli bir zamanda çalıştırılmasını temsil edecektir. Çalıştırmayı başlatan kullanıcı, başlangıç ve bitiş zamanları ile çalışma durumu gibi bilgiler saklanacaktır. Bir deney çalıştırmasında birden fazla tekrar gerçekleştirilebilecektir.
+[P163] [Normal]: ExperimentResult (Deney Sonucu): Deney kapsamında gerçekleştirilen her tekrarın ve algoritmanın ölçüm sonuçlarını içerecektir. Toplam mesafe, hesaplama süresi, iyileşme oranı ve çalıştırma durumu gibi veriler saklanacaktır. Böylece deneylerin karşılaştırılması ve başarısız tekrarların diğer sonuçlardan bağımsız olarak incelenmesi sağlanacaktır.
+[P164] [Normal]: User (Kullanıcı): ASP.NET Core Identity altyapısı temel alınarak oluşturulacak özel kullanıcı varlığıdır. Kullanıcıların kimlik doğrulama bilgileri ve uygulamaya özgü ek özellikleri bu varlık üzerinden yönetilecektir.
+[P165] [Normal]: Role (Rol): ASP.NET Core Identity altyapısı temel alınarak oluşturulacak özel rol varlığıdır. Kullanıcıların sistem içerisinde gerçekleştirebilecekleri işlemlerin yetkilendirilmesinde kullanılacaktır.
+[P166] [Normal]: Kullanıcı ve rol yönetiminde ASP.NET Core Identity'nin standart ilişkisel yapısı korunacak; ancak veri tabanı tablo adları özelleştirilecektir. Bu kapsamda kullanıcı, rol ve ilişkili Identity tabloları sırasıyla User, Role, UserRole, UserClaim, UserLogin, UserToken ve RoleClaim olarak adlandırılacaktır. Identity'nin güvenli parola saklama, kullanıcı doğrulama ve rol yönetimi gibi hazır mekanizmalarından yararlanılacaktır.
+[P167] [Normal]: Varlıklar arasındaki ilişkiler birincil ve yabancı anahtarlar aracılığıyla tanımlanacaktır. Bir depo birden fazla hücre, ürün ve sipariş içerebilecek; bir sipariş birden fazla sipariş satırından oluşacaktır. Her sipariş satırı bir ürünle ilişkilendirilecek ve bir optimizasyon çalıştırması birden fazla algoritma sonucu üretebilecektir.
+[P168] [Normal]: Depo yerleşimindeki değişikliklerin geçmiş optimizasyon ve deney sonuçlarını etkilememesi amacıyla hesaplamada kullanılan girdi verileri korunacaktır. Bu kapsamda optimizasyon çalıştırmalarıyla ilişkilendirilen depo yerleşimi, sipariş içeriği ve algoritma parametrelerinin değişmez biçimde saklanması planlanmaktadır. Böylece sonuçlar daha sonra incelendiğinde hesaplamanın gerçekleştirildiği koşullar belirlenebilecektir.
+[P169] [Normal]: Veri bütünlüğünü sağlamak amacıyla depo hücrelerinin koordinatları için benzersizlik kısıtları, ürün ve toplama noktaları arasında uygun ilişki kısıtları ve sipariş satırlarının sıralamasını koruyan alanlar kullanılacaktır. Ayrıca depo yerleşimi değiştirildiğinde geçersiz hale gelen toplama noktaları uygulama katmanında doğrulanacak ve geçersiz verilerle rota hesaplanması engellenecektir.
+[P170] [Normal]: Veri modeli, kullanıcı yönetimi ve temel depo işlemlerinin yanında rota optimizasyonu sonuçlarının saklanmasını, geçmiş çalışmaların yeniden incelenmesini ve kontrollü deneylerin tekrarlanabilir biçimde yürütülmesini destekleyecek şekilde tasarlanmıştır.
+[P171] [Normal]: 
+[P172] [Normal]: 
+[P173] [Normal]: 
+[P174] [Normal]: 
+[P175] [Normal]: 
+[P176] [Normal]: 
+[P177] [Normal]: 
+[P178] [Normal]: 
+[P179] [Normal]: 
+[P180] [Normal]: 
+[P181] [Normal]: 3.3.3. Depo Graf Modeli
+[P182] [Normal]: RouteOpt sisteminde depo yerleşimi, sipariş toplama personelinin hareket edebileceği alanları ve bu alanlar arasındaki bağlantıları temsil eden ağırlıklı bir graf yapısıyla modellenecektir. Bu yaklaşım, depo içerisindeki fiziksel engellerin dikkate alınmasını ve toplama noktaları arasındaki en kısa yürüyüş mesafelerinin hesaplanmasını sağlayacaktır.
+[P183] [Normal]: Depo yerleşimi, satır ve sütunlardan oluşan iki boyutlu bir ızgara üzerinde tanımlanacaktır. Izgaradaki hücreler raf, yürünebilir koridor veya başlangıç/bitiş noktası olarak sınıflandırılacaktır. Raf hücreleri geçilemez alanlar olarak değerlendirilecek, yürünebilir hücreler ise grafın düğümlerini oluşturacaktır. Başlangıç/bitiş noktası ve ürün toplama noktaları da yürünebilir hücreler üzerinde bulunacaktır.
+[P184] [Normal]: Graf, G = (V, E) biçiminde ifade edilecektir. Burada V, yürünebilir depo hücrelerinden oluşan düğüm kümesini; E ise birbirine doğrudan geçiş yapılabilen komşu hücreler arasındaki kenar kümesini temsil etmektedir. İki hücre arasında kenar oluşturulabilmesi için hücrelerin yatay veya dikey yönde komşu olması ve her ikisinin de yürünebilir durumda bulunması gerekecektir. Çapraz hareketlere izin verilmeyecektir.
+[P185] [Normal]: Başlangıç modelinde yatay ve dikey komşu hücreler arasındaki hareket maliyeti bir birim olarak kabul edilecektir. Böylece grafın tüm kenarları negatif olmayan ağırlıklara sahip olacak ve Dijkstra algoritmasının kullanılmasına uygun bir yapı elde edilecektir.
+[P186] [Normal]: Her ürün için depo içerisinde tek bir sabit ve erişilebilir toplama noktası tanımlanacaktır. Birden fazla ürün aynı toplama noktasına atanabilecektir. Bu durumda ilgili nokta, rota hesaplamasında bir kez ziyaret edilecek; aynı konumda bulunan ürünler birlikte değerlendirilecektir.
+[P187] [Normal]: Rota hesaplaması öncesinde depo yerleşiminin geçerliliği kontrol edilecektir. Başlangıç/bitiş noktasının ve bütün toplama noktalarının yürünebilir hücrelerde bulunması ve başlangıç noktasından erişilebilir olması gerekecektir. Erişilemeyen toplama noktaları bulunan siparişler için başarılı bir rota sonucu oluşturulmayacak ve kullanıcıya açıklayıcı bir hata bildirilecektir.
+[P188] [Normal]: Geçerli bir depo grafı oluşturulduktan sonra başlangıç noktası ve siparişteki farklı toplama noktaları arasında Dijkstra algoritması çalıştırılarak en kısa mesafeler ve bu mesafelere karşılık gelen yollar hesaplanacaktır. Elde edilen değerler bir mesafe matrisi içerisinde tutulacaktır.
+[P189] [Normal]: Mesafe matrisi, başlangıç sipariş sırasına dayalı referans güzergâhın, Nearest Neighbor yöntemiyle oluşturulan güzergâhın ve 2-opt yöntemiyle iyileştirilen güzergâhın toplam mesafelerinin hesaplanmasında kullanılacaktır. Her güzergâh başlangıç noktasından başlayacak, gerekli toplama noktalarını ziyaret edecek ve aynı başlangıç noktasında sona erecektir.
+[P190] [Normal]: Toplama noktalarının ziyaret sırası belirlendikten sonra, ardışık noktalar arasındaki en kısa yollar birleştirilerek depo üzerinde gösterilecek yürüyüş güzergâhı elde edilecektir. Böylece algoritmaların ürettiği ziyaret sıraları, depo yerleşimi üzerindeki gerçek geçiş kısıtlarını dikkate alan görsel rotalara dönüştürülecektir.
+[P191] [Normal]: Bu model aracılığıyla depo içerisindeki raf ve koridor düzeninin rota uzunluklarına etkisi incelenebilecek ve farklı sezgisel yöntemler aynı fiziksel koşullar altında karşılaştırılabilecektir.
+[P192] [Normal]: 
+[P193] [Normal]: 
+[P194] [Normal]: 
+[P195] [Normal]: 
+[P196] [Normal]: 3.3.4. Algoritma Tasarımları
+[P197] [Normal]: RouteOpt sisteminde depo içi sipariş toplama güzergâhlarının oluşturulması ve karşılaştırılması amacıyla Dijkstra, Nearest Neighbor ve 2-opt algoritmalarından yararlanılacaktır. Algoritmalar, depo yerleşiminin graf yapısına dönüştürülmesinden sonra birbirini tamamlayan aşamalar halinde çalışacak şekilde tasarlanacaktır.
+[P198] [Normal]: Rota optimizasyonu süreci, seçilen siparişe ait ürünlerin ve toplama noktalarının belirlenmesiyle başlayacaktır. Aynı toplama noktasında bulunan birden fazla ürün tek bir ziyaret noktası olarak değerlendirilecektir. Ardından depo grafı üzerinden gerekli noktalar arasındaki en kısa yürüyüş mesafeleri hesaplanacak ve farklı ziyaret sıralarının karşılaştırılmasında kullanılacak mesafe matrisi oluşturulacaktır.
+[P199] [Normal]: Dijkstra Algoritması: Depo grafındaki başlangıç/bitiş noktası ile siparişe ait toplama noktaları arasındaki en kısa yürüyüş mesafelerinin hesaplanmasında kullanılacaktır. Algoritma, grafın negatif olmayan kenar ağırlıkları üzerinde çalışacak ve raf gibi geçilemeyen alanları dikkate alarak yürünebilir koridorlar üzerinden en kısa yolları belirleyecektir. Hesaplanan mesafeler ve bunlara karşılık gelen yollar, diğer algoritmaların kullanımı ve sonuçların görselleştirilmesi amacıyla saklanacaktır.
+[P200] [Normal]: Başlangıç Sipariş Sırasına Dayalı Referans Rota: Sipariş satırlarında tanımlanan başlangıç toplama sırası korunarak bir referans güzergâh oluşturulacaktır. Güzergâh başlangıç noktasından başlayacak, toplama noktalarını belirtilen sırayla ziyaret edecek ve aynı noktada sona erecektir. Ardışık noktalar arasındaki en kısa mesafeler toplanarak referans rotanın toplam yürüyüş mesafesi hesaplanacaktır. Bu rota, optimizasyon yöntemlerinin sağladığı iyileşmenin değerlendirilmesinde karşılaştırma ölçütü olarak kullanılacaktır.
+[P201] [Normal]: Nearest Neighbor (En Yakın Komşu) Algoritması: Başlangıç noktasından hareketle henüz ziyaret edilmemiş toplama noktaları arasından mevcut konuma en kısa yürüyüş mesafesinde bulunan noktayı seçecektir. Seçilen nokta ziyaret sırasına eklenecek ve bütün toplama noktaları tamamlanıncaya kadar işlem tekrarlanacaktır. Son aşamada başlangıç noktasına dönüş mesafesi de toplam güzergâha eklenecektir. Eşit mesafeli adayların bulunması halinde önceden belirlenmiş sabit bir seçim kuralı uygulanarak sonuçların tekrarlanabilirliği sağlanacaktır.
+[P202] [Normal]: 2-opt İyileştirme Algoritması: Nearest Neighbor yöntemiyle oluşturulan ziyaret sırasının iyileştirilmesinde kullanılacaktır. Bu yöntemde başlangıç ve bitiş noktaları sabit tutularak ziyaret sırasındaki iki bağlantının değiştirilmesi ve aradaki ziyaret sırasının ters çevrilmesiyle alternatif güzergâhlar değerlendirilecektir. Toplam yürüyüş mesafesini azaltan değişiklikler kabul edilecek ve iyileştirme sağlanamadığında işlem sonlandırılacaktır. Böylece 2-opt sonucunun başlangıçta kullanılan Nearest Neighbor rotasından daha uzun olmaması sağlanacaktır.
+[P203] [Normal]: Algoritmaların karşılaştırılmasında bütün yöntemler için aynı depo grafı, toplama noktaları ve mesafe matrisi kullanılacaktır. Böylece elde edilen mesafe farklılıklarının depo koşullarından değil, ziyaret sıralarından kaynaklanması hedeflenecektir.
+[P204] [Normal]: Her yöntemin toplam yürüyüş mesafesi ve hesaplama süresi ayrı ayrı ölçülecektir. Referans rotaya göre mesafe iyileşme oranı aşağıdaki formülle hesaplanacaktır:
+[P205] [Normal]: İyileşme Oranı (%) = [(Referans Rota Mesafesi − Karşılaştırılan Rota Mesafesi) / Referans Rota Mesafesi] × 100
+[P206] [Normal]: Referans rota mesafesinin sıfır olduğu durumlarda yüzde hesabı yapılmayacak ve sonuç uygun biçimde gösterilecektir. Nearest Neighbor ve 2-opt yöntemleri sezgisel yaklaşımlar olduğundan elde edilen sonuçların her durumda küresel olarak en kısa güzergâhı sağlayacağı varsayılmayacaktır.
+[P207] [Normal]: Algoritmaların çalışma süreleri, karşılaştırılabilir koşullar altında ölçülecektir. En kısa yol ve mesafe matrisi oluşturma aşaması ile ziyaret sırası oluşturma ve iyileştirme aşamalarının süreleri ayrı değerlendirilebilecektir. Böylece ortak ön hesaplama maliyetlerinin algoritmaların kendi çalışma süreleriyle karıştırılması önlenecektir.
+[P208] [Normal]: Hesaplanan ziyaret sıraları, Dijkstra algoritmasının belirlediği en kısa yürüyüş yollarıyla birleştirilerek depo haritası üzerinde gösterilecek güzergâhlara dönüştürülecektir. Sonuçlar toplam mesafe, hesaplama süresi ve iyileşme oranı bakımından karşılaştırılacak; optimizasyon çalışmasına ait girdiler ve algoritma sonuçları daha sonra incelenebilmek üzere veri tabanında saklanacaktır.
+[P209] [Normal]: Bu tasarım, farklı rota oluşturma ve iyileştirme yöntemlerinin aynı depo koşulları altında karşılaştırılmasını ve kontrollü deneyler aracılığıyla değerlendirilmesini sağlayacaktır.
+[P210] [Normal]: 
+[P211] [Normal]: 
+[P212] [Normal]: 
+[P213] [Normal]: 
+[P214] [Normal]: 
+[P215] [Normal]: 
+[P216] [Normal]: 
+[P217] [Normal]: 
+[P218] [Normal]: 
+[P219] [Normal]: 
+[P220] [Normal]: 
+[P221] [Normal]: 
+[P222] [Normal]: 
+[P223] [Normal]: 
+
+--- TABLE 0 (37 rows, 2 cols) ---
+R0: Kod | Gereksinim
+R1: FR-001 | Sistem, depo yerleşimlerinin oluşturulmasını, kaydedilmesini ve temel hücre düzenlemelerini desteklemelidir.
+R2: FR-002 | Depo yerleşiminde raf, yürünebilir koridor ve başlangıç/bitiş noktası tanımlanabilmelidir.
+R3: FR-003 | Her ürün, ilgili depoda tam olarak bir geçerli ve erişilebilir toplama noktasıyla ilişkilendirilmelidir.
+R4: FR-004 | Birden fazla ürün içeren siparişler oluşturulabilmeli ve görüntülenebilmelidir.
+R5: FR-005 | Sistem, depo yerleşimindeki yürünebilir alanlardan ağırlıklı graf yapısı oluşturabilmelidir.
+R6: FR-006 | Dijkstra algoritmasıyla belirlenen erişilebilir noktalar arasındaki en kısa yürünebilir yollar hesaplanabilmelidir.
+R7: FR-007 | Siparişteki toplama noktaları için Nearest Neighbor algoritmasıyla ziyaret sırası oluşturulabilmelidir.
+R8: FR-008 | Oluşturulan ziyaret sırası 2-opt algoritması kullanılarak iyileştirilebilmelidir.
+R9: FR-009 | Siparişin başlangıçtaki ürün sırasına göre oluşturulan rota, karşılaştırma amacıyla hesaplanabilmelidir.
+R10: FR-010 | Sistem, hesaplanan toplama güzergâhlarını depo haritası üzerinde görselleştirebilmelidir.
+R11: FR-011 | Başlangıç sırası, Nearest Neighbor ve Nearest Neighbor + 2-opt yöntemlerinin toplam mesafeleri ve hesaplama süreleri karşılaştırılabilmelidir.
+R12: FR-012 | Alternatif yöntemlerin başlangıç rotasına göre sağladığı mesafe iyileşme oranları hesaplanabilmelidir.
+R13: FR-013 | Optimizasyon sonuçları kaydedilebilmeli ve daha sonra görüntülenebilmelidir.
+R14: FR-014 | Depo yerleşimi, sipariş büyüklüğü, tekrar sayısı ve rastgelelik tohumu gibi parametrelerle deney senaryoları kaydedilebilmelidir.
+R15: FR-015 | Kayıtlı deneyler aynı girdilerle yeniden çalıştırılabilmeli ve sonuçları karşılaştırılabilmelidir.
+R16: FR-016 | Kullanıcılar hesaplarıyla sisteme giriş ve çıkış yapabilmelidir.
+R17: FR-017 | Sistem, kullanıcıların rollerine ve tanımlı işlem yetkilerine göre korunan işlevlere erişimini denetlemelidir.
+R18: FR-018 | Yetkili kullanıcılar kullanıcı hesaplarını ve rol atamalarını yönetebilmelidir.
+R19: FR-019 | Kayıtlı deney senaryoları toplu olarak çalıştırılabilmeli ve her çalıştırmanın sonuçları saklanabilmelidir.
+R20: FR-020 | Sistem, hazır depo şablonlarını listeleyebilmeli ve seçilen şablondan bağımsız, düzenlenebilir bir depo yerleşimi oluşturabilmelidir.
+R21: FR-021 | Yetkili kullanıcılar depo yerleşimlerini güncelleyebilmeli ve kullanım durumuna göre silebilmeli veya arşivleyebilmelidir.
+R22: FR-022 | Sistem, depo yerleşimi kaydedilirken hücre sınırlarını, başlangıç noktasını ve toplama noktalarının geçerliliğini doğrulamalıdır.
+R23: FR-023 | Yetkili kullanıcılar ürünleri ve sabit toplama noktalarını güncelleyebilmeli; uygun koşullarda ürünleri silebilmeli veya pasifleştirebilmelidir.
+R24: FR-024 | Yetkili kullanıcılar siparişleri düzenleyebilmeli, sipariş kalemlerini ekleyip çıkarabilmeli ve siparişleri iptal edebilmelidir.
+R25: FR-025 | Kullanıcılar kendi hesap parolalarını değiştirebilmelidir.
+R26: FR-026 | Sistem yöneticisi kullanıcı hesaplarını etkinleştirebilmeli, devre dışı bırakabilmeli ve parola sıfırlama işlemini başlatabilmelidir.
+R27: FR-027 | Sistem yöneticisi, kullanıcı rollerini ve rol-işlem yetki eşleştirmelerini yönetebilmelidir.
+R28: FR-028 | Sistem, yetkisiz kullanıcıların korunan sayfa ve işlemlere erişimini reddetmeli ve uygun yanıt göstermelidir.
+R29: FR-029 | Kullanıcılar kayıtlı optimizasyon çalışmalarını listeleyebilmeli, ayrıntılarını ve rotalarını yeniden görüntüleyebilmelidir.
+R30: FR-030 | Kullanıcılar kayıtlı deneylerin çalışma durumlarını ve başarılı veya başarısız sonuçlarını görüntüleyebilmelidir.
+R31: FR-031 | Toplu deney çalıştırmalarında her senaryo ve tekrar için ayrı durum ve sonuç kaydı oluşturulmalıdır.
+R32: FR-032 | Kullanıcılar optimizasyon ve deney sonuçlarını CSV biçiminde dışa aktarabilmelidir.
+R33: FR-033 | Sistem, depo yerleşimi değiştiğinde geçersiz hale gelen ürün toplama noktalarını belirleyip kullanıcıya bildirmelidir.
+R34: FR-034 | Sistem, aynı toplama noktasındaki birden fazla ürünü tek ziyaret altında birleştirerek toplama listesini gösterebilmelidir.
+R35: FR-035 | Sistem, boş sipariş ve tek toplama noktalı sipariş durumlarını tanımlı kurallara göre işleyebilmelidir.
+R36: FR-036 | Sistem, optimizasyon sonuçlarını hesaplamada kullanılan depo ve sipariş verilerinin sürümü veya değişmez kopyasıyla ilişkilendirmelidir.
+
+--- TABLE 1 (14 rows, 2 cols) ---
+R0: Kod | Gereksinim
+R1: NFR-001 | Uygulama, güncel masaüstü web tarayıcılarında çalışabilecek web tabanlı bir yapıda geliştirilmelidir.
+R2: NFR-002 | Yazılım, kullanıcı arayüzü, uygulama işlemleri, algoritmalar ve veri erişimi sorumlulukları ayrıştırılmış bir mimariye sahip olmalıdır.
+R3: NFR-003 | Rota hesaplama algoritmaları, web arayüzünden ve veri tabanından bağımsız olarak test edilebilmelidir.
+R4: NFR-004 | Sistemin kalıcı verileri Microsoft SQL Server 2022 üzerinde saklanmalıdır.
+R5: NFR-005 | Aynı depo yerleşimi, sipariş sırası ve algoritma parametreleri kullanıldığında hesaplanan rota ve toplam mesafe tekrarlanabilir olmalıdır.
+R6: NFR-006 | Kullanıcıya, geçersiz depo yerleşimi veya erişilemeyen toplama noktaları için anlaşılır hata mesajları sunulmalıdır.
+R7: NFR-007 | Rota hesaplama süreleri ölçülmeli ve karşılaştırma sonuçlarında gösterilmelidir.
+R8: NFR-008 | Sistem, algoritmaların doğruluğunun otomatik testlerle sınanmasına uygun geliştirilmelidir.
+R9: NFR-009 | Kullanıcı arayüzünde depo yerleşimi, toplama noktaları ve hesaplanan güzergâhlar görsel olarak ayırt edilebilir olmalıdır.
+R10: NFR-010 | Kaynak kod, veri tabanı oluşturma işlemleri ve uygulamanın çalıştırılmasına ilişkin yönergeler sürüm kontrolü altında tutulmalıdır.
+R11: NFR-011 | Kimlik doğrulama ve yetkilendirme kontrolleri sunucu tarafında uygulanmalıdır.
+R12: NFR-012 | Kullanıcı parolaları düz metin olarak saklanmamalı; güvenli parola karma mekanizması kullanılmalıdır.
+R13: NFR-013 | Deney çalıştırmaları, tekrar üretim için gerekli girdi parametreleri ve algoritma sürümüyle ilişkilendirilmelidir.
+
+--- TABLE 2 (14 rows, 3 cols) ---
+R0: Kod | Kullanım senaryosu | Birincil aktör
+R1: UC-001 | Depo yerleşimi oluşturma | Depo Yöneticisi
+R2: UC-002 | Ürün ve toplama noktası tanımlama | Depo Yöneticisi
+R3: UC-003 | Sipariş oluşturma | Depo Yöneticisi
+R4: UC-004 | Sipariş için rota hesaplama | Sistem Kullanıcısı
+R5: UC-005 | Optimizasyon sonuçlarını karşılaştırma | Sistem Kullanıcısı
+R6: UC-006 | Depo haritasında güzergâh görüntüleme | Sipariş Toplama Personeli
+R7: UC-007 | Deney senaryosu çalıştırma | Araştırmacı
+R8: UC-008 | Sisteme giriş ve çıkış yapma | Tüm kullanıcılar
+R9: UC-009 | Kullanıcı ve rol yönetimi | Sistem Yöneticisi
+R10: UC-010 | Depo yerleşimi düzenleme ve doğrulama | Depo Yöneticisi
+R11: UC-011 | Ürün ve sipariş güncelleme | Depo Yöneticisi
+R12: UC-012 | Kayıtlı deneyleri toplu çalıştırma ve sonuçları inceleme | Araştırmacı
+R13: UC-013 | Optimizasyon ve deney sonuçlarını dışa aktarma | Araştırmacı
+
+--- TABLE 3 (19 rows, 2 cols) ---
+R0: Kod | İş kuralı
+R1: BR-001 | Raf olarak tanımlanan hücreler yürünebilir grafın düğümleri arasında yer alamaz.
+R2: BR-002 | Yürünebilir hücreler arasında yalnızca yatay ve dikey komşuluk bağlantıları oluşturulur.
+R3: BR-003 | Başlangıç/bitiş noktası yürünebilir bir hücre üzerinde bulunmalıdır.
+R4: BR-004 | Her ürünün ilgili depo yerleşiminde tam olarak bir sabit toplama noktası bulunmalı ve bu nokta başlangıç noktasından erişilebilir olmalıdır.
+R5: BR-005 | Aynı toplama noktasında bulunan birden fazla ürün, rota üzerinde tek ziyaret noktası olarak değerlendirilir.
+R6: BR-006 | Hesaplanan toplama rotası başlangıç noktasından başlamalı ve aynı noktada sona ermelidir.
+R7: BR-007 | Dijkstra algoritmasında kullanılan graf kenarlarının ağırlıkları negatif olamaz.
+R8: BR-008 | 2-opt sonucunda kabul edilen rota, başlangıç olarak kullanılan Nearest Neighbor rotasından daha uzun olamaz.
+R9: BR-009 | Rota karşılaştırmalarında tüm yöntemler aynı depo yerleşimi, sipariş ve mesafe modeliyle değerlendirilmelidir.
+R10: BR-010 | Erişilemeyen bir toplama noktası bulunduğunda eksik veya geçersiz rota, başarılı optimizasyon sonucu olarak sunulmamalıdır.
+R11: BR-011 | Her depo yerleşiminde tam olarak bir başlangıç/bitiş noktası bulunmalıdır.
+R12: BR-012 | Bir ürünün toplama noktası yürünebilir koridor üzerinde bulunmalı ve başlangıç noktasından erişilebilir olmalıdır.
+R13: BR-013 | Depo yerleşimi değiştirildiğinde ilgili graf ve mesafe matrisi geçersiz sayılarak yeniden hesaplanmalıdır.
+R14: BR-014 | Eşit uzaklıktaki toplama noktaları için deterministik seçim kuralı uygulanmalıdır.
+R15: BR-015 | Sipariş kalemlerinin başlangıç sırası açıkça tanımlanmalı ve hesaplama boyunca korunmalıdır.
+R16: BR-016 | Tamamlanmış deney sonuçları, daha sonra değiştirilen depo veya sipariş verilerinden etkilenmemelidir.
+R17: BR-017 | Kullanıcının rolüyle izin verilmeyen işlemler sunucu tarafında reddedilmelidir.
+R18: BR-018 | Toplu deneyde bir tekrarın başarısız olması diğer tekrarların sonuçlarının kaybolmasına neden olmamalıdır.

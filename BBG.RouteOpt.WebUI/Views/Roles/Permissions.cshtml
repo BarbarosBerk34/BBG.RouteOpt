@@ -1,0 +1,116 @@
+@model BBG.RouteOpt.WebUI.Models.Roles.RolePermissionsViewModel
+@{
+    ViewData["Title"] = $"Yetki Yönetimi - {Model.RoleDisplayName}";
+}
+
+<section class="section">
+    <div class="section-header">
+        <h1>Yetki (Permission) Yönetimi: @Model.RoleDisplayName</h1>
+        <div class="section-header-breadcrumb">
+            <div class="breadcrumb-item"><a asp-action="Index">Roller</a></div>
+            <div class="breadcrumb-item active">@Model.RoleName Yetkileri</div>
+        </div>
+    </div>
+
+    <div class="section-body">
+        <form asp-action="Permissions" method="post">
+            @Html.AntiForgeryToken()
+            <input type="hidden" asp-for="RoleId" />
+            <input type="hidden" asp-for="RoleName" />
+            <input type="hidden" asp-for="RoleDisplayName" />
+            <input type="hidden" asp-for="IsAdminRole" />
+
+            <div asp-validation-summary="ModelOnly" class="alert alert-danger p-2 text-small mb-3"></div>
+
+            @if (Model.IsAdminRole)
+            {
+                <div class="alert alert-warning py-2 mb-3">
+                    <i class="fas fa-exclamation-triangle mr-1"></i>
+                    <strong>Yönetici Rolü:</strong> Admin rolü sistem düzeyinde tüm katalog yetkilerine erişim hakkına sahiptir. Tüm yetkilerin kaldırılması sistemin kilitlenmesini önlemek amacıyla engellenmiştir.
+                </div>
+            }
+
+            <div class="card shadow-sm mb-4">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <div>
+                        <h4 class="mb-0">@Model.RoleDisplayName (<code>@Model.RoleName</code>) Yetki Matrisi</h4>
+                        <small class="text-muted">Bu role atanacak yetkileri modül bazında seçiniz ve kaydediniz.</small>
+                    </div>
+                    <div>
+                        <button type="button" class="btn btn-sm btn-outline-primary" id="btnSelectAll">
+                            <i class="fas fa-check-square mr-1"></i> Tümünü Seç
+                        </button>
+                        <button type="button" class="btn btn-sm btn-outline-secondary ml-1" id="btnDeselectAll">
+                            <i class="far fa-square mr-1"></i> Tümünü Kaldır
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                @foreach (var group in Model.GroupedPermissions)
+                {
+                    <div class="col-12 col-md-6 mb-4">
+                        <div class="card h-100 shadow-sm border">
+                            <div class="card-header bg-light d-flex justify-content-between align-items-center py-2">
+                                <h6 class="mb-0 font-weight-bold text-dark">
+                                    <i class="fas fa-layer-group text-primary mr-1"></i> @group.Key
+                                </h6>
+                                <span class="badge badge-secondary badge-pill">@group.Value.Count İzin</span>
+                            </div>
+                            <div class="card-body p-3">
+                                @foreach (var perm in group.Value)
+                                {
+                                    <div class="custom-control custom-checkbox mb-3">
+                                        <input type="checkbox" name="SelectedPermissions" value="@perm.Key"
+                                               class="custom-control-input perm-checkbox" id="perm_@perm.Key.Replace('.', '_')"
+                                               @(perm.IsSelected ? "checked" : "") />
+                                        <label class="custom-control-label font-weight-600" for="perm_@perm.Key.Replace('.', '_')">
+                                            @perm.DisplayName
+                                            <br>
+                                            <code class="text-small text-muted font-weight-normal">@perm.Key</code>
+                                            @if (!string.IsNullOrEmpty(perm.Description))
+                                            {
+                                                <div class="text-small text-muted font-weight-normal mt-1">@perm.Description</div>
+                                            }
+                                        </label>
+                                    </div>
+                                }
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+
+            <div class="card shadow-sm sticky-top border-top" style="top: 80px; z-index: 10;">
+                <div class="card-body py-3 d-flex justify-content-between align-items-center">
+                    <span class="text-muted text-small">
+                        Değişikliklerin kaydedilmesiyle birlikte bu role sahip tüm kullanıcıların güvenlik oturumları otomatik güncellenecektir.
+                    </span>
+                    <div>
+                        <button type="submit" class="btn btn-primary btn-lg shadow-sm">
+                            <i class="fas fa-save mr-1"></i> Yetkileri Kaydet
+                        </button>
+                        <a asp-action="Index" class="btn btn-outline-secondary btn-lg ml-2">İptal</a>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+</section>
+
+@section Scripts {
+    <script>
+        document.getElementById('btnSelectAll').addEventListener('click', function () {
+            document.querySelectorAll('.perm-checkbox').forEach(function (cb) {
+                cb.checked = true;
+            });
+        });
+
+        document.getElementById('btnDeselectAll').addEventListener('click', function () {
+            document.querySelectorAll('.perm-checkbox').forEach(function (cb) {
+                cb.checked = false;
+            });
+        });
+    </script>
+}

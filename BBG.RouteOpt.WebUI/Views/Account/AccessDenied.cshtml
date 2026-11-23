@@ -1,0 +1,25 @@
+@{
+    ViewData["Title"] = "Erişim Engellendi (403)";
+}
+
+<section class="section">
+    <div class="section-body">
+        <div class="page-error">
+            <div class="page-inner text-center py-5">
+                <h1 class="display-1 text-danger font-weight-bold mb-3">403</h1>
+                <div class="page-description text-muted h5 mb-3">
+                    Bu sayfayı veya modülü görüntülemek için gerekli yetkiye sahip değilsiniz.
+                </div>
+                <p class="text-muted mb-4">
+                    Talep ettiğiniz işlem sistem güvenlik politikaları gereğince kısıtlanmıştır.<br>
+                    Yetki ihtiyacınız olduğunu düşünüyorsanız lütfen Sistem Yöneticisi (Admin) ile iletişime geçiniz.
+                </p>
+                <div class="page-search">
+                    <a asp-controller="Home" asp-action="Index" class="btn btn-primary btn-lg shadow-sm">
+                        <i class="fas fa-home mr-1"></i> Dashboard'a Geri Dön
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

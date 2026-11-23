@@ -1,0 +1,179 @@
+@model BBG.RouteOpt.WebUI.Models.Products.EditProductViewModel
+@{
+    ViewData["Title"] = $"Ürün Düzenle: {Model.Sku}";
+}
+
+<section class="section">
+    <div class="section-header d-flex justify-content-between align-items-center">
+        <h1>Ürün Düzenle</h1>
+        <div class="section-header-breadcrumb">
+            <div class="breadcrumb-item"><a asp-controller="Home" asp-action="Index">Dashboard</a></div>
+            <div class="breadcrumb-item"><a asp-action="Index">Ürünler</a></div>
+            <div class="breadcrumb-item active">Düzenle</div>
+        </div>
+    </div>
+
+    <div class="section-body">
+        <div class="row justify-content-center">
+            <div class="col-lg-9 col-md-11">
+                <div class="card card-warning shadow-sm">
+                    <div class="card-header">
+                        <h4><i class="fas fa-edit mr-2 text-warning"></i><code>@Model.Sku</code> — Ürün Bilgilerini Güncelle</h4>
+                    </div>
+                    <form asp-action="Edit" asp-route-id="@Model.Id" method="post">
+                        @Html.AntiForgeryToken()
+                        <input type="hidden" asp-for="Id" />
+                        <input type="hidden" asp-for="WarehouseId" />
+                        <input type="hidden" asp-for="WarehouseName" />
+                        <input type="hidden" asp-for="OrderLineCount" />
+
+                        <div class="card-body">
+                            <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+
+                            <!-- Depo ve Toplama Noktası -->
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label class="font-weight-bold">Bağlı Olduğu Depo</label>
+                                        <div>
+                                            <span class="badge badge-secondary p-2 font-weight-bold">
+                                                <i class="fas fa-warehouse mr-1"></i>@Model.WarehouseName
+                                            </span>
+                                            <small class="text-muted ml-2">Ürün deposu değiştirilemez.</small>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label asp-for="PickingLocationId" class="font-weight-bold">
+                                            Toplama Noktası <span class="text-danger">*</span>
+                                        </label>
+                                        <select asp-for="PickingLocationId" asp-items="Model.AvailableLocations" class="form-control select2">
+                                        </select>
+                                        <span asp-validation-for="PickingLocationId" class="text-danger"></span>
+                                        <small class="form-text text-muted">
+                                            Farklı bir aktif toplama noktasına taşınabilir (PR-04, PR-08).
+                                        </small>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <hr />
+
+                            <!-- Temel Ürün Bilgileri -->
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label asp-for="Sku" class="font-weight-bold">
+                                            Stok Kodu (SKU) <span class="text-danger">*</span>
+                                        </label>
+                                        <div class="input-group">
+                                            <div class="input-group-prepend">
+                                                <div class="input-group-text"><i class="fas fa-tag"></i></div>
+                                            </div>
+                                            <input asp-for="Sku" class="form-control" />
+                                        </div>
+                                        <span asp-validation-for="Sku" class="text-danger"></span>
+                                    </div>
+                                </div>
+                                <div class="col-md-5">
+                                    <div class="form-group">
+                                        <label asp-for="Name" class="font-weight-bold">
+                                            Ürün Adı <span class="text-danger">*</span>
+                                        </label>
+                                        <input asp-for="Name" class="form-control" />
+                                        <span asp-validation-for="Name" class="text-danger"></span>
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="form-group">
+                                        <label asp-for="Barcode">Barkod</label>
+                                        <input asp-for="Barcode" class="form-control" />
+                                        <span asp-validation-for="Barcode" class="text-danger"></span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label asp-for="Category">Kategori</label>
+                                        <input asp-for="Category" class="form-control" />
+                                        <span asp-validation-for="Category" class="text-danger"></span>
+                                    </div>
+                                </div>
+                                <div class="col-md-8">
+                                    <div class="form-group">
+                                        <label asp-for="Description">Açıklama</label>
+                                        <input asp-for="Description" class="form-control" />
+                                        <span asp-validation-for="Description" class="text-danger"></span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <hr />
+
+                            <!-- Fiziksel Özellikler -->
+                            <h6 class="text-primary mb-3"><i class="fas fa-ruler mr-2"></i>Fiziksel Özellikler</h6>
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label asp-for="Weight" class="font-weight-bold">Ağırlık (kg)</label>
+                                        <input asp-for="Weight" class="form-control" type="number" step="0.001" min="0" />
+                                        <span asp-validation-for="Weight" class="text-danger"></span>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label asp-for="Volume" class="font-weight-bold">Hacim (m³)</label>
+                                        <input asp-for="Volume" class="form-control" type="number" step="0.0001" min="0" />
+                                        <span asp-validation-for="Volume" class="text-danger"></span>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label class="font-weight-bold">Boyutlar (G x Y x D cm)</label>
+                                        <div class="input-group">
+                                            <input asp-for="Width" class="form-control" type="number" step="0.1" min="0" placeholder="G" />
+                                            <input asp-for="Height" class="form-control" type="number" step="0.1" min="0" placeholder="Y" />
+                                            <input asp-for="Depth" class="form-control" type="number" step="0.1" min="0" placeholder="D" />
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Aktiflik & Sipariş Satırı Bilgisi -->
+                            <div class="form-group mb-0">
+                                <div class="custom-control custom-checkbox">
+                                    <input type="checkbox" asp-for="IsActive" class="custom-control-input" id="isActiveCheck">
+                                    <label class="custom-control-label font-weight-bold" for="isActiveCheck">Ürün aktif</label>
+                                </div>
+                                @if (Model.OrderLineCount > 0)
+                                {
+                                    <div class="alert alert-info py-2 px-3 mt-3 mb-0">
+                                        <i class="fas fa-info-circle mr-1"></i>
+                                        Bu ürün <strong>@Model.OrderLineCount</strong> adet geçmiş sipariş satırında yer almaktadır.
+                                        Toplama noktası değişikliği yapıldığında, geçmiş siparişlerdeki fiziksel lokasyon dondurulmuş olarak korunur (PR-08).
+                                    </div>
+                                }
+                            </div>
+                        </div>
+
+                        <div class="card-footer bg-whitesmoke d-flex justify-content-between align-items-center">
+                            <a asp-action="Index" asp-route-warehouseId="@Model.WarehouseId" class="btn btn-outline-secondary">
+                                <i class="fas fa-times mr-1"></i> İptal
+                            </a>
+                            <button type="submit" class="btn btn-warning">
+                                <i class="fas fa-save mr-1"></i> Değişiklikleri Kaydet
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

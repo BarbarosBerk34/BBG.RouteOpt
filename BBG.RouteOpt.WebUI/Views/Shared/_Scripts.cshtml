@@ -1,0 +1,17 @@
+<!-- General JS Scripts -->
+<script src="~/assets/otika/js/app.min.js" asp-append-version="true"></script>
+
+<!-- Template JS File -->
+<script src="~/assets/otika/js/scripts.js" asp-append-version="true"></script>
+
+<!-- Custom JS File -->
+<script src="~/assets/otika/js/custom.js" asp-append-version="true"></script>
+
+<script>
+    // Ensure Feather icons are initialized on page load
+    document.addEventListener("DOMContentLoaded", function () {
+        if (typeof feather !== 'undefined') {
+            feather.replace();
+        }
+    });
+</script>

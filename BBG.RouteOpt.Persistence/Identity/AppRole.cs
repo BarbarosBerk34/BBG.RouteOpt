@@ -8,6 +8,7 @@ namespace BBG.RouteOpt.Persistence.Identity;
 /// </summary>
 public class AppRole : IdentityRole<Guid>
 {
+    public string DisplayName { get; set; } = string.Empty;
     public string? Description { get; set; }
     public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
 
@@ -16,9 +17,10 @@ public class AppRole : IdentityRole<Guid>
         Id = Guid.NewGuid();
     }
 
-    public AppRole(string roleName, string? description = null) : base(roleName)
+    public AppRole(string roleName, string displayName, string? description = null) : base(roleName)
     {
         Id = Guid.NewGuid();
+        DisplayName = displayName;
         Description = description;
     }
 }

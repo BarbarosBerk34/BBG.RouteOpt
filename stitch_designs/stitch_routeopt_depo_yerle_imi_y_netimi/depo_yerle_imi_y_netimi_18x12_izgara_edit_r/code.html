@@ -1,0 +1,1407 @@
+<!DOCTYPE html>
+
+<html lang="tr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Depo Yerleşimi Yönetimi - RouteOpt</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@300;400;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            primary: "#3f4fc6",
+            "primary-hover": "#313fa8",
+            "primary-light": "#edf0ff",
+            secondary: "#00668a",
+            "secondary-light": "#e0f2fe",
+            success: "#008736",
+            "success-light": "#eafaf1",
+            warning: "#d97706",
+            "warning-light": "#fef3c7",
+            danger: "#ba1a1a",
+            "danger-light": "#fee2e2",
+            surface: "#f8fafc",
+            "border-ui": "#e2e8f0"
+          },
+          fontFamily: {
+            sans: ['"Nunito Sans"', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+<style>
+    body {
+      background-color: #f8fafc;
+      color: #1e293b;
+      font-family: 'Nunito Sans', sans-serif;
+    }
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: #f1f5f9;
+      border-radius: 4px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 4px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+    .grid-cell {
+      width: 40px;
+      height: 40px;
+      min-width: 40px;
+      min-height: 40px;
+      transition: all 0.12s ease-in-out;
+    }
+    .grid-cell.selected {
+      outline: 2.5px solid #3f4fc6;
+      outline-offset: -1px;
+      z-index: 10;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col justify-between">
+<div class="flex-1 flex flex-row">
+<!-- SIDEBAR -->
+<aside class="w-64 bg-white border-r border-border-ui flex flex-col justify-between shrink-0 shadow-sm z-30 fixed inset-y-0 left-0">
+<div class="flex flex-col">
+<!-- Logo Branding: Centered horizontal icon + text in single row without extra badges -->
+<div class="h-16 px-6 border-b border-border-ui flex items-center justify-center">
+<a class="flex items-center gap-2.5" href="#">
+<div class="w-9 h-9 rounded-lg bg-primary flex items-center justify-center text-white shadow-md shadow-indigo-100">
+<span class="material-symbols-outlined text-[22px]">route</span>
+</div>
+<span class="font-black text-xl tracking-tight text-slate-900">RouteOpt</span>
+</a>
+</div>
+<!-- Navigation Links -->
+<nav class="p-3 space-y-1 overflow-y-auto max-h-[calc(100vh-80px)] custom-scrollbar">
+<div class="px-3 pt-3 pb-1 text-[11px] font-bold text-slate-400 uppercase tracking-wider">GENEL BAKIŞ</div>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-semibold text-slate-600 hover:bg-slate-100 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]">dashboard</span>
+<span>Dashboard</span>
+</a>
+<!-- Depolar Submenu (Active) -->
+<div class="space-y-1">
+<div class="flex items-center justify-between px-3 py-2.5 rounded-lg text-sm font-bold bg-primary text-white shadow-sm shadow-indigo-200">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-[20px]">warehouse</span>
+<span>Depolar</span>
+</div>
+<span class="material-symbols-outlined text-[18px]">expand_more</span>
+</div>
+<div class="pl-7 pr-1 space-y-1 py-1">
+<a class="block px-3 py-1.5 rounded-md text-[13px] font-medium text-slate-600 hover:text-primary hover:bg-slate-100 transition-colors" href="#">
+              Depo Listesi
+            </a>
+<a class="block px-3 py-1.5 rounded-md text-[13px] font-bold text-primary bg-primary-light border-l-2 border-primary" href="#">
+              Depo Yerleşimi Yönetimi
+            </a>
+</div>
+</div>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-semibold text-slate-600 hover:bg-slate-100 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]">inventory_2</span>
+<span>Ürünler (SKU)</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-semibold text-slate-600 hover:bg-slate-100 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]">assignment</span>
+<span>Siparişler</span>
+</a>
+<div class="px-3 pt-4 pb-1 text-[11px] font-bold text-slate-400 uppercase tracking-wider">ALGORİTMA &amp; GRAF</div>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-semibold text-slate-600 hover:bg-slate-100 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]">alt_route</span>
+<span>Rota Optimizasyonu</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-semibold text-slate-600 hover:bg-slate-100 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]">science</span>
+<span>Deney Senaryoları</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-semibold text-slate-600 hover:bg-slate-100 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]">query_stats</span>
+<span>Sonuçlar &amp; Karşılaştırma</span>
+</a>
+<div class="px-3 pt-4 pb-1 text-[11px] font-bold text-slate-400 uppercase tracking-wider">YÖNETİM</div>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-semibold text-slate-600 hover:bg-slate-100 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]">manage_accounts</span>
+<span>Kullanıcı Yönetimi</span>
+</a>
+</nav>
+</div>
+</aside>
+<!-- MAIN VIEWPORT -->
+<div class="flex-1 pl-64 flex flex-col min-h-screen">
+<!-- TOP NAVBAR -->
+<header class="h-16 bg-white border-b border-border-ui sticky top-0 z-20 px-6 flex items-center justify-between">
+<div class="flex items-center gap-4">
+<button aria-label="Menü" class="text-slate-500 hover:text-primary transition-colors" type="button">
+<span class="material-symbols-outlined text-[22px]">menu</span>
+</button>
+<div class="relative w-80">
+<span class="material-symbols-outlined absolute left-3 top-2.5 text-slate-400 text-[18px]">search</span>
+<input class="w-full h-9 pl-9 pr-3 text-xs bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:border-primary focus:bg-white text-slate-800 transition-colors" placeholder="Depo, raf veya hücre ara... [Ctrl+K]" type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<span class="hidden md:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200" id="role-permission-badge">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-500" id="role-permission-dot"></span>
+<span id="role-permission-text">Yetki: Düzenleme Aktif (Yönetici)</span>
+</span>
+<button class="w-8 h-8 rounded-full hover:bg-slate-100 flex items-center justify-center text-slate-500 transition-colors" title="Tam Ekran">
+<span class="material-symbols-outlined text-[19px]">fullscreen</span>
+</button>
+<div class="relative">
+<button class="w-8 h-8 rounded-full hover:bg-slate-100 flex items-center justify-center text-slate-500 transition-colors" title="Bildirimler">
+<span class="material-symbols-outlined text-[19px]">notifications</span>
+<span class="absolute top-1 right-1 w-2 h-2 rounded-full bg-danger"></span>
+</button>
+</div>
+<div class="h-6 w-px bg-slate-200"></div>
+<!-- User Profile (Berk Gelenbe - Sistem Yöneticisi) -->
+<div class="flex items-center gap-2.5 cursor-pointer" id="role-switcher-trigger" title="Rol Değiştir (Demo)">
+<div class="w-8 h-8 rounded-full bg-primary text-white flex items-center justify-center text-xs font-bold shadow-sm">
+            BG
+          </div>
+<div class="flex flex-col text-left">
+<span class="text-xs font-bold text-slate-900 leading-none">Berk Gelenbe</span>
+<span class="text-[11px] text-slate-500 leading-tight mt-0.5" id="user-role-label">Sistem Yöneticisi</span>
+</div>
+<span class="material-symbols-outlined text-slate-400 text-[16px]">arrow_drop_down</span>
+</div>
+</div>
+</header>
+<!-- CONTENT BODY -->
+<main class="flex-1 p-6 space-y-5">
+<!-- BREADCRUMB & PAGE HEADER -->
+<div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+<div>
+<nav class="flex items-center gap-1.5 text-xs text-slate-400 mb-1">
+<a class="hover:text-primary transition-colors" href="#">Anasayfa</a>
+<span>/</span>
+<a class="hover:text-primary transition-colors" href="#">Depolar</a>
+<span>/</span>
+<span class="text-slate-800 font-bold">Depo Yerleşimi Yönetimi</span>
+</nav>
+<div class="flex items-center gap-3">
+<h1 class="text-xl font-extrabold text-slate-900 tracking-tight">Depo Yerleşimi Yönetimi</h1>
+<span class="px-2.5 py-0.5 rounded-md text-xs font-bold bg-primary-light text-primary border border-indigo-200">
+              18 × 12 Izgara (216 Hücre)
+            </span>
+</div>
+</div>
+<!-- Actions -->
+<div class="flex items-center gap-2">
+<button class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-bold text-slate-700 hover:bg-slate-50 transition-colors shadow-sm" type="button">
+<span class="material-symbols-outlined text-[16px]">visibility</span>
+<span>Önizle</span>
+</button>
+<button class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-bold text-slate-700 hover:bg-slate-50 transition-colors shadow-sm" id="cancel-changes-btn" type="button">
+<span class="material-symbols-outlined text-[16px]">close</span>
+<span>İptal</span>
+</button>
+<button class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-lg bg-primary hover:bg-primary-hover text-white text-xs font-bold shadow-sm shadow-indigo-200 transition-colors disabled:opacity-50 disabled:cursor-not-allowed" disabled="" id="save-layout-btn" title="Kaydetmek için önce yerleşimi doğrulayın" type="button">
+<span class="material-symbols-outlined text-[16px]">save</span>
+<span>Kaydet</span>
+</button>
+</div>
+</div>
+<!-- PROTOTYPE / NOTIFICATION BANNER (Hidden by default) -->
+<div class="hidden rounded-xl border px-4 py-2.5 text-xs font-semibold flex items-center justify-between gap-3" id="prototype-notice-banner">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]" id="prototype-notice-icon">info</span>
+<span id="prototype-notice-text"></span>
+</div>
+<button class="text-slate-500 hover:text-slate-800" id="prototype-notice-close" type="button">
+<span class="material-symbols-outlined text-[16px]">close</span>
+</button>
+</div>
+<!-- UPPER CONFIGURATION & TEMPLATE SELECTION CARD -->
+<div class="bg-white border border-border-ui rounded-xl shadow-sm p-4">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
+<!-- Warehouse Selector (Col 4) -->
+<div class="lg:col-span-4">
+<label class="block text-xs font-bold text-slate-600 mb-1">Aktif Depo Tesis Seçimi</label>
+<select class="w-full h-9 pl-3 pr-8 bg-slate-50 border border-slate-200 rounded-lg text-xs font-semibold text-slate-800 focus:outline-none focus:border-primary" id="warehouse-select">
+<option selected="" value="ADM-01">Merkez Depo (Kat 1)</option>
+<option value="ADM-02">Çerkezköy Bölge Aktarma Deposu (Blok A)</option>
+<option value="ADM-03">İzmir Ege Lojistik Deposu (Soğuk Depo)</option>
+</select>
+</div>
+<!-- Template Selector + Action Button (Col 5) -->
+<div class="lg:col-span-5">
+<label class="block text-xs font-bold text-slate-600 mb-1">Hazır Toplama Düzeni Şablonu</label>
+<div class="flex items-center gap-2">
+<select class="w-full h-9 pl-3 pr-8 bg-slate-50 border border-slate-200 rounded-lg text-xs font-semibold text-slate-800 focus:outline-none focus:border-primary" id="template-select">
+<option selected="" value="standard-u">Standart 3-Koridorlu U-Tipi</option>
+<option value="single-linear">Doğrusal Çift Hat Düzeni</option>
+<option value="blank">Boş Izgara (18×12)</option>
+</select>
+<button class="shrink-0 h-9 px-3 rounded-lg border border-primary text-primary hover:bg-primary hover:text-white text-xs font-bold transition-colors inline-flex items-center gap-1.5 disabled:opacity-50 disabled:cursor-not-allowed" id="apply-template-btn" type="button">
+<span class="material-symbols-outlined text-[16px]">library_add</span>
+<span>Şablondan Depo Oluştur</span>
+</button>
+</div>
+</div>
+<!-- Scale Indicators (Col 3) -->
+<div class="lg:col-span-3 flex lg:flex-col justify-between lg:justify-center items-end gap-1 border-t lg:border-t-0 lg:border-l border-slate-200 pt-2 lg:pt-0 lg:pl-4 text-right">
+<div class="text-xs text-slate-600">
+<span class="font-bold text-slate-900">Sütun A–R × Satır 1–12</span>
+<span class="text-slate-400"> (216 Hücre)</span>
+</div>
+<div class="text-[11px] text-slate-500 flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+<span>Ölçek: <strong>1 Hücre = 1 Birim Adım</strong></span>
+</div>
+</div>
+</div>
+</div>
+<!-- MAIN WORKSPACE ROW: TOOLBAR + 2D GRID WORKSPACE + DETAIL & VALIDATION PANEL -->
+<div class="grid grid-cols-1 xl:grid-cols-12 gap-5 items-start">
+<!-- LEFT & CENTER: TOOLBAR + 2D GRID (Col 9) -->
+<div class="xl:col-span-9 space-y-3">
+<!-- TOOLBAR -->
+<div class="bg-white border border-border-ui rounded-xl shadow-sm p-3 flex flex-wrap items-center justify-between gap-3">
+<div class="flex items-center gap-1.5 flex-wrap">
+<span class="text-xs font-bold text-slate-500 mr-1 flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">draw</span>
+<span>Araç:</span>
+</span>
+<!-- Corridor Tool -->
+<button class="tool-btn px-3 py-1.5 rounded-lg text-xs font-bold border border-slate-200 bg-slate-50 text-slate-700 hover:border-primary flex items-center gap-1.5 transition-all disabled:opacity-50 disabled:cursor-not-allowed" data-tool="corridor" type="button">
+<span class="w-3 h-3 rounded bg-white border border-slate-400 shadow-sm"></span>
+<span>Koridor (Yürünebilir)</span>
+</button>
+<!-- Shelf Tool -->
+<button class="tool-btn px-3 py-1.5 rounded-lg text-xs font-bold border-2 border-primary bg-primary text-white flex items-center gap-1.5 shadow-sm transition-all disabled:opacity-50 disabled:cursor-not-allowed" data-tool="shelf" type="button">
+<span class="w-3 h-3 rounded bg-slate-300 border border-slate-500"></span>
+<span>Raf (Geçilemez Engel)</span>
+</button>
+<!-- Start/End Depot Tool -->
+<button class="tool-btn px-3 py-1.5 rounded-lg text-xs font-bold border border-slate-200 bg-slate-50 text-slate-700 hover:border-primary flex items-center gap-1.5 transition-all disabled:opacity-50 disabled:cursor-not-allowed" data-tool="depot" title="Depo kapısı koridor üzerinde tek bir konumdur" type="button">
+<span class="w-3 h-3 rounded bg-blue-600"></span>
+<span id="toolbar-depot-label">Başlangıç / Bitiş (L2 Depo)</span>
+</button>
+<!-- Clear Tool -->
+<button class="tool-btn px-3 py-1.5 rounded-lg text-xs font-bold border border-slate-200 bg-slate-50 text-slate-700 hover:text-danger hover:border-red-300 flex items-center gap-1.5 transition-all disabled:opacity-50 disabled:cursor-not-allowed" data-tool="clear" type="button">
+<span class="material-symbols-outlined text-[15px] text-slate-500">backspace</span>
+<span>Sil / Temizle</span>
+</button>
+</div>
+<!-- Mode Indicator & Zoom Controls -->
+<div class="flex items-center gap-3">
+<span class="px-2.5 py-1 rounded-md bg-indigo-50 border border-indigo-200 text-primary font-bold text-xs flex items-center gap-1.5" id="active-tool-badge">
+<span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+<span>Aktif Araç: Raf (Geçilemez Engel)</span>
+</span>
+<div class="flex items-center border border-slate-200 rounded-lg bg-slate-50 p-0.5">
+<button class="w-6 h-6 rounded flex items-center justify-center text-slate-600 hover:bg-white transition-colors" id="zoom-out-btn" title="Uzaklaştır">
+<span class="material-symbols-outlined text-[16px]">remove</span>
+</button>
+<span class="px-2 text-[11px] font-bold text-slate-700" id="zoom-text">100%</span>
+<button class="w-6 h-6 rounded flex items-center justify-center text-slate-600 hover:bg-white transition-colors" id="zoom-in-btn" title="Yakınlaştır">
+<span class="material-symbols-outlined text-[16px]">add</span>
+</button>
+</div>
+<button class="p-1.5 rounded-lg text-slate-500 hover:text-slate-800 hover:bg-slate-100 transition-colors" id="reset-view-btn" title="Görünümü Sıfırla">
+<span class="material-symbols-outlined text-[18px]">restart_alt</span>
+</button>
+</div>
+</div>
+<!-- BOUNDED 2D WORKSPACE -->
+<div class="bg-white border border-border-ui rounded-xl shadow-sm p-4">
+<!-- Grid Title & Legend -->
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 mb-2 border-b border-slate-100">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[20px]">grid_4x4</span>
+<span class="font-bold text-sm text-slate-900">2D Ayrık Izgara Çizim Alanı</span>
+<span class="text-[11px] text-slate-400 font-semibold">(Hücrelere tıklayarak veya sürükleyerek boyayın)</span>
+</div>
+<!-- Legend Badges -->
+<div class="flex items-center gap-3 text-xs font-semibold flex-wrap">
+<div class="flex items-center gap-1.5">
+<div class="w-3.5 h-3.5 rounded bg-white border border-slate-300"></div>
+<span class="text-slate-600 text-[11px]">Geçilebilir Alan</span>
+</div>
+<div class="flex items-center gap-1.5">
+<div class="w-3.5 h-3.5 rounded bg-slate-300 border border-slate-400"></div>
+<span class="text-slate-600 text-[11px]" id="legend-shelf-label">Engel / Raf (45 Hücre)</span>
+</div>
+<div class="flex items-center gap-1.5">
+<div class="w-3.5 h-3.5 rounded bg-blue-600 border border-blue-700 text-white flex items-center justify-center text-[8px] font-black" id="legend-depot-badge">L2</div>
+<span class="text-slate-600 text-[11px]" id="legend-depot-label">Başlangıç / Bitiş (L2 Depo)</span>
+</div>
+<div class="flex items-center gap-1.5">
+<div class="w-3.5 h-3.5 rounded-full bg-cyan-600 text-white flex items-center justify-center text-[8px] font-bold">TP</div>
+<span class="text-slate-600 text-[11px]" id="legend-picking-label">Toplama Noktaları (TP-01, TP-02, TP-03)</span>
+</div>
+</div>
+</div>
+<!-- Scrollable Grid Container -->
+<div class="relative w-full max-h-[550px] overflow-auto border border-slate-200 rounded-lg bg-[#f8fafc] p-4 custom-scrollbar" id="grid-scroll-box">
+<div class="inline-block transition-transform duration-100 origin-top-left" id="grid-zoom-wrapper">
+<!-- TOP COLUMN LETTERS: A to R -->
+<div class="flex items-center pl-8 mb-1">
+<div class="grid grid-cols-18 gap-1" style="grid-template-columns: repeat(18, minmax(40px, 40px));">
+<div class="text-center text-[11px] font-extrabold text-slate-500">A</div>
+<div class="text-center text-[11px] font-extrabold text-slate-500">B</div>
+<div class="text-center text-[11px] font-extrabold text-slate-500">C</div>
+<div class="text-center text-[11px] font-extrabold text-slate-500">D</div>
+<div class="text-center text-[11px] font-extrabold text-slate-500">E</div>
+<div class="text-center text-[11px] font-extrabold text-slate-500">F</div>
+<div class="text-center text-[11px] font-extrabold text-slate-500">G</div>
+<div class="text-center text-[11px] font-extrabold text-slate-500">H</div>
+<div class="text-center text-[11px] font-extrabold text-slate-500">I</div>
+<div class="text-center text-[11px] font-extrabold text-slate-500">J</div>
+<div class="text-center text-[11px] font-extrabold text-slate-500">K</div>
+<div class="text-center text-[11px] font-extrabold text-slate-500">L</div>
+<div class="text-center text-[11px] font-extrabold text-slate-500">M</div>
+<div class="text-center text-[11px] font-extrabold text-slate-500">N</div>
+<div class="text-center text-[11px] font-extrabold text-slate-500">O</div>
+<div class="text-center text-[11px] font-extrabold text-slate-500">P</div>
+<div class="text-center text-[11px] font-extrabold text-slate-500">Q</div>
+<div class="text-center text-[11px] font-extrabold text-slate-500">R</div>
+</div>
+</div>
+<!-- MAIN MATRIX: ROW NUMBERS (1 to 12) + 18x12 GRID CELLS -->
+<div class="flex items-start">
+<!-- Row Numbers: 1 to 12 -->
+<div class="flex flex-col gap-1 pr-2 w-8 shrink-0">
+<div class="h-[40px] flex items-center justify-end text-[11px] font-extrabold text-slate-500">1</div>
+<div class="h-[40px] flex items-center justify-end text-[11px] font-extrabold text-slate-500">2</div>
+<div class="h-[40px] flex items-center justify-end text-[11px] font-extrabold text-slate-500">3</div>
+<div class="h-[40px] flex items-center justify-end text-[11px] font-extrabold text-slate-500">4</div>
+<div class="h-[40px] flex items-center justify-end text-[11px] font-extrabold text-slate-500">5</div>
+<div class="h-[40px] flex items-center justify-end text-[11px] font-extrabold text-slate-500">6</div>
+<div class="h-[40px] flex items-center justify-end text-[11px] font-extrabold text-slate-500">7</div>
+<div class="h-[40px] flex items-center justify-end text-[11px] font-extrabold text-slate-500">8</div>
+<div class="h-[40px] flex items-center justify-end text-[11px] font-extrabold text-slate-500">9</div>
+<div class="h-[40px] flex items-center justify-end text-[11px] font-extrabold text-slate-500">10</div>
+<div class="h-[40px] flex items-center justify-end text-[11px] font-extrabold text-slate-500">11</div>
+<div class="h-[40px] flex items-center justify-end text-[11px] font-extrabold text-slate-500">12</div>
+</div>
+<!-- Cells Grid -->
+<div class="grid gap-1 bg-slate-200/80 p-1.5 rounded-lg shadow-inner select-none" id="warehouse-grid-cells" style="grid-template-columns: repeat(18, minmax(40px, 40px)); grid-template-rows: repeat(12, minmax(40px, 40px));">
+<!-- Dynamic rendering via JavaScript -->
+</div>
+</div>
+</div>
+</div>
+<!-- Grid Status Subline -->
+<div class="mt-3 flex flex-wrap items-center justify-between text-xs text-slate-500 pt-2 border-t border-slate-100">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[16px]">touch_app</span>
+<span>Hücre detayını görmek için tıklayın; çizim yapmak için basılı tutup sürükleyin.</span>
+</div>
+<div class="flex items-center gap-4">
+<span>Konfigürasyon: <strong class="text-blue-700 font-bold" id="status-depot-label">1 Adet Başlangıç Kapısı (L2)</strong></span>
+<span>Toplama Noktaları: <strong class="text-cyan-700 font-bold" id="status-picking-label">3 Nokta Tanımlı</strong></span>
+</div>
+</div>
+</div>
+</div>
+<!-- RIGHT: SELECTED-CELL DETAIL PANEL + VALIDATION PANEL (Col 3) -->
+<div class="xl:col-span-3 space-y-4">
+<!-- SELECTED-CELL INFORMATION PANEL -->
+<div class="bg-white border border-border-ui rounded-xl shadow-sm p-4">
+<div class="flex items-center justify-between pb-2 mb-3 border-b border-slate-100">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-primary text-[18px]">info</span>
+<h3 class="text-xs font-bold text-slate-900 uppercase tracking-wide">Seçili Hücre Detayları</h3>
+</div>
+<span class="px-2.5 py-0.5 rounded-md text-xs font-extrabold bg-indigo-50 text-primary border border-indigo-200" id="detail-coord-badge">G8</span>
+</div>
+<div class="space-y-3 text-xs">
+<div class="p-2.5 rounded-lg bg-slate-50 border border-slate-200">
+<div class="text-[11px] text-slate-500 font-semibold">Hücre Tipi</div>
+<div class="font-bold text-slate-900 text-sm flex items-center gap-1.5 mt-0.5" id="detail-cell-type">
+<span class="w-2.5 h-2.5 rounded bg-white border border-slate-400 inline-block"></span>
+<span>Geçilebilir Koridor / Toplama Noktası</span>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-2">
+<div class="p-2.5 rounded-lg bg-slate-50 border border-slate-200">
+<div class="text-[10px] text-slate-500 font-semibold uppercase">Geçiş Maliyeti</div>
+<div class="font-bold text-slate-800 text-xs mt-0.5" id="detail-cell-cost">1 Adım (Ortogonal)</div>
+</div>
+<div class="p-2.5 rounded-lg bg-slate-50 border border-slate-200">
+<div class="text-[10px] text-slate-500 font-semibold uppercase">Engel Durumu</div>
+<div class="font-bold text-emerald-600 text-xs mt-0.5" id="detail-cell-obstacle">Açık (Geçilebilir)</div>
+</div>
+</div>
+<div class="p-2.5 rounded-lg bg-slate-50 border border-slate-200">
+<div class="text-[11px] text-slate-500 font-semibold">İlişkili Toplama Noktası</div>
+<div class="font-bold text-cyan-700 text-xs mt-0.5 flex items-center gap-1.5" id="detail-picking-info">
+<span class="w-4 h-4 rounded-full bg-cyan-600 text-white flex items-center justify-center text-[10px] font-bold">2</span>
+<span>TP-02 (SKU-1024: LED Far Ampul Seti - Raf G-08 Koridoru)</span>
+</div>
+</div>
+<div class="p-2.5 rounded-lg bg-slate-50 border border-slate-200">
+<div class="text-[11px] text-slate-500 font-semibold">Erişilebilirlik Kontrolü (4-Yön)</div>
+<div class="text-slate-700 text-[11px] mt-1 space-y-1" id="detail-adjacency-info">
+<p class="leading-relaxed">
+                    Yukarı: <span class="font-bold text-slate-900">G7</span> (Geçilebilir)<br/>
+                    Aşağı: <span class="font-bold text-slate-900">G9</span> (Geçilebilir)<br/>
+                    Sol: <span class="font-bold text-rose-600">F8 [Engel / Raf]</span><br/>
+                    Sağ: <span class="font-bold text-slate-900">H8 [Geçilebilir Koridor]</span>
+</p>
+<p class="text-[10px] text-slate-500 pt-1 border-t border-slate-200">
+                    Ortogonal 4 yönlü hareket (çapraz geçiş kapalı). 3 serbest yön mevcut.
+                  </p>
+</div>
+</div>
+<div class="pt-1">
+<button class="w-full py-2 rounded-lg border border-slate-300 hover:border-primary hover:text-primary text-xs font-bold text-slate-700 transition-colors bg-white shadow-sm disabled:opacity-50 disabled:cursor-not-allowed" id="toggle-type-from-panel" type="button">
+                  Hücre Durumunu Değiştir
+                </button>
+</div>
+</div>
+</div>
+<!-- WAREHOUSE VALIDATION PANEL (YERLEŞİM DOĞRULAMA) -->
+<div class="bg-white border border-border-ui rounded-xl shadow-sm p-4">
+<div class="flex items-center justify-between pb-2 mb-3 border-b border-slate-100">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-primary text-[20px]">fact_check</span>
+<h3 class="text-xs font-bold text-slate-900 uppercase tracking-wide">Yerleşim Doğrulama</h3>
+</div>
+<span class="px-2 py-0.5 rounded text-[11px] font-bold bg-amber-50 text-amber-700 border border-amber-200" id="validation-pill">Doğrulama Bekliyor</span>
+</div>
+<!-- Validation Status Box -->
+<div class="p-3 rounded-lg bg-slate-50 border border-slate-200 mb-3 text-xs" id="validation-alert">
+<div class="flex items-start gap-2">
+<span class="material-symbols-outlined text-slate-400 text-[18px] shrink-0 mt-0.5" id="val-alert-icon">info</span>
+<div>
+<div class="font-bold text-slate-800" id="val-alert-title">Henüz Doğrulanmadı</div>
+<p class="text-slate-600 text-[11px] mt-0.5" id="val-alert-desc">
+                    Yapılan değişikliklerin ve koridor bağlantılarının doğrulanması için butona tıklayın.
+                  </p>
+</div>
+</div>
+</div>
+<!-- Validation Criteria Checklist -->
+<div class="space-y-2 text-xs">
+<div class="flex items-center justify-between p-2 rounded-lg bg-slate-50 border border-slate-200">
+<span class="text-slate-600 font-medium text-[11px]">1. Başlangıç / Bitiş</span>
+<span class="font-bold text-[11px] flex items-center gap-1 text-slate-600" id="val-crit-1">
+<span class="material-symbols-outlined text-[14px]">horizontal_rule</span> L2 Tanımlı
+                </span>
+</div>
+<div class="flex items-center justify-between p-2 rounded-lg bg-slate-50 border border-slate-200">
+<span class="text-slate-600 font-medium text-[11px]">2. Toplama Noktaları</span>
+<span class="font-bold text-[11px] flex items-center gap-1 text-slate-600" id="val-crit-2">
+<span class="material-symbols-outlined text-[14px]">horizontal_rule</span> 3 Adet (TP-01, TP-02, TP-03)
+                </span>
+</div>
+<div class="flex items-center justify-between p-2 rounded-lg bg-slate-50 border border-slate-200">
+<span class="text-slate-600 font-medium text-[11px]">3. 4-Yönlü Koridor Erişilebilirliği</span>
+<span class="font-bold text-[11px] flex items-center gap-1 text-slate-600" id="val-crit-3">
+<span class="material-symbols-outlined text-[14px]">horizontal_rule</span> Kontrol Edilecek
+                </span>
+</div>
+</div>
+<!-- Action Button -->
+<button class="w-full mt-3 py-2 rounded-lg bg-primary hover:bg-primary-hover text-white text-xs font-bold shadow-sm shadow-indigo-200 transition-colors flex items-center justify-center gap-1.5" id="run-validation-btn" type="button">
+<span class="material-symbols-outlined text-[16px]">rule</span>
+<span>Yerleşimi Doğrula</span>
+</button>
+<!-- Collapsible Warnings Panel -->
+<details class="mt-3 text-xs border border-slate-200 rounded-lg bg-slate-50 p-2.5 group">
+<summary class="font-bold text-slate-700 cursor-pointer flex items-center justify-between list-none">
+<span class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[15px] text-slate-500">warning</span>
+<span>Hata ve Uyarılar</span>
+</span>
+<span class="text-[10px] text-slate-400 font-normal" id="val-summary-count">0 Hata, 0 Uyarı</span>
+</summary>
+<div class="mt-2 pt-2 border-t border-slate-200 text-[11px] text-slate-600 space-y-1" id="val-summary-details">
+<p class="text-slate-500">Çalıştırmak için "Yerleşimi Doğrula" butonuna tıklayın.</p>
+</div>
+</details>
+</div>
+</div>
+</div>
+<!-- BOTTOM STATS CARDS -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+<!-- Card 1: Total Cells -->
+<div class="bg-white border border-border-ui rounded-xl shadow-sm p-4 flex items-center gap-3">
+<div class="w-11 h-11 rounded-lg bg-indigo-50 text-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-[24px]">grid_4x4</span>
+</div>
+<div>
+<div class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Toplam Hücre</div>
+<div class="text-lg font-extrabold text-slate-900" id="stat-total-cells">216 Hücre <span class="text-xs font-normal text-slate-400">(18 × 12 Matris)</span></div>
+</div>
+</div>
+<!-- Card 2: Shelves / Blocked Cells -->
+<div class="bg-white border border-border-ui rounded-xl shadow-sm p-4 flex items-center gap-3">
+<div class="w-11 h-11 rounded-lg bg-slate-100 text-slate-700 flex items-center justify-center">
+<span class="material-symbols-outlined text-[24px]">shelves</span>
+</div>
+<div>
+<div class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Raf / Engel Hücresi</div>
+<div class="text-lg font-extrabold text-slate-900" id="stat-shelf-cells">45 Hücre <span class="text-xs font-normal text-slate-500">(%20.8)</span></div>
+</div>
+</div>
+<!-- Card 3: Walkable Corridor -->
+<div class="bg-white border border-border-ui rounded-xl shadow-sm p-4 flex items-center gap-3">
+<div class="w-11 h-11 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center">
+<span class="material-symbols-outlined text-[24px]">directions_walk</span>
+</div>
+<div>
+<div class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Yürünebilir Koridor</div>
+<div class="text-lg font-extrabold text-slate-900" id="stat-corridor-cells">171 Hücre <span class="text-xs font-normal text-emerald-600 font-semibold">(%79.2)</span></div>
+</div>
+</div>
+<!-- Card 4: Defined Picking Points -->
+<div class="bg-white border border-border-ui rounded-xl shadow-sm p-4 flex items-center gap-3">
+<div class="w-11 h-11 rounded-lg bg-cyan-50 text-cyan-700 flex items-center justify-center">
+<span class="material-symbols-outlined text-[24px]">location_on</span>
+</div>
+<div>
+<div class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Tanımlı Toplama Noktası</div>
+<div class="text-lg font-extrabold text-slate-900" id="stat-picking-cells">3 Nokta <span class="text-xs font-semibold text-cyan-600">TP-01, TP-02, TP-03</span></div>
+</div>
+</div>
+</div>
+</main>
+<!-- FOOTER -->
+<footer class="h-14 bg-white border-t border-border-ui px-6 flex items-center justify-between text-xs text-slate-500">
+<div>
+<span>© 2026 RouteOpt</span>
+</div>
+<div>
+<span><a class="text-primary hover:underline font-bold" href="https://www.linkedin.com/in/barbarosberk34" rel="noopener noreferrer" target="_blank">Barbaros Berk Gelenbe</a> tarafından tasarlandı.</span>
+</div>
+</footer>
+</div>
+</div>
+<!-- INTERACTIVE SCRIPT -->
+<script>
+  (function() {
+    const COLS = ['A','B','C','D','E','F','G','H','I','J','K','L','M','N','O','P','Q','R']; // 18 cols
+    const ROWS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]; // 12 rows
+
+    // Dashboard Picking Points: C5, G8, P10
+    const pickingPointsMap = {
+      'C5': { id: 'TP-01', num: 1, sku: 'SKU-8821: Hidrolik Sıvısı 4L', rack: 'Raf C-05 Koridoru' },
+      'G8': { id: 'TP-02', num: 2, sku: 'SKU-1024: LED Far Ampul Seti', rack: 'Raf G-08 Koridoru' },
+      'P10': { id: 'TP-03', num: 3, sku: 'SKU-3199: Hava Filtresi HEPA', rack: 'Raf P-10 Koridoru' }
+    };
+
+    // 5 RouteOpt Roles
+    const ROLES = [
+      { id: 'admin', label: 'Sistem Yöneticisi', canEdit: true },
+      { id: 'warehouse_mgr', label: 'Depo Yöneticisi', canEdit: true },
+      { id: 'planner', label: 'Rota Planlayıcı', canEdit: true },
+      { id: 'operator', label: 'Saha Operatörü', canEdit: false },
+      { id: 'viewer', label: 'Gözlemci (Salt Okunur)', canEdit: false }
+    ];
+    let currentRoleIndex = 0;
+
+    function isReadOnlyMode() {
+      return !ROLES[currentRoleIndex].canEdit;
+    }
+
+    // 5 Shelf Blocks (9 cells each = 45 total blocked cells):
+    // Block 1: D3–F5, Block 2: H3–J5, Block 3: N3–P5, Block 4: D8–F10, Block 5: J8–L10
+    function isDefaultShelf(col, row) {
+      if (['D','E','F'].includes(col) && [3,4,5].includes(row)) return true;
+      if (['H','I','J'].includes(col) && [3,4,5].includes(row)) return true;
+      if (['N','O','P'].includes(col) && [3,4,5].includes(row)) return true;
+      if (['D','E','F'].includes(col) && [8,9,10].includes(row)) return true;
+      if (['J','K','L'].includes(col) && [8,9,10].includes(row)) return true;
+      return false;
+    }
+
+    let currentTool = 'shelf';
+    let isMouseDown = false;
+    let selectedCellKey = 'G8';
+    let zoomLevel = 1.0;
+    let hasUnsavedChanges = false;
+    let isLayoutValidated = false;
+    let currentDepotKey = 'L2';
+
+    // Grid state object: col + row -> { col, row, type: 'corridor'|'shelf'|'depot', picking: {...} }
+    const gridState = {};
+    let lastSavedSnapshot = null;
+
+    function cloneGridState() {
+      const snap = {};
+      Object.keys(gridState).forEach(k => {
+        snap[k] = {
+          col: gridState[k].col,
+          row: gridState[k].row,
+          type: gridState[k].type,
+          picking: gridState[k].picking
+        };
+      });
+      return snap;
+    }
+
+    function restoreSnapshot(snap) {
+      if (!snap) return;
+      Object.keys(snap).forEach(k => {
+        gridState[k] = {
+          col: snap[k].col,
+          row: snap[k].row,
+          type: snap[k].type,
+          picking: snap[k].picking
+        };
+        if (gridState[k].type === 'depot') {
+          currentDepotKey = k;
+        }
+      });
+    }
+
+    function initStandardLayout() {
+      COLS.forEach(col => {
+        ROWS.forEach(row => {
+          const key = col + row;
+          let type = 'corridor';
+
+          if (key === 'L2') {
+            type = 'depot';
+          } else if (isDefaultShelf(col, row)) {
+            type = 'shelf';
+          }
+
+          gridState[key] = {
+            col: col,
+            row: row,
+            type: type,
+            picking: pickingPointsMap[key] || null
+          };
+        });
+      });
+      currentDepotKey = 'L2';
+    }
+
+    function showNotice(message, variant = 'info') {
+      const banner = document.getElementById('prototype-notice-banner');
+      const icon = document.getElementById('prototype-notice-icon');
+      const text = document.getElementById('prototype-notice-text');
+      if (!banner || !icon || !text) return;
+
+      banner.classList.remove('hidden', 'bg-amber-50', 'border-amber-200', 'text-amber-800', 'bg-rose-50', 'border-rose-200', 'text-rose-800', 'bg-indigo-50', 'border-indigo-200', 'text-indigo-800');
+      if (variant === 'warning') {
+        banner.classList.add('bg-amber-50', 'border-amber-200', 'text-amber-800');
+        icon.textContent = 'warning';
+      } else if (variant === 'error') {
+        banner.classList.add('bg-rose-50', 'border-rose-200', 'text-rose-800');
+        icon.textContent = 'error';
+      } else {
+        banner.classList.add('bg-indigo-50', 'border-indigo-200', 'text-indigo-800');
+        icon.textContent = 'info';
+      }
+      text.textContent = message;
+    }
+
+    const noticeCloseBtn = document.getElementById('prototype-notice-close');
+    if (noticeCloseBtn) {
+      noticeCloseBtn.addEventListener('click', () => {
+        const banner = document.getElementById('prototype-notice-banner');
+        if (banner) banner.classList.add('hidden');
+      });
+    }
+
+    function getPickingIdsList() {
+      return Object.keys(pickingPointsMap)
+        .map(k => pickingPointsMap[k].id)
+        .sort();
+    }
+
+    function updateDynamicLabels() {
+      const depotKey = Object.keys(gridState).find(k => gridState[k].type === 'depot') || currentDepotKey;
+      currentDepotKey = depotKey;
+
+      const toolbarDepotLabel = document.getElementById('toolbar-depot-label');
+      const legendDepotBadge = document.getElementById('legend-depot-badge');
+      const legendDepotLabel = document.getElementById('legend-depot-label');
+      const statusDepotLabel = document.getElementById('status-depot-label');
+
+      if (toolbarDepotLabel) toolbarDepotLabel.textContent = `Başlangıç / Bitiş (${depotKey} Depo)`;
+      if (legendDepotBadge) legendDepotBadge.textContent = depotKey;
+      if (legendDepotLabel) legendDepotLabel.textContent = `Başlangıç / Bitiş (${depotKey} Depo)`;
+      if (statusDepotLabel) statusDepotLabel.textContent = `1 Adet Başlangıç Kapısı (${depotKey})`;
+
+      const pickingIds = getPickingIdsList();
+      const pickingCount = pickingIds.length;
+      const pickingIdsText = pickingIds.join(', ');
+
+      const legendPickingLabel = document.getElementById('legend-picking-label');
+      const statusPickingLabel = document.getElementById('status-picking-label');
+      if (legendPickingLabel) legendPickingLabel.textContent = `Toplama Noktaları (${pickingIdsText})`;
+      if (statusPickingLabel) statusPickingLabel.textContent = `${pickingCount} Nokta Tanımlı`;
+
+      const toolBadge = document.getElementById('active-tool-badge');
+      if (toolBadge && currentTool === 'depot') {
+        toolBadge.innerHTML = `<span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span><span>Aktif Araç: Başlangıç/Bitiş (${depotKey} Depo)</span>`;
+      }
+    }
+
+    function updateSaveButtonState() {
+      const saveBtn = document.getElementById('save-layout-btn');
+      if (!saveBtn) return;
+      if (isReadOnlyMode() || !isLayoutValidated) {
+        saveBtn.disabled = true;
+        saveBtn.title = isReadOnlyMode()
+          ? 'Salt okunur rolde kaydetme devre dışıdır'
+          : 'Kaydetmek için önce yerleşimi doğrulayın';
+      } else {
+        saveBtn.disabled = false;
+        saveBtn.title = 'Doğrulanmış yerleşimi prototip oturumuna kaydet';
+      }
+    }
+
+    function resetValidationState() {
+      isLayoutValidated = false;
+      updateSaveButtonState();
+
+      const valPill = document.getElementById('validation-pill');
+      const valAlert = document.getElementById('validation-alert');
+      const valAlertTitle = document.getElementById('val-alert-title');
+      const valAlertDesc = document.getElementById('val-alert-desc');
+      const valAlertIcon = document.getElementById('val-alert-icon');
+      const valCrit1 = document.getElementById('val-crit-1');
+      const valCrit2 = document.getElementById('val-crit-2');
+      const valCrit3 = document.getElementById('val-crit-3');
+      const valSumCount = document.getElementById('val-summary-count');
+      const valSumDetails = document.getElementById('val-summary-details');
+
+      const pickingIds = getPickingIdsList();
+
+      if (valPill) {
+        valPill.className = 'px-2 py-0.5 rounded text-[11px] font-bold bg-amber-50 text-amber-700 border border-amber-200';
+        valPill.textContent = 'Doğrulama Bekliyor';
+      }
+      if (valAlert) valAlert.className = 'p-3 rounded-lg bg-slate-50 border border-slate-200 mb-3 text-xs';
+      if (valAlertIcon) {
+        valAlertIcon.className = 'material-symbols-outlined text-slate-400 text-[18px] shrink-0 mt-0.5';
+        valAlertIcon.textContent = 'info';
+      }
+      if (valAlertTitle) {
+        valAlertTitle.className = 'font-bold text-slate-800';
+        valAlertTitle.textContent = 'Henüz Doğrulanmadı';
+      }
+      if (valAlertDesc) {
+        valAlertDesc.className = 'text-slate-600 text-[11px] mt-0.5';
+        valAlertDesc.textContent = 'Yapılan değişikliklerin ve koridor bağlantılarının doğrulanması için butona tıklayın.';
+      }
+      if (valCrit1) {
+        valCrit1.className = 'font-bold text-[11px] flex items-center gap-1 text-slate-600';
+        valCrit1.innerHTML = `<span class="material-symbols-outlined text-[14px]">horizontal_rule</span> ${currentDepotKey} Tanımlı`;
+      }
+      if (valCrit2) {
+        valCrit2.className = 'font-bold text-[11px] flex items-center gap-1 text-slate-600';
+        valCrit2.innerHTML = `<span class="material-symbols-outlined text-[14px]">horizontal_rule</span> ${pickingIds.length} Adet (${pickingIds.join(', ')})`;
+      }
+      if (valCrit3) {
+        valCrit3.className = 'font-bold text-[11px] flex items-center gap-1 text-slate-600';
+        valCrit3.innerHTML = `<span class="material-symbols-outlined text-[14px]">horizontal_rule</span> Kontrol Edilecek`;
+      }
+      if (valSumCount) valSumCount.textContent = '0 Hata, 0 Uyarı';
+      if (valSumDetails) valSumDetails.innerHTML = `<p class="text-slate-500">Çalıştırmak için "Yerleşimi Doğrula" butonuna tıklayın.</p>`;
+    }
+
+    const gridContainer = document.getElementById('warehouse-grid-cells');
+
+    function renderGrid() {
+      gridContainer.innerHTML = '';
+
+      ROWS.forEach(row => {
+        COLS.forEach(col => {
+          const key = col + row;
+          const data = gridState[key];
+
+          const cellEl = document.createElement('div');
+          cellEl.className = 'grid-cell rounded-[4px] flex items-center justify-center cursor-pointer relative font-sans select-none';
+          cellEl.setAttribute('data-key', key);
+
+          if (key === selectedCellKey) {
+            cellEl.classList.add('selected');
+          }
+
+          if (data.type === 'shelf') {
+            cellEl.className += ' bg-slate-300 border border-slate-400 text-slate-700 shadow-inner';
+            cellEl.innerHTML = `<span class="text-[9px] font-black tracking-tight text-slate-600">RAF</span>`;
+            cellEl.title = `${key}: Raf (Geçilemez Engel)`;
+          } else if (data.type === 'depot') {
+            cellEl.className += ' bg-blue-600 border border-blue-700 text-white shadow-sm font-bold';
+            cellEl.innerHTML = `<span class="text-[9px] font-black">${key}</span>`;
+            cellEl.title = `Başlangıç / Bitiş (${key} Depo)`;
+          } else {
+            cellEl.className += ' bg-white border border-slate-200 hover:bg-indigo-50/50';
+            if (data.picking) {
+              cellEl.innerHTML = `<div class="w-6 h-6 rounded-full bg-cyan-600 text-white flex items-center justify-center text-[9px] font-black shadow">${data.picking.num}</div>`;
+              cellEl.title = `Toplama Noktası ${data.picking.id} (${key}): ${data.picking.sku}`;
+            } else {
+              cellEl.innerHTML = `<span class="text-[7.5px] text-slate-300 font-bold select-none">${key}</span>`;
+            }
+          }
+
+          cellEl.addEventListener('mousedown', () => {
+            isMouseDown = true;
+            selectCell(key);
+            if (!isReadOnlyMode()) {
+              applyTool(key);
+            }
+          });
+
+          cellEl.addEventListener('mouseenter', () => {
+            if (isMouseDown && !isReadOnlyMode()) {
+              applyTool(key);
+            }
+          });
+
+          gridContainer.appendChild(cellEl);
+        });
+      });
+
+      updateDynamicLabels();
+      updateStats();
+    }
+
+    function applyTool(key) {
+      if (isReadOnlyMode()) return;
+      const cellData = gridState[key];
+      if (!cellData) return;
+
+      if (currentTool === 'shelf') {
+        if (cellData.picking || cellData.type === 'depot') return;
+        if (cellData.type === 'shelf') return;
+        cellData.type = 'shelf';
+      } else if (currentTool === 'corridor') {
+        if (cellData.type === 'depot') return;
+        if (cellData.type === 'corridor') return;
+        cellData.type = 'corridor';
+      } else if (currentTool === 'depot') {
+        if (cellData.picking) {
+          showNotice(`Toplama noktası (${cellData.picking.id}) bulunan ${key} hücresine depo kapısı yerleştirilemez.`, 'warning');
+          return;
+        }
+        if (cellData.type === 'depot') return;
+        Object.keys(gridState).forEach(k => {
+          if (gridState[k].type === 'depot') {
+            gridState[k].type = 'corridor';
+          }
+        });
+        cellData.type = 'depot';
+        currentDepotKey = key;
+      } else if (currentTool === 'clear') {
+        if (cellData.type === 'depot') return;
+        if (cellData.type === 'corridor') return;
+        cellData.type = 'corridor';
+      }
+
+      hasUnsavedChanges = true;
+      resetValidationState();
+      renderGrid();
+      updateDetailPanel(key);
+    }
+
+    function selectCell(key) {
+      selectedCellKey = key;
+      document.querySelectorAll('.grid-cell').forEach(el => {
+        if (el.getAttribute('data-key') === key) {
+          el.classList.add('selected');
+        } else {
+          el.classList.remove('selected');
+        }
+      });
+      updateDetailPanel(key);
+    }
+
+    function updateDetailPanel(key) {
+      const data = gridState[key];
+      if (!data) return;
+
+      const badge = document.getElementById('detail-coord-badge');
+      const typeEl = document.getElementById('detail-cell-type');
+      const costEl = document.getElementById('detail-cell-cost');
+      const obsEl = document.getElementById('detail-cell-obstacle');
+      const pickEl = document.getElementById('detail-picking-info');
+      const adjEl = document.getElementById('detail-adjacency-info');
+
+      if (badge) badge.textContent = `${key} (Sütun ${data.col}, Satır ${data.row})`;
+
+      const colIdx = COLS.indexOf(data.col);
+      const rowIdx = ROWS.indexOf(data.row);
+
+      const upKey = rowIdx > 0 ? data.col + ROWS[rowIdx - 1] : null;
+      const downKey = rowIdx < ROWS.length - 1 ? data.col + ROWS[rowIdx + 1] : null;
+      const leftKey = colIdx > 0 ? COLS[colIdx - 1] + data.row : null;
+      const rightKey = colIdx < COLS.length - 1 ? COLS[colIdx + 1] + data.row : null;
+
+      function getDesc(nKey) {
+        if (!nKey) return '<span class="text-slate-400 font-semibold">Duvar / Sınır Dışı</span>';
+        const st = gridState[nKey];
+        if (st.type === 'shelf') return `<span class="font-bold text-rose-600">${nKey} [Engel / Raf]</span>`;
+        if (st.type === 'depot') return `<span class="font-bold text-blue-600">${nKey} [${nKey} Depo Kapısı]</span>`;
+        return `<span class="font-bold text-slate-800">${nKey} (Geçilebilir Koridor)</span>`;
+      }
+
+      let walkableCount = 0;
+      [upKey, downKey, leftKey, rightKey].forEach(nk => {
+        if (nk && gridState[nk] && gridState[nk].type !== 'shelf') walkableCount++;
+      });
+
+      if (data.type === 'shelf') {
+        typeEl.innerHTML = `<span class="w-2.5 h-2.5 rounded bg-slate-400 inline-block"></span><span>Raf (Geçilemez Engel)</span>`;
+        costEl.textContent = 'Geçiş Yok (Bloke)';
+        costEl.className = 'font-bold text-rose-600 text-xs mt-0.5';
+        obsEl.textContent = 'Engel (Bloke)';
+        obsEl.className = 'font-bold text-rose-600 text-xs mt-0.5';
+        adjEl.innerHTML = `<p class="leading-relaxed">Bu hücre raf engelidir. Taşıyıcı ve personeller doğrudan içine giremez.</p>`;
+      } else if (data.type === 'depot') {
+        typeEl.innerHTML = `<span class="w-2.5 h-2.5 rounded bg-blue-600 inline-block"></span><span>Başlangıç / Bitiş (${key} Depo)</span>`;
+        costEl.textContent = '0 Adım (Başlangıç)';
+        costEl.className = 'font-bold text-blue-600 text-xs mt-0.5';
+        obsEl.textContent = 'Açık (Giriş/Çıkış)';
+        obsEl.className = 'font-bold text-emerald-600 text-xs mt-0.5';
+        adjEl.innerHTML = `
+          <p class="leading-relaxed">
+            Yukarı: ${getDesc(upKey)}<br/>
+            Aşağı: ${getDesc(downKey)}<br/>
+            Sol: ${getDesc(leftKey)}<br/>
+            Sağ: ${getDesc(rightKey)}
+          </p>
+          <p class="text-[10px] text-slate-500 pt-1 border-t border-slate-200">
+            Tüm rota hesaplamaları ${key} kapısından başlar ve burada sonlanır. (${walkableCount} serbest yön)
+          </p>
+        `;
+      } else {
+        typeEl.innerHTML = `<span class="w-2.5 h-2.5 rounded bg-white border border-slate-400 inline-block"></span><span>Geçilebilir Koridor</span>`;
+        costEl.textContent = '1 Adım (Ortogonal)';
+        costEl.className = 'font-bold text-slate-800 text-xs mt-0.5';
+        obsEl.textContent = 'Açık (Geçilebilir)';
+        obsEl.className = 'font-bold text-emerald-600 text-xs mt-0.5';
+        adjEl.innerHTML = `
+          <p class="leading-relaxed">
+            Yukarı: ${getDesc(upKey)}<br/>
+            Aşağı: ${getDesc(downKey)}<br/>
+            Sol: ${getDesc(leftKey)}<br/>
+            Sağ: ${getDesc(rightKey)}
+          </p>
+          <p class="text-[10px] text-slate-500 pt-1 border-t border-slate-200">
+            Ortogonal 4 yönlü hareket (çapraz geçiş kapalı). ${walkableCount} serbest yön mevcut.
+          </p>
+        `;
+      }
+
+      if (data.picking) {
+        pickEl.innerHTML = `<span class="w-4 h-4 rounded-full bg-cyan-600 text-white flex items-center justify-center text-[10px] font-bold">${data.picking.num}</span><span>${data.picking.id} (${data.picking.sku} - ${data.picking.rack})</span>`;
+      } else {
+        pickEl.innerHTML = `<span class="text-slate-400 font-semibold">Bu hücreye atanan toplama siparişi yok</span>`;
+      }
+    }
+
+    function updateStats() {
+      let shelfCount = 0;
+      let corridorCount = 0;
+      let pickingCount = 0;
+      const total = COLS.length * ROWS.length;
+
+      Object.keys(gridState).forEach(k => {
+        const item = gridState[k];
+        if (item.type === 'shelf') shelfCount++;
+        else corridorCount++;
+        if (item.picking) pickingCount++;
+      });
+
+      const shelfPct = ((shelfCount / total) * 100).toFixed(1);
+      const corridorPct = ((corridorCount / total) * 100).toFixed(1);
+      const pickingIdsText = getPickingIdsList().join(', ');
+
+      const elShelf = document.getElementById('stat-shelf-cells');
+      const elCorridor = document.getElementById('stat-corridor-cells');
+      const elPicking = document.getElementById('stat-picking-cells');
+      const legendShelf = document.getElementById('legend-shelf-label');
+
+      if (elShelf) elShelf.innerHTML = `${shelfCount} Hücre <span class="text-xs font-normal text-slate-500">(%${shelfPct})</span>`;
+      if (elCorridor) elCorridor.innerHTML = `${corridorCount} Hücre <span class="text-xs font-normal text-emerald-600 font-semibold">(%${corridorPct})</span>`;
+      if (elPicking) elPicking.innerHTML = `${pickingCount} Nokta <span class="text-xs font-semibold text-cyan-600">${pickingIdsText}</span>`;
+      if (legendShelf) legendShelf.textContent = `Engel / Raf (${shelfCount} Hücre)`;
+    }
+
+    window.addEventListener('mouseup', () => {
+      isMouseDown = false;
+    });
+
+    // Tool switching
+    const toolBtns = document.querySelectorAll('.tool-btn');
+    const toolBadge = document.getElementById('active-tool-badge');
+
+    function getToolLabel(tool) {
+      if (tool === 'shelf') return 'Aktif Araç: Raf (Geçilemez Engel)';
+      if (tool === 'corridor') return 'Aktif Araç: Koridor (Yürünebilir)';
+      if (tool === 'depot') return `Aktif Araç: Başlangıç/Bitiş (${currentDepotKey} Depo)`;
+      return 'Aktif Araç: Hücre Temizle';
+    }
+
+    toolBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        if (isReadOnlyMode()) return;
+        toolBtns.forEach(b => {
+          b.className = 'tool-btn px-3 py-1.5 rounded-lg text-xs font-bold border border-slate-200 bg-slate-50 text-slate-700 hover:border-primary flex items-center gap-1.5 transition-all disabled:opacity-50 disabled:cursor-not-allowed';
+        });
+
+        btn.className = 'tool-btn px-3 py-1.5 rounded-lg text-xs font-bold border-2 border-primary bg-primary text-white flex items-center gap-1.5 shadow-sm transition-all disabled:opacity-50 disabled:cursor-not-allowed';
+        currentTool = btn.getAttribute('data-tool');
+
+        if (toolBadge) {
+          toolBadge.innerHTML = `<span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span><span>${getToolLabel(currentTool)}</span>`;
+        }
+      });
+    });
+
+    // Panel action to toggle type
+    const togglePanelBtn = document.getElementById('toggle-type-from-panel');
+    if (togglePanelBtn) {
+      togglePanelBtn.addEventListener('click', () => {
+        if (isReadOnlyMode() || !selectedCellKey) return;
+        const cur = gridState[selectedCellKey];
+        if (cur.type === 'depot') return;
+        if (cur.type === 'shelf') {
+          cur.type = 'corridor';
+        } else if (cur.type === 'corridor') {
+          if (cur.picking) {
+            showNotice(`Toplama noktası (${cur.picking.id}) bulunan ${selectedCellKey} hücresi raf engeline dönüştürülemez.`, 'warning');
+            return;
+          }
+          cur.type = 'shelf';
+        }
+        hasUnsavedChanges = true;
+        resetValidationState();
+        renderGrid();
+        updateDetailPanel(selectedCellKey);
+      });
+    }
+
+    // Zoom buttons
+    const zoomInBtn = document.getElementById('zoom-in-btn');
+    const zoomOutBtn = document.getElementById('zoom-out-btn');
+    const zoomResetBtn = document.getElementById('reset-view-btn');
+    const zoomText = document.getElementById('zoom-text');
+    const zoomWrapper = document.getElementById('grid-zoom-wrapper');
+
+    function applyZoom() {
+      if (zoomWrapper) zoomWrapper.style.transform = `scale(${zoomLevel})`;
+      if (zoomText) zoomText.textContent = `${Math.round(zoomLevel * 100)}%`;
+    }
+
+    if (zoomInBtn) {
+      zoomInBtn.addEventListener('click', () => {
+        if (zoomLevel < 1.4) {
+          zoomLevel += 0.1;
+          applyZoom();
+        }
+      });
+    }
+
+    if (zoomOutBtn) {
+      zoomOutBtn.addEventListener('click', () => {
+        if (zoomLevel > 0.7) {
+          zoomLevel -= 0.1;
+          applyZoom();
+        }
+      });
+    }
+
+    if (zoomResetBtn) {
+      zoomResetBtn.addEventListener('click', () => {
+        zoomLevel = 1.0;
+        applyZoom();
+      });
+    }
+
+    // VALIDATION RUNNER
+    const valBtn = document.getElementById('run-validation-btn');
+    const valPill = document.getElementById('validation-pill');
+    const valAlert = document.getElementById('validation-alert');
+    const valAlertTitle = document.getElementById('val-alert-title');
+    const valAlertDesc = document.getElementById('val-alert-desc');
+    const valAlertIcon = document.getElementById('val-alert-icon');
+    const valCrit1 = document.getElementById('val-crit-1');
+    const valCrit2 = document.getElementById('val-crit-2');
+    const valCrit3 = document.getElementById('val-crit-3');
+    const valSumCount = document.getElementById('val-summary-count');
+    const valSumDetails = document.getElementById('val-summary-details');
+
+    if (valBtn) {
+      valBtn.addEventListener('click', () => {
+        valBtn.innerHTML = `<span class="material-symbols-outlined text-[16px] animate-spin">sync</span><span>Erişilebilirlik Kontrol Ediliyor...</span>`;
+        valBtn.disabled = true;
+
+        setTimeout(() => {
+          valBtn.disabled = false;
+          valBtn.innerHTML = `<span class="material-symbols-outlined text-[16px]">rule</span><span>Yerleşimi Doğrula</span>`;
+
+          const errors = [];
+          const warnings = [];
+
+          const depotKeys = Object.keys(gridState).filter(k => gridState[k].type === 'depot');
+          const depotKey = depotKeys[0] || null;
+          const hasSingleDepot = depotKeys.length === 1;
+
+          if (!hasSingleDepot) {
+            errors.push(depotKeys.length === 0
+              ? 'Başlangıç / Bitiş (Depo) hücresi tanımlı değil.'
+              : `Birden fazla depo hücresi tespit edildi (${depotKeys.join(', ')}).`);
+          }
+
+          const blockedPicking = [];
+          Object.keys(pickingPointsMap).forEach(pk => {
+            if (gridState[pk] && gridState[pk].type === 'shelf') {
+              blockedPicking.push(`${pickingPointsMap[pk].id} (${pk})`);
+            }
+          });
+          if (blockedPicking.length > 0) {
+            errors.push(`Raf engeli üzerinde kalan toplama noktaları: ${blockedPicking.join(', ')}.`);
+          }
+
+          const unreachablePicking = [];
+          if (depotKey) {
+            const visited = new Set([depotKey]);
+            const queue = [depotKey];
+
+            while (queue.length > 0) {
+              const current = queue.shift();
+              const col = current.match(/[A-Z]+/)[0];
+              const row = parseInt(current.match(/\d+/)[0], 10);
+              const cIdx = COLS.indexOf(col);
+              const rIdx = ROWS.indexOf(row);
+
+              const neighbors = [
+                rIdx > 0 ? col + ROWS[rIdx - 1] : null,
+                rIdx < ROWS.length - 1 ? col + ROWS[rIdx + 1] : null,
+                cIdx > 0 ? COLS[cIdx - 1] + row : null,
+                cIdx < COLS.length - 1 ? COLS[cIdx + 1] + row : null
+              ];
+
+              neighbors.forEach(nb => {
+                if (nb && gridState[nb] && gridState[nb].type !== 'shelf' && !visited.has(nb)) {
+                  visited.add(nb);
+                  queue.push(nb);
+                }
+              });
+            }
+
+            Object.keys(pickingPointsMap).forEach(pk => {
+              if (!visited.has(pk) && gridState[pk].type !== 'shelf') {
+                unreachablePicking.push(`${pickingPointsMap[pk].id} (${pk})`);
+              }
+            });
+          }
+
+          if (unreachablePicking.length > 0) {
+            errors.push(`${depotKey} kapısından erişilemeyen toplama noktaları: ${unreachablePicking.join(', ')}.`);
+          }
+
+          const pickingIds = getPickingIdsList();
+          const isValid = errors.length === 0;
+          isLayoutValidated = isValid;
+          updateSaveButtonState();
+
+          if (isValid) {
+            valPill.className = 'px-2 py-0.5 rounded text-[11px] font-bold bg-emerald-100 text-emerald-700';
+            valPill.textContent = 'Geçerli';
+
+            valAlert.className = 'p-3 rounded-lg bg-emerald-50 border border-emerald-200 mb-3 text-xs';
+            valAlertIcon.className = 'material-symbols-outlined text-emerald-600 text-[18px] shrink-0 mt-0.5';
+            valAlertIcon.textContent = 'check_circle';
+            valAlertTitle.className = 'font-bold text-emerald-800';
+            valAlertTitle.textContent = 'Yerleşim Başarıyla Doğrulandı';
+            valAlertDesc.className = 'text-emerald-700 text-[11px] mt-0.5';
+            valAlertDesc.textContent = `${depotKey} kapısından tüm toplama noktalarına (${pickingIds.join(', ')}) ortogonal erişim sağlandı.`;
+
+            valCrit1.className = 'font-bold text-[11px] flex items-center gap-1 text-emerald-600';
+            valCrit1.innerHTML = `<span class="material-symbols-outlined text-[14px]">check</span> Tam 1 Adet (${depotKey})`;
+
+            valCrit2.className = 'font-bold text-[11px] flex items-center gap-1 text-emerald-600';
+            valCrit2.innerHTML = `<span class="material-symbols-outlined text-[14px]">check</span> ${pickingIds.length} / ${pickingIds.length} Açık Koridorda`;
+
+            valCrit3.className = 'font-bold text-[11px] flex items-center gap-1 text-emerald-600';
+            valCrit3.innerHTML = `<span class="material-symbols-outlined text-[14px]">check</span> Tüm Toplama Noktalarına Erişim Sağlandı`;
+
+            valSumCount.textContent = `${errors.length} Hata, ${warnings.length} Uyarı`;
+            valSumDetails.innerHTML = `
+              <p class="text-emerald-700">✓ Başlangıç kapısı (${depotKey}) aktif ve geçilebilir.</p>
+              <p class="text-emerald-700">✓ ${pickingIds.join(', ')} toplama noktaları raf engeli içermiyor.</p>
+              <p class="text-emerald-700">✓ ${depotKey} kapısından tüm toplama noktalarına 4-yönlü BFS erişimi doğrulandı.</p>
+            `;
+          } else {
+            valPill.className = 'px-2 py-0.5 rounded text-[11px] font-bold bg-rose-100 text-rose-700';
+            valPill.textContent = 'Hata Var';
+
+            valAlert.className = 'p-3 rounded-lg bg-rose-50 border border-rose-200 mb-3 text-xs';
+            valAlertIcon.className = 'material-symbols-outlined text-rose-600 text-[18px] shrink-0 mt-0.5';
+            valAlertIcon.textContent = 'error';
+            valAlertTitle.className = 'font-bold text-rose-800';
+            valAlertTitle.textContent = 'Erişilebilirlik Problemi Tespit Edildi';
+            valAlertDesc.className = 'text-rose-700 text-[11px] mt-0.5';
+            valAlertDesc.textContent = errors[0];
+
+            valCrit1.className = `font-bold text-[11px] flex items-center gap-1 ${hasSingleDepot ? 'text-emerald-600' : 'text-rose-600'}`;
+            valCrit1.innerHTML = hasSingleDepot
+              ? `<span class="material-symbols-outlined text-[14px]">check</span> Tam 1 Adet (${depotKey})`
+              : `<span class="material-symbols-outlined text-[14px]">close</span> Eksik / Hatalı`;
+
+            valCrit2.className = `font-bold text-[11px] flex items-center gap-1 ${blockedPicking.length === 0 ? 'text-emerald-600' : 'text-rose-600'}`;
+            valCrit2.innerHTML = blockedPicking.length === 0
+              ? `<span class="material-symbols-outlined text-[14px]">check</span> ${pickingIds.length} / ${pickingIds.length} Açık Koridorda`
+              : `<span class="material-symbols-outlined text-[14px]">close</span> ${blockedPicking.length} Nokta Bloke`;
+
+            valCrit3.className = `font-bold text-[11px] flex items-center gap-1 ${unreachablePicking.length === 0 ? 'text-emerald-600' : 'text-rose-600'}`;
+            valCrit3.innerHTML = unreachablePicking.length === 0
+              ? `<span class="material-symbols-outlined text-[14px]">check</span> Erişilebilir`
+              : `<span class="material-symbols-outlined text-[14px]">close</span> ${unreachablePicking.length} Noktaya Erişilemiyor`;
+
+            valSumCount.textContent = `${errors.length} Hata, ${warnings.length} Uyarı`;
+            valSumDetails.innerHTML = errors.map(err => `<p class="text-rose-600">✕ ${err}</p>`).join('');
+          }
+        }, 400);
+      });
+    }
+
+    // Save Button (Prototype Mode - requires validation)
+    const saveBtn = document.getElementById('save-layout-btn');
+    if (saveBtn) {
+      saveBtn.addEventListener('click', () => {
+        if (isReadOnlyMode() || !isLayoutValidated) return;
+        lastSavedSnapshot = cloneGridState();
+        hasUnsavedChanges = false;
+        showNotice('Önizleme / Prototip Modu: Yerleşim doğrulandı (sunucu kaydı simüle edilmektedir).', 'info');
+      });
+    }
+
+    // Cancel Button (Restores last saved snapshot)
+    const cancelBtn = document.getElementById('cancel-changes-btn');
+    if (cancelBtn) {
+      cancelBtn.addEventListener('click', () => {
+        if (hasUnsavedChanges) {
+          const confirmed = window.confirm('Kaydedilmemiş değişiklikler var. Son kaydedilen yerleşime dönmek istediğinize emin misiniz?');
+          if (!confirmed) return;
+        }
+        restoreSnapshot(lastSavedSnapshot);
+        hasUnsavedChanges = false;
+        resetValidationState();
+        renderGrid();
+        selectCell(selectedCellKey || 'G8');
+      });
+    }
+
+    // Apply template button (Confirmation + Conflict check)
+    const applyTemplateBtn = document.getElementById('apply-template-btn');
+    const templateSelect = document.getElementById('template-select');
+    if (applyTemplateBtn && templateSelect) {
+      applyTemplateBtn.addEventListener('click', () => {
+        if (isReadOnlyMode()) return;
+        const val = templateSelect.value;
+
+        let warningMsg = 'Seçili şablon mevcut yerleşimin üzerine uygulanacaktır. Devam etmek istiyor musunuz?';
+        if (hasUnsavedChanges) {
+          warningMsg = 'Kaydedilmemiş değişiklikleriniz var ve seçili şablon bunların üzerine yazılacaktır. Devam etmek istiyor musunuz?';
+        }
+
+        // Check for picking point conflicts
+        const conflicts = [];
+        if (val === 'single-linear') {
+          for (let r = 4; r <= 9; r++) {
+            ['E','F','K','L'].forEach(c => {
+              const k = c + r;
+              if (pickingPointsMap[k]) conflicts.push(`${pickingPointsMap[k].id} (${k})`);
+            });
+          }
+        }
+        if (conflicts.length > 0) {
+          warningMsg += `\n\nUyarı: Şablon şu toplama noktalarıyla çakışıyor ve bu hücreler korunacaktır: ${conflicts.join(', ')}`;
+        }
+
+        if (!window.confirm(warningMsg)) return;
+
+        if (val === 'blank') {
+          COLS.forEach(c => {
+            ROWS.forEach(r => {
+              const k = c + r;
+              gridState[k].type = (k === 'L2') ? 'depot' : 'corridor';
+            });
+          });
+          currentDepotKey = 'L2';
+        } else if (val === 'single-linear') {
+          COLS.forEach(c => {
+            ROWS.forEach(r => {
+              const k = c + r;
+              gridState[k].type = (k === 'L2') ? 'depot' : 'corridor';
+            });
+          });
+          currentDepotKey = 'L2';
+          for (let r = 4; r <= 9; r++) {
+            ['E','F','K','L'].forEach(c => {
+              const k = c + r;
+              if (gridState[k].picking) return;
+              gridState[k].type = 'shelf';
+            });
+          }
+        } else {
+          initStandardLayout();
+        }
+
+        hasUnsavedChanges = true;
+        resetValidationState();
+        renderGrid();
+        selectCell('G8');
+      });
+    }
+
+    // Role switcher for testing read-only vs edit roles
+    function applyRoleUI() {
+      const role = ROLES[currentRoleIndex];
+      const badge = document.getElementById('role-permission-badge');
+      const dot = document.getElementById('role-permission-dot');
+      const text = document.getElementById('role-permission-text');
+      const userRoleLabel = document.getElementById('user-role-label');
+
+      if (userRoleLabel) userRoleLabel.textContent = role.label;
+
+      if (role.canEdit) {
+        if (badge) badge.className = 'hidden md:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200';
+        if (dot) dot.className = 'w-1.5 h-1.5 rounded-full bg-emerald-500';
+        if (text) text.textContent = `Yetki: Düzenleme Aktif (${role.label})`;
+      } else {
+        if (badge) badge.className = 'hidden md:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold bg-slate-100 text-slate-600 border border-slate-300';
+        if (dot) dot.className = 'w-1.5 h-1.5 rounded-full bg-slate-400';
+        if (text) text.textContent = `Yetki: Salt Okunur (${role.label})`;
+      }
+
+      const disabled = !role.canEdit;
+      toolBtns.forEach(b => { b.disabled = disabled; });
+      if (applyTemplateBtn) applyTemplateBtn.disabled = disabled;
+      if (togglePanelBtn) togglePanelBtn.disabled = disabled;
+      updateSaveButtonState();
+    }
+
+    const roleSwitcherTrigger = document.getElementById('role-switcher-trigger');
+    if (roleSwitcherTrigger) {
+      roleSwitcherTrigger.addEventListener('click', () => {
+        currentRoleIndex = (currentRoleIndex + 1) % ROLES.length;
+        applyRoleUI();
+      });
+    }
+
+    // Initialize
+    initStandardLayout();
+    lastSavedSnapshot = cloneGridState();
+    resetValidationState();
+    applyRoleUI();
+    renderGrid();
+    selectCell('G8');
+  })();
+</script>
+</body></html>

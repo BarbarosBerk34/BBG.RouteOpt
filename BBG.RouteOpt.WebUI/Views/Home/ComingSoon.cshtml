@@ -1,0 +1,44 @@
+@{
+    var pageTitle = ViewBag.PageTitle as string ?? "Geliştirme Aşamasında";
+    var moduleTitle = ViewBag.ModuleTitle as string ?? "RouteOpt Modülü";
+    ViewData["Title"] = pageTitle;
+}
+
+<section class="section">
+    <div class="section-header">
+        <h1>@pageTitle</h1>
+        <div class="section-header-breadcrumb">
+            <div class="breadcrumb-item"><a asp-controller="Home" asp-action="Index">Dashboard</a></div>
+            <div class="breadcrumb-item">@moduleTitle</div>
+            <div class="breadcrumb-item active">@pageTitle</div>
+        </div>
+    </div>
+
+    <div class="section-body">
+        <div class="row justify-content-center">
+            <div class="col-12 col-md-10 col-lg-8">
+                <div class="card card-primary">
+                    <div class="card-body text-center py-5">
+                        <div class="empty-state">
+                            <div class="empty-state-icon bg-light text-primary mb-4" style="width: 80px; height: 80px; line-height: 80px; border-radius: 50%; margin: 0 auto; display: flex; align-items: center; justify-content: center;">
+                                <i data-feather="clock" style="width: 36px; height: 36px;"></i>
+                            </div>
+                            <h2 class="font-weight-bold mb-2">@pageTitle</h2>
+                            <h6 class="text-primary mb-3">@moduleTitle</h6>
+                            <p class="lead text-muted mb-4" style="font-size: 1.05rem; max-width: 550px; margin: 0 auto;">
+                                Bu ekran ve ilgili iş kuralları geliştirme aşamasındadır.
+                                Proje yol haritası kapsamında sonraki iterasyonda kullanıma sunulacaktır.
+                            </p>
+                            <div class="mt-4">
+                                <a asp-controller="Home" asp-action="Index" class="btn btn-primary btn-lg">
+                                    <i data-feather="arrow-left" style="width: 16px; height: 16px; margin-right: 5px;"></i>
+                                    Gösterge Paneline Dön
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

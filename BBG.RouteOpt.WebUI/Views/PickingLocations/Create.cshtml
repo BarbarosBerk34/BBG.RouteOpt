@@ -1,0 +1,173 @@
+@model BBG.RouteOpt.WebUI.Models.PickingLocations.CreatePickingLocationViewModel
+@{
+    ViewData["Title"] = "Yeni Toplama Noktası";
+}
+
+<section class="section">
+    <div class="section-header d-flex justify-content-between align-items-center">
+        <h1>Yeni Toplama Noktası Tanımla</h1>
+        <div class="section-header-breadcrumb">
+            <div class="breadcrumb-item"><a asp-controller="Home" asp-action="Index">Dashboard</a></div>
+            <div class="breadcrumb-item"><a asp-action="Index">Toplama Noktaları</a></div>
+            <div class="breadcrumb-item active">Yeni Nokta</div>
+        </div>
+    </div>
+
+    <div class="section-body">
+        <div class="row justify-content-center">
+            <div class="col-lg-8 col-md-10">
+                <div class="card card-primary shadow-sm">
+                    <div class="card-header">
+                        <h4><i class="fas fa-map-marker-alt mr-2 text-primary"></i>Toplama Noktası Bilgileri</h4>
+                    </div>
+                    <form asp-action="Create" method="post" id="createLocationForm">
+                        @Html.AntiForgeryToken()
+                        <div class="card-body">
+                            <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+
+                            <!-- Depo Seçimi -->
+                            <div class="form-group">
+                                <label asp-for="WarehouseId" class="font-weight-bold">
+                                    Depo <span class="text-danger">*</span>
+                                </label>
+                                <select asp-for="WarehouseId" asp-items="Model.AvailableWarehouses" class="form-control select2" id="warehouseSelect">
+                                    <option value="">-- Depo Seçiniz --</option>
+                                </select>
+                                <span asp-validation-for="WarehouseId" class="text-danger"></span>
+                            </div>
+
+                            <!-- Uygun Raf Hücresi (AJAX Dinamik) -->
+                            <div class="form-group">
+                                <label asp-for="WarehouseCellId" class="font-weight-bold">
+                                    Depo Yerleşim Hücresi (StorageRack) <span class="text-danger">*</span>
+                                </label>
+                                <select asp-for="WarehouseCellId" asp-items="Model.AvailableCells" class="form-control select2" id="cellSelect">
+                                    <option value="">-- Önce Depo Seçiniz veya Hücre Belirleyiniz --</option>
+                                </select>
+                                <span asp-validation-for="WarehouseCellId" class="text-danger"></span>
+                                <small class="form-text text-muted">
+                                    <i class="fas fa-info-circle mr-1 text-info"></i>
+                                    Yalnızca <strong>StorageRack</strong> tipinde ve yürüyüş yolları üzerinden Depot'a erişilebilen raflar listelenir.
+                                </small>
+                            </div>
+
+                            <hr />
+
+                            <!-- Adres Kodu & Cephe -->
+                            <div class="row">
+                                <div class="col-md-7">
+                                    <div class="form-group">
+                                        <label asp-for="LocationCode" class="font-weight-bold">
+                                            Adres Kodu <span class="text-danger">*</span>
+                                        </label>
+                                        <div class="input-group">
+                                            <div class="input-group-prepend">
+                                                <div class="input-group-text"><i class="fas fa-barcode"></i></div>
+                                            </div>
+                                            <input asp-for="LocationCode" class="form-control" placeholder="Örn: A-01-R1-S1" />
+                                        </div>
+                                        <span asp-validation-for="LocationCode" class="text-danger"></span>
+                                        <small class="form-text text-muted">Depo içinde benzersiz olmalıdır (PL-03).</small>
+                                    </div>
+                                </div>
+                                <div class="col-md-5">
+                                    <div class="form-group">
+                                        <label asp-for="Side" class="font-weight-bold">Cephe / Yön (Side)</label>
+                                        <select asp-for="Side" asp-items="Html.GetEnumSelectList<LocationSide>()" class="form-control"></select>
+                                        <span asp-validation-for="Side" class="text-danger"></span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Koridor / Raf / Göz / Pozisyon -->
+                            <div class="row">
+                                <div class="col-md-3">
+                                    <div class="form-group">
+                                        <label asp-for="Aisle">Koridor (Aisle)</label>
+                                        <input asp-for="Aisle" class="form-control" placeholder="Örn: A01" />
+                                        <span asp-validation-for="Aisle" class="text-danger"></span>
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="form-group">
+                                        <label asp-for="Rack">Raf (Rack)</label>
+                                        <input asp-for="Rack" class="form-control" placeholder="Örn: 01" />
+                                        <span asp-validation-for="Rack" class="text-danger"></span>
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="form-group">
+                                        <label asp-for="Shelf">Göz/Kat (Shelf)</label>
+                                        <input asp-for="Shelf" class="form-control" placeholder="Örn: 02" />
+                                        <span asp-validation-for="Shelf" class="text-danger"></span>
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="form-group">
+                                        <label asp-for="Position">Pozisyon (Pos)</label>
+                                        <input asp-for="Position" class="form-control" placeholder="Örn: 1" />
+                                        <span asp-validation-for="Position" class="text-danger"></span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Aktiflik -->
+                            <div class="form-group mb-0">
+                                <div class="custom-control custom-checkbox">
+                                    <input type="checkbox" asp-for="IsActive" class="custom-control-input" id="isActiveCheck">
+                                    <label class="custom-control-label font-weight-bold" for="isActiveCheck">Bu toplama noktası aktif olarak kullanıma açılsın</label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card-footer bg-whitesmoke d-flex justify-content-between align-items-center">
+                            <a asp-action="Index" class="btn btn-outline-secondary">
+                                <i class="fas fa-times mr-1"></i> İptal
+                            </a>
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-save mr-1"></i> Toplama Noktasını Kaydet
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        $(document).ready(function() {
+            $('#warehouseSelect').on('change', function() {
+                var warehouseId = $(this).val();
+                var cellSelect = $('#cellSelect');
+                cellSelect.empty().append('<option value="">Hücreler yükleniyor...</option>');
+
+                if (!warehouseId) {
+                    cellSelect.empty().append('<option value="">-- Önce Depo Seçiniz --</option>');
+                    return;
+                }
+
+                $.getJSON('@Url.Action("GetEligibleCells", "PickingLocations")', { warehouseId: warehouseId })
+                    .done(function(data) {
+                        cellSelect.empty();
+                        if (data.length === 0) {
+                            cellSelect.append('<option value="">Uygun raf hücresi bulunamadı (Depot bağlantılı raf yok)</option>');
+                        } else {
+                            cellSelect.append('<option value="">-- Raf Hücresi Seçiniz (' + data.length + ' adet uygun) --</option>');
+                            $.each(data, function(index, item) {
+                                cellSelect.append($('<option>', {
+                                    value: item.cellId,
+                                    text: item.displayText
+                                }));
+                            });
+                        }
+                    })
+                    .fail(function() {
+                        cellSelect.empty().append('<option value="">Hücreler yüklenirken hata oluştu</option>');
+                    });
+            });
+        });
+    </script>
+}

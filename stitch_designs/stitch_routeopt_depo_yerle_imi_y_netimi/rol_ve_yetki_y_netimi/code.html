@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+
+<html lang="tr"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base { html, body { margin: 0; padding: 0; } body { overscroll-behavior: none; } main > :first-child { margin-top: 0 !important; } main > :last-child { margin-bottom: 0 !important; } } ::-webkit-scrollbar { display: none; }</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "secondary": "#00668a", "error": "#ba1a1a", "surface-dim": "#d2dbe4", "surface-container-lowest": "#ffffff", "secondary-fixed": "#c4e7ff", "primary-fixed": "#dfe0ff", "secondary-fixed-dim": "#7cd0ff", "tertiary-fixed": "#81fc94", "surface-container-high": "#e0e9f2", "surface-container": "#e6eff8", "on-surface": "#141d23", "tertiary-container": "#008736", "error-container": "#ffdad6", "outline-variant": "#c6c5d6", "surface-bright": "#f6faff", "on-background": "#141d23", "on-secondary-fixed-variant": "#004c69", "surface-container-low": "#ecf5fe", "primary-fixed-dim": "#bcc2ff", "primary": "#3f4fc6", "tertiary": "#006b29", "on-tertiary-fixed": "#002108", "surface-variant": "#dbe4ed", "surface": "#f6faff", "tertiary-fixed-dim": "#64df7b", "secondary-container": "#49c4ff", "inverse-primary": "#bcc2ff", "surface-tint": "#4151c8", "on-primary-fixed": "#000b62", "on-tertiary-container": "#f7fff2", "inverse-on-surface": "#e9f2fb", "on-error": "#ffffff", "on-primary": "#ffffff", "background": "#f6faff", "on-secondary-container": "#004f6d", "on-surface-variant": "#454653", "on-primary-container": "#fffbff", "on-secondary": "#ffffff", "outline": "#757685", "on-error-container": "#93000a", "on-primary-fixed-variant": "#2637b0", "surface-container-highest": "#dbe4ed", "inverse-surface": "#293138", "on-tertiary": "#ffffff", "on-secondary-fixed": "#001e2c", "on-tertiary-fixed-variant": "#00531e", "primary-container": "#5969e0" }, "borderRadius": { "DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem" }, "spacing": { "space-md": "1rem", "space-sm": "0.5rem", "space-xs": "0.25rem", "gutter-mobile": "0.75rem", "space-lg": "1.5rem", "gutter": "1.5rem", "space-xl": "2rem", "margin": "1.875rem", "margin-mobile": "1rem" }, "fontFamily": { "headline-xl": [ "Nunito Sans" ], "body-lg": [ "Nunito Sans" ], "headline-sm": [ "Nunito Sans" ], "headline-lg": [ "Nunito Sans" ], "label-sm": [ "Nunito Sans" ], "label-md": [ "Nunito Sans" ], "headline-md": [ "Nunito Sans" ], "body-md": [ "Nunito Sans" ], "label-lg": [ "Nunito Sans" ], "body-sm": [ "Nunito Sans" ] }, "fontSize": { "headline-xl": [ "30px", { "lineHeight": "38px", "fontWeight": "700" } ], "body-lg": [ "15px", { "lineHeight": "24px", "fontWeight": "400" } ], "headline-sm": [ "16px", { "lineHeight": "24px", "fontWeight": "600" } ], "headline-lg": [ "24px", { "lineHeight": "32px", "fontWeight": "700" } ], "label-sm": [ "10px", { "lineHeight": "14px", "letterSpacing": "0.5px", "fontWeight": "700" } ], "label-md": [ "12px", { "lineHeight": "16px", "letterSpacing": "0.3px", "fontWeight": "600" } ], "headline-md": [ "20px", { "lineHeight": "28px", "fontWeight": "600" } ], "body-md": [ "13px", { "lineHeight": "20px", "fontWeight": "400" } ], "label-lg": [ "14px", { "lineHeight": "20px", "fontWeight": "600" } ], "body-sm": [ "12px", { "lineHeight": "18px", "fontWeight": "400" } ] } } } };</script></head><body class="bg-surface font-body-md text-on-surface antialiased"><aside class="fixed left-0 top-0 h-full w-64 bg-surface-container-lowest shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-50 flex flex-col justify-between select-none"><div class="flex flex-col"><div class="h-16 px-space-md flex items-center justify-between bg-surface-container-lowest shadow-[0_1px_4px_rgba(0,0,0,0.02)]"><div class="flex items-center gap-space-sm"><div class="w-9 h-9 rounded-xl bg-primary flex items-center justify-center shadow-[0_2px_6px_rgba(63,79,198,0.25)]"><span class="material-symbols-outlined text-on-primary text-[20px]">hub</span></div><div class="flex flex-col"><span class="font-headline-sm text-headline-sm text-primary tracking-tight font-bold leading-tight">RouteOpt</span><span class="font-label-sm text-label-sm text-on-surface-variant font-semibold tracking-wider">OTIKA ADMIN</span></div></div><span class="px-space-xs py-0.5 rounded text-[10px] font-bold bg-primary-fixed text-on-primary-fixed-variant border border-primary-fixed-dim/40">V2.4</span></div><div class="overflow-y-auto max-h-[calc(100vh-140px)] py-space-sm px-space-sm"><nav data-active-classes="bg-primary-container text-on-primary-container font-bold shadow-sm"><div class="px-space-sm pt-space-sm pb-space-xs font-label-sm text-label-sm text-outline tracking-wider uppercase">GENEL BAKIŞ</div><a class="flex items-center px-space-sm py-2 rounded-lg font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all mb-0.5" data-path="dashboard" href="#">Dashboard</a><div class="px-space-sm pt-space-md pb-space-xs font-label-sm text-label-sm text-outline tracking-wider uppercase">DEPO VE SİPARİŞ</div><a class="flex items-center px-space-sm py-2 rounded-lg font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all mb-0.5" data-path="depolar" href="#">Depolar</a><a class="flex items-center px-space-sm py-2 rounded-lg font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all mb-0.5" data-path="urunler-ve-toplama-noktalari" href="#">Ürünler ve Toplama</a><a class="flex items-center px-space-sm py-2 rounded-lg font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all mb-0.5" data-path="siparis-yonetimi" href="#">Sipariş Yönetimi</a><div class="px-space-sm pt-space-md pb-space-xs font-label-sm text-label-sm text-outline tracking-wider uppercase">OPTİMİZASYON</div><a class="flex items-center px-space-sm py-2 rounded-lg font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all mb-0.5" data-path="rota-optimizasyonu" href="#">Rota Optimizasyonu</a><a class="flex items-center px-space-sm py-2 rounded-lg font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all mb-0.5" data-path="optimizasyon-gecmisi" href="#">Optimizasyon Geçmişi</a><div class="px-space-sm pt-space-md pb-space-xs font-label-sm text-label-sm text-outline tracking-wider uppercase">DENEYSEL ANALİZ</div><a class="flex items-center px-space-sm py-2 rounded-lg font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all mb-0.5" data-path="deney-senaryolari" href="#">Deney Senaryoları</a><a class="flex items-center px-space-sm py-2 rounded-lg font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all mb-0.5" data-path="deney-calistirmalari-ve-sonuclari" href="#">Deney Çalıştırmaları ve Sonuçları</a><div class="px-space-sm pt-space-md pb-space-xs font-label-sm text-label-sm text-outline tracking-wider uppercase">YÖNETİM</div><a class="flex items-center px-space-sm py-2 rounded-lg font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all mb-0.5" data-path="kullanici-yonetimi" href="#">Kullanıcı Yönetimi</a><a class="flex items-center px-space-sm py-2 rounded-lg font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all mb-0.5" data-path="rol-ve-yetki-yonetimi" href="#">Rol ve Yetki Yönetimi</a></nav></div></div><div class="p-space-sm border-t border-surface-container"><div class="bg-surface-container-low rounded-lg p-space-sm flex items-start gap-space-xs"><span class="material-symbols-outlined text-primary text-[18px] shrink-0 mt-0.5">grid_view</span><div class="flex flex-col"><span class="font-label-sm text-label-sm font-bold text-on-surface leading-tight">Aktif Çekirdek: V2.4</span><span class="font-body-sm text-[11px] text-on-surface-variant leading-snug">Ortogonal Manhattan Izgara | 18x12</span></div></div></div></aside><div class="pl-64 flex flex-col min-h-screen"><header class="fixed top-0 left-64 right-0 h-16 bg-surface-container-lowest/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-40 flex items-center justify-between px-space-lg"><div class="flex items-center gap-space-md flex-1 max-w-xl"><div class="relative w-full"><span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-[19px]">search</span><input class="w-full h-10 pl-10 pr-4 rounded-lg bg-surface-container-low text-on-surface placeholder:text-outline text-body-md font-body-md border-0 focus:outline-none focus:ring-2 focus:ring-primary/20 transition-all" placeholder="Sistem genelinde ara (Modül, Depo, Kullanıcı, Deney)... [Ctrl+K]" type="text"/></div></div><div class="flex items-center gap-space-md"><div class="flex items-center gap-space-xs"><button class="w-9 h-9 rounded-lg flex items-center justify-center text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" title="Tam Ekran" type="button"><span class="material-symbols-outlined text-[20px]">fullscreen</span></button><button class="relative w-9 h-9 rounded-lg flex items-center justify-center text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" title="Bildirimler" type="button"><span class="material-symbols-outlined text-[20px]">notifications</span><span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-error ring-2 ring-surface-container-lowest"></span></button></div><div class="h-7 w-[1px] bg-surface-container-highest"></div><div class="flex items-center gap-space-sm pl-space-xs cursor-pointer group"><div class="w-9 h-9 rounded-full bg-primary flex items-center justify-center shadow-sm shrink-0"><span class="font-label-md text-label-md text-on-primary font-bold">AY</span></div><div class="hidden xl:flex flex-col text-left"><span class="font-label-lg text-label-lg text-on-surface font-semibold group-hover:text-primary transition-colors leading-tight">Ahmet Yılmaz</span><span class="font-label-sm text-[11px] text-on-surface-variant font-normal leading-snug">Sistem Mimarı / Araştırmacı</span></div><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="flex-1 pt-16 w-full px-space-lg py-space-lg bg-surface"><div class="flex flex-col w-full">
+<!-- Breadcrumb and Page Header -->
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-space-md mb-space-lg">
+<div class="flex flex-col">
+<div class="flex items-center gap-space-xs text-on-surface-variant font-label-md text-label-md mb-1">
+<span>Yönetim</span>
+<span class="material-symbols-outlined text-[14px] text-outline">chevron_right</span>
+<span class="text-primary font-bold">Rol ve Yetki Yönetimi</span>
+</div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface tracking-tight font-bold">Rol ve Yetki Yönetimi</h1>
+<p class="font-body-md text-body-md text-on-surface-variant">Sistem rollerini ve modül bazlı claim erişim yetkilerini yönetin.</p>
+</div>
+<!-- Header Actions -->
+<div class="flex items-center gap-space-sm self-start md:self-auto">
+<a class="px-space-md py-2 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface font-label-lg text-label-lg flex items-center gap-space-xs transition-colors shadow-sm" href="#">
+<span class="material-symbols-outlined text-[18px]">group</span>
+<span>Kullanıcı Yönetimine Git</span>
+<span class="material-symbols-outlined text-[16px] text-outline">arrow_forward</span>
+</a>
+<button class="px-space-md py-2 rounded-lg bg-primary hover:bg-primary-container text-on-primary font-label-lg text-label-lg flex items-center gap-space-xs shadow-md transition-all" onclick="document.getElementById('confirmSaveModal').classList.remove('hidden')">
+<span class="material-symbols-outlined text-[18px]">save</span>
+<span>Değişiklikleri Kaydet</span>
+</button>
+</div>
+</div>
+<!-- 4 Summary KPI Cards -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-space-md mb-space-lg">
+<!-- Metric 1 -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex items-center justify-between">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider">Tanımlı Rol</span>
+<div class="flex items-baseline gap-space-xs mt-1">
+<span class="font-headline-lg text-headline-lg text-on-surface font-bold">4</span>
+<span class="font-label-sm text-label-sm text-tertiary font-semibold">Aktif Sistem Rolü</span>
+</div>
+</div>
+<div class="w-11 h-11 rounded-xl bg-primary-fixed flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[24px]">manage_accounts</span>
+</div>
+</div>
+<!-- Metric 2 -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex items-center justify-between">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider">Sistem Yöneticisi</span>
+<div class="flex items-baseline gap-space-xs mt-1">
+<span class="font-headline-lg text-headline-lg text-on-surface font-bold">1</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Tam Yetkili Kök</span>
+</div>
+</div>
+<div class="w-11 h-11 rounded-xl bg-secondary-fixed flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-[24px]">admin_panel_settings</span>
+</div>
+</div>
+<!-- Metric 3 -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex items-center justify-between">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider">Yetki Grupları</span>
+<div class="flex items-baseline gap-space-xs mt-1">
+<span class="font-headline-lg text-headline-lg text-on-surface font-bold">7</span>
+<span class="font-label-sm text-label-sm text-primary font-semibold">20 Teknik Yetki</span>
+</div>
+</div>
+<div class="w-11 h-11 rounded-xl bg-surface-container-high flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[24px]">dataset</span>
+</div>
+</div>
+<!-- Metric 4 -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex items-center justify-between">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider">Yetkilendirme Modeli</span>
+<div class="flex items-baseline gap-space-xs mt-1">
+<span class="font-headline-sm text-headline-sm text-on-surface font-bold">Rol Bazlı (RBAC)</span>
+</div>
+<span class="font-body-sm text-[11px] text-outline mt-0.5 font-mono">ASP.NET Core RoleClaim</span>
+</div>
+<div class="w-11 h-11 rounded-xl bg-tertiary-fixed flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined text-[24px]">verified_user</span>
+</div>
+</div>
+</div>
+<!-- Main Content 2-Column Layout -->
+<div class="grid grid-cols-1 xl:grid-cols-12 gap-space-lg items-start">
+<!-- Left Column: Sistem Rolleri (~28% / 4 of 12 or 3 of 12) -->
+<div class="xl:col-span-4 flex flex-col gap-space-md">
+<!-- Roles List Container -->
+<div class="bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden">
+<div class="px-space-md py-space-sm bg-surface-container-low flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-primary text-[20px]">badge</span>
+<span class="font-headline-sm text-headline-sm text-on-surface font-bold">Sistem Rolleri</span>
+</div>
+<span class="px-2 py-0.5 rounded text-[11px] font-bold bg-surface-container-high text-on-surface-variant">4 Rol</span>
+</div>
+<div class="p-space-sm flex flex-col gap-space-sm">
+<!-- Role 1: Sistem Yöneticisi -->
+<div class="group p-space-md rounded-xl bg-surface-container-lowest hover:bg-surface-container-low transition-all cursor-pointer shadow-sm relative">
+<div class="flex items-start justify-between mb-1">
+<div class="flex flex-col">
+<span class="font-headline-sm text-headline-sm text-on-surface font-bold">Sistem Yöneticisi</span>
+<span class="font-body-sm text-[11px] text-outline font-mono">Admin</span>
+</div>
+<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-secondary-fixed text-on-secondary-fixed-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px]">lock</span> Sistem Rolü
+              </span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2 mt-2 leading-relaxed">
+              Tüm sistem modüllerine, veritabanı işlemlerine ve yetki yönetimine kısıtlamasız tam erişim sağlar.
+            </p>
+<div class="mt-space-sm pt-space-xs flex items-center justify-between text-outline font-label-sm text-label-sm">
+<span class="flex items-center gap-1 text-tertiary font-semibold"><span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span> 20/20 Yetki Aktif</span>
+<span class="text-outline">Değiştirilemez</span>
+</div>
+</div>
+<!-- Role 2: Depo Yöneticisi -->
+<div class="group p-space-md rounded-xl bg-surface-container-lowest hover:bg-surface-container-low transition-all cursor-pointer shadow-sm relative">
+<div class="flex items-start justify-between mb-1">
+<div class="flex flex-col">
+<span class="font-headline-sm text-headline-sm text-on-surface font-bold">Depo Yöneticisi</span>
+<span class="font-body-sm text-[11px] text-outline font-mono">WarehouseManager</span>
+</div>
+<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-surface-container-high text-on-surface-variant">Özelleştirilebilir</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2 mt-2 leading-relaxed">
+              Depo yerleşimi, raf engelleri, ürün eşleştirmeleri ve operasyonel sipariş süreçlerini yönetir.
+            </p>
+<div class="mt-space-sm pt-space-xs flex items-center justify-between text-outline font-label-sm text-label-sm">
+<span class="flex items-center gap-1 text-on-surface-variant"><span class="w-1.5 h-1.5 rounded-full bg-primary"></span> 11/20 Yetki Aktif</span>
+<span class="material-symbols-outlined text-[16px] text-outline group-hover:text-primary transition-colors">chevron_right</span>
+</div>
+</div>
+<!-- Role 3: Araştırmacı (Selected / Active) -->
+<div class="p-space-md rounded-xl bg-primary-fixed/20 shadow-md relative">
+<div class="absolute -left-1 top-3 bottom-3 w-1.5 bg-primary rounded-r"></div>
+<div class="flex items-start justify-between mb-1">
+<div class="flex flex-col">
+<div class="flex items-center gap-space-xs">
+<span class="font-headline-sm text-headline-sm text-primary font-bold">Araştırmacı</span>
+<span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+</div>
+<span class="font-body-sm text-[11px] text-primary/80 font-mono font-bold">Researcher</span>
+</div>
+<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-primary text-on-primary shadow-sm">Seçili Rol</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-2 leading-relaxed">
+              Rota optimizasyonu, tohumlu deney senaryoları ve algoritmik analiz süreçlerini yürütür.
+            </p>
+<div class="mt-space-sm pt-space-xs flex items-center justify-between font-label-sm text-label-sm">
+<span class="flex items-center gap-1 text-primary font-bold">
+<span class="material-symbols-outlined text-[14px]">tune</span> 10/20 Yetki Etkin
+              </span>
+<span class="text-primary font-bold">Düzenleniyor</span>
+</div>
+</div>
+<!-- Role 4: Toplama Personeli -->
+<div class="group p-space-md rounded-xl bg-surface-container-lowest hover:bg-surface-container-low transition-all cursor-pointer shadow-sm relative">
+<div class="flex items-start justify-between mb-1">
+<div class="flex flex-col">
+<span class="font-headline-sm text-headline-sm text-on-surface font-bold">Toplama Personeli</span>
+<span class="font-body-sm text-[11px] text-outline font-mono">Picker</span>
+</div>
+<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-surface-container-high text-on-surface-variant">Özelleştirilebilir</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2 mt-2 leading-relaxed">
+              Yetkilendirildiği siparişleri, rota koordinatlarını ve toplama istasyon listelerini görüntüler.
+            </p>
+<div class="mt-space-sm pt-space-xs flex items-center justify-between text-outline font-label-sm text-label-sm">
+<span class="flex items-center gap-1 text-on-surface-variant"><span class="w-1.5 h-1.5 rounded-full bg-outline"></span> 3/20 Yetki Aktif</span>
+<span class="material-symbols-outlined text-[16px] text-outline group-hover:text-primary transition-colors">chevron_right</span>
+</div>
+</div>
+</div>
+<!-- Technical Notice Footer -->
+<div class="p-space-md bg-surface-container-low text-on-surface-variant font-body-sm text-body-sm flex items-start gap-space-xs">
+<span class="material-symbols-outlined text-outline text-[18px] shrink-0 mt-0.5">info</span>
+<span class="text-[12px] leading-snug">
+            Teknik rol adları sabittir ve değiştirilemez. Yetkiler roller üzerinden claim tabanlı atanır.
+          </span>
+</div>
+</div>
+<!-- Admin Notice Box -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm">
+<div class="flex items-start gap-space-sm">
+<div class="w-8 h-8 rounded-lg bg-secondary-fixed flex items-center justify-center text-secondary shrink-0">
+<span class="material-symbols-outlined text-[18px]">verified</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-lg text-label-lg font-bold text-on-surface">Yönetici İstisnası</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1 leading-relaxed">
+<strong>Sistem Yöneticisi (Admin)</strong> tüm tanımlı yetkilere sahiptir. Bu rolün yetkileri sistem güvenliği gereği bu ekrandan kısıtlanamaz.
+            </p>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column: Permission Matrix & Working Area (~72% / 8 of 12) -->
+<div class="xl:col-span-8 flex flex-col gap-space-md">
+<!-- Unsaved Changes Alert Bar -->
+<div class="bg-primary-fixed/40 rounded-xl p-space-md shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm">
+<div class="flex items-center gap-space-sm">
+<div class="w-9 h-9 rounded-lg bg-primary text-on-primary flex items-center justify-center shrink-0 shadow-sm">
+<span class="material-symbols-outlined text-[20px]">edit_note</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-lg text-label-lg font-bold text-on-surface">Kaydedilmemiş değişiklikler var.</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">"Deney Senaryolarını Yönetme" yetkisi eklendi. Sistemde aktif olması için kaydediniz.</span>
+</div>
+</div>
+<div class="flex items-center gap-space-xs self-end sm:self-auto shrink-0">
+<button class="px-3 py-1.5 rounded-lg bg-surface-container-lowest text-on-surface-variant hover:bg-surface-container font-label-md text-label-md transition-colors shadow-sm">
+            Değişiklikleri Geri Al
+          </button>
+<button class="px-3 py-1.5 rounded-lg bg-primary hover:bg-primary-container text-on-primary font-label-md text-label-md shadow-sm transition-all flex items-center gap-1" onclick="document.getElementById('confirmSaveModal').classList.remove('hidden')">
+<span class="material-symbols-outlined text-[16px]">check</span>
+<span>Kaydet</span>
+</button>
+</div>
+</div>
+<!-- Filter and Search Header Bar -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col gap-space-md">
+<!-- Current Role Banner -->
+<div class="flex flex-col sm:flex-row sm:items-center justify-between pb-space-sm bg-surface-container-lowest gap-space-sm">
+<div class="flex items-center gap-space-sm">
+<div class="w-10 h-10 rounded-xl bg-primary text-on-primary flex items-center justify-center font-bold text-headline-sm shadow-sm">
+<span class="material-symbols-outlined text-[22px]">hub</span>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center gap-2">
+<span class="font-headline-sm text-headline-sm font-bold text-on-surface">Seçili Rol: Araştırmacı</span>
+<span class="font-label-sm text-[11px] font-mono px-2 py-0.5 rounded bg-surface-container-high text-on-surface-variant">Researcher</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                Bu rolün sahip olduğu claim bazlı yetkileri aşağıdan yönetebilirsiniz. Sistem Yöneticisi hariç tüm roller düzenlenebilir.
+              </p>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<span class="font-label-md text-label-md text-primary bg-primary-fixed/50 px-2.5 py-1 rounded-lg font-bold">
+              10 / 20 İzin Aktif
+            </span>
+</div>
+</div>
+<!-- Filters Row -->
+<div class="grid grid-cols-1 sm:grid-cols-12 gap-space-sm pt-space-xs">
+<!-- Search Input -->
+<div class="sm:col-span-6 relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-[18px]">search</span>
+<input class="w-full h-10 pl-9 pr-3 rounded-lg bg-surface-container-low text-on-surface placeholder:text-outline font-body-md text-body-md border-0 focus:outline-none focus:ring-2 focus:ring-primary/20 transition-all" placeholder="Yetki adı veya teknik anahtar ile ara..." type="text"/>
+</div>
+<!-- Category Filter -->
+<div class="sm:col-span-3">
+<select class="w-full h-10 px-3 rounded-lg bg-surface-container-low text-on-surface font-body-md text-body-md border-0 focus:outline-none focus:ring-2 focus:ring-primary/20 cursor-pointer">
+<option value="">Tüm Yetki Grupları (7)</option>
+<option value="dashboard">Dashboard</option>
+<option value="depo">Depo Yönetimi</option>
+<option value="urun">Ürün ve Toplama</option>
+<option value="siparis">Sipariş Yönetimi</option>
+<option value="rota">Rota Optimizasyonu</option>
+<option value="deney">Deneysel Analiz</option>
+<option value="sistem">Sistem Yönetimi</option>
+</select>
+</div>
+<!-- Status Filter -->
+<div class="sm:col-span-2">
+<select class="w-full h-10 px-3 rounded-lg bg-surface-container-low text-on-surface font-body-md text-body-md border-0 focus:outline-none focus:ring-2 focus:ring-primary/20 cursor-pointer">
+<option value="all">Tüm Yetkiler</option>
+<option value="enabled">Etkin Yetkiler</option>
+<option value="disabled">Devre Dışı</option>
+</select>
+</div>
+<!-- Reset Filter -->
+<div class="sm:col-span-1 flex items-center justify-end">
+<button class="w-10 h-10 rounded-lg bg-surface-container-high hover:bg-surface-container text-on-surface-variant flex items-center justify-center transition-colors" title="Filtreleri Temizle">
+<span class="material-symbols-outlined text-[18px]">filter_alt_off</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Permission Groups (7 Accordion-like Sections) -->
+<div class="flex flex-col gap-space-sm">
+<!-- GROUP 1: Dashboard -->
+<div class="bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden">
+<div class="px-space-md py-3 bg-surface-container-low flex items-center justify-between cursor-pointer select-none">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-primary text-[20px]">space_dashboard</span>
+<span class="font-headline-sm text-headline-sm text-on-surface font-bold">Dashboard</span>
+<span class="px-2 py-0.5 rounded text-[11px] font-bold bg-tertiary-fixed text-on-tertiary-fixed">1/1 Etkin</span>
+</div>
+<span class="material-symbols-outlined text-outline text-[20px]">expand_less</span>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead>
+<tr class="bg-surface-container-lowest text-outline font-label-sm text-label-sm uppercase tracking-wider">
+<th class="py-2.5 px-space-md w-1/3">Yetki &amp; Teknik Claim</th>
+<th class="py-2.5 px-space-md w-1/2">Açıklama</th>
+<th class="py-2.5 px-space-md text-center w-1/6">İzin Durumu</th>
+</tr>
+</thead>
+<tbody class="divide-y-0">
+<tr class="hover:bg-surface-container-low/60 transition-colors">
+<td class="py-3 px-space-md">
+<div class="flex flex-col">
+<span class="font-label-lg text-label-lg text-on-surface font-semibold">Dashboard Görüntüleme</span>
+<span class="font-mono text-[11px] text-outline">dashboard.view</span>
+</div>
+</td>
+<td class="py-3 px-space-md text-on-surface-variant font-body-sm text-body-sm">
+                    Temel operasyonel ve sistem genel bakış paneline erişim.
+                  </td>
+<td class="py-3 px-space-md text-center">
+<label class="inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-10 h-5 bg-surface-container-highest peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-primary relative"></div>
+</label>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- GROUP 2: Depo Yönetimi -->
+<div class="bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden">
+<div class="px-space-md py-3 bg-surface-container-low flex items-center justify-between cursor-pointer select-none">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-primary text-[20px]">warehouse</span>
+<span class="font-headline-sm text-headline-sm text-on-surface font-bold">Depo Yönetimi</span>
+<span class="px-2 py-0.5 rounded text-[11px] font-bold bg-surface-container-high text-on-surface-variant">1/3 Etkin</span>
+</div>
+<span class="material-symbols-outlined text-outline text-[20px]">expand_less</span>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead>
+<tr class="bg-surface-container-lowest text-outline font-label-sm text-label-sm uppercase tracking-wider">
+<th class="py-2.5 px-space-md w-1/3">Yetki &amp; Teknik Claim</th>
+<th class="py-2.5 px-space-md w-1/2">Açıklama</th>
+<th class="py-2.5 px-space-md text-center w-1/6">İzin Durumu</th>
+</tr>
+</thead>
+<tbody class="divide-y-0">
+<tr class="hover:bg-surface-container-low/60 transition-colors">
+<td class="py-3 px-space-md">
+<div class="flex flex-col">
+<span class="font-label-lg text-label-lg text-on-surface font-semibold">Depoları Görüntüleme</span>
+<span class="font-mono text-[11px] text-outline">warehouses.view</span>
+</div>
+</td>
+<td class="py-3 px-space-md text-on-surface-variant font-body-sm text-body-sm">
+                    Tanımlı depo katları ve ızgara yerleşimlerini inceleme.
+                  </td>
+<td class="py-3 px-space-md text-center">
+<label class="inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-10 h-5 bg-surface-container-highest peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-primary relative"></div>
+</label>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low/60 transition-colors">
+<td class="py-3 px-space-md">
+<div class="flex flex-col">
+<span class="font-label-lg text-label-lg text-on-surface font-semibold">Depo Oluşturma</span>
+<span class="font-mono text-[11px] text-outline">warehouses.create</span>
+</div>
+</td>
+<td class="py-3 px-space-md text-on-surface-variant font-body-sm text-body-sm">
+                    Yeni depo ve ızgara topolojisi tanımlama.
+                  </td>
+<td class="py-3 px-space-md text-center">
+<label class="inline-flex items-center cursor-pointer">
+<input class="sr-only peer" type="checkbox"/>
+<div class="w-10 h-5 bg-surface-container-highest peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-primary relative"></div>
+</label>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low/60 transition-colors">
+<td class="py-3 px-space-md">
+<div class="flex flex-col">
+<span class="font-label-lg text-label-lg text-on-surface font-semibold">Depo Düzenleme</span>
+<span class="font-mono text-[11px] text-outline">warehouses.update</span>
+</div>
+</td>
+<td class="py-3 px-space-md text-on-surface-variant font-body-sm text-body-sm">
+                    Raf engellerini ve yürünebilir koridorları güncelleme.
+                  </td>
+<td class="py-3 px-space-md text-center">
+<label class="inline-flex items-center cursor-pointer">
+<input class="sr-only peer" type="checkbox"/>
+<div class="w-10 h-5 bg-surface-container-highest peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-primary relative"></div>
+</label>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- GROUP 3: Ürün ve Toplama Noktaları -->
+<div class="bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden">
+<div class="px-space-md py-3 bg-surface-container-low flex items-center justify-between cursor-pointer select-none">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-primary text-[20px]">category</span>
+<span class="font-headline-sm text-headline-sm text-on-surface font-bold">Ürün ve Toplama Noktaları</span>
+<span class="px-2 py-0.5 rounded text-[11px] font-bold bg-surface-container-high text-on-surface-variant">1/3 Etkin</span>
+</div>
+<span class="material-symbols-outlined text-outline text-[20px]">expand_less</span>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead>
+<tr class="bg-surface-container-lowest text-outline font-label-sm text-label-sm uppercase tracking-wider">
+<th class="py-2.5 px-space-md w-1/3">Yetki &amp; Teknik Claim</th>
+<th class="py-2.5 px-space-md w-1/2">Açıklama</th>
+<th class="py-2.5 px-space-md text-center w-1/6">İzin Durumu</th>
+</tr>
+</thead>
+<tbody class="divide-y-0">
+<tr class="hover:bg-surface-container-low/60 transition-colors">
+<td class="py-3 px-space-md">
+<div class="flex flex-col">
+<span class="font-label-lg text-label-lg text-on-surface font-semibold">Ürünleri Görüntüleme</span>
+<span class="font-mono text-[11px] text-outline">products.view</span>
+</div>
+</td>
+<td class="py-3 px-space-md text-on-surface-variant font-body-sm text-body-sm">
+                    Ürün kataloğu ve atanmış toplama noktalarını görüntüleme.
+                  </td>
+<td class="py-3 px-space-md text-center">
+<label class="inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-10 h-5 bg-surface-container-highest peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-primary relative"></div>
+</label>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low/60 transition-colors">
+<td class="py-3 px-space-md">
+<div class="flex flex-col">
+<span class="font-label-lg text-label-lg text-on-surface font-semibold">Ürünleri Yönetme</span>
+<span class="font-mono text-[11px] text-outline">products.manage</span>
+</div>
+</td>
+<td class="py-3 px-space-md text-on-surface-variant font-body-sm text-body-sm">
+                    Yeni ürün ekleme, SKU ve raf konumu eşleştirmelerini düzenleme.
+                  </td>
+<td class="py-3 px-space-md text-center">
+<label class="inline-flex items-center cursor-pointer">
+<input class="sr-only peer" type="checkbox"/>
+<div class="w-10 h-5 bg-surface-container-highest peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-primary relative"></div>
+</label>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low/60 transition-colors">
+<td class="py-3 px-space-md">
+<div class="flex flex-col">
+<span class="font-label-lg text-label-lg text-on-surface font-semibold">Toplama Noktalarını Yönetme</span>
+<span class="font-mono text-[11px] text-outline">pickingPoints.manage</span>
+</div>
+</td>
+<td class="py-3 px-space-md text-on-surface-variant font-body-sm text-body-sm">
+                    Ortogonal graf üzerindeki toplama istasyonlarını güncelleme.
+                  </td>
+<td class="py-3 px-space-md text-center">
+<label class="inline-flex items-center cursor-pointer">
+<input class="sr-only peer" type="checkbox"/>
+<div class="w-10 h-5 bg-surface-container-highest peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-primary relative"></div>
+</label>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- GROUP 4: Sipariş Yönetimi -->
+<div class="bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden">
+<div class="px-space-md py-3 bg-surface-container-low flex items-center justify-between cursor-pointer select-none">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-primary text-[20px]">assignment</span>
+<span class="font-headline-sm text-headline-sm text-on-surface font-bold">Sipariş Yönetimi</span>
+<span class="px-2 py-0.5 rounded text-[11px] font-bold bg-surface-container-high text-on-surface-variant">1/3 Etkin</span>
+</div>
+<span class="material-symbols-outlined text-outline text-[20px]">expand_less</span>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead>
+<tr class="bg-surface-container-lowest text-outline font-label-sm text-label-sm uppercase tracking-wider">
+<th class="py-2.5 px-space-md w-1/3">Yetki &amp; Teknik Claim</th>
+<th class="py-2.5 px-space-md w-1/2">Açıklama</th>
+<th class="py-2.5 px-space-md text-center w-1/6">İzin Durumu</th>
+</tr>
+</thead>
+<tbody class="divide-y-0">
+<tr class="hover:bg-surface-container-low/60 transition-colors">
+<td class="py-3 px-space-md">
+<div class="flex flex-col">
+<span class="font-label-lg text-label-lg text-on-surface font-semibold">Siparişleri Görüntüleme</span>
+<span class="font-mono text-[11px] text-outline">orders.view</span>
+</div>
+</td>
+<td class="py-3 px-space-md text-on-surface-variant font-body-sm text-body-sm">
+                    Müşteri ve sevkiyat sipariş listelerini görüntüleme.
+                  </td>
+<td class="py-3 px-space-md text-center">
+<label class="inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-10 h-5 bg-surface-container-highest peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-primary relative"></div>
+</label>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low/60 transition-colors">
+<td class="py-3 px-space-md">
+<div class="flex flex-col">
+<span class="font-label-lg text-label-lg text-on-surface font-semibold">Sipariş Oluşturma</span>
+<span class="font-mono text-[11px] text-outline">orders.create</span>
+</div>
+</td>
+<td class="py-3 px-space-md text-on-surface-variant font-body-sm text-body-sm">
+                    Yeni sipariş kaydı ve kalem girişi yapma.
+                  </td>
+<td class="py-3 px-space-md text-center">
+<label class="inline-flex items-center cursor-pointer">
+<input class="sr-only peer" type="checkbox"/>
+<div class="w-10 h-5 bg-surface-container-highest peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-primary relative"></div>
+</label>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low/60 transition-colors">
+<td class="py-3 px-space-md">
+<div class="flex flex-col">
+<span class="font-label-lg text-label-lg text-on-surface font-semibold">Sipariş Düzenleme</span>
+<span class="font-mono text-[11px] text-outline">orders.update</span>
+</div>
+</td>
+<td class="py-3 px-space-md text-on-surface-variant font-body-sm text-body-sm">
+                    Sipariş satırlarını ve durumlarını güncelleme.
+                  </td>
+<td class="py-3 px-space-md text-center">
+<label class="inline-flex items-center cursor-pointer">
+<input class="sr-only peer" type="checkbox"/>
+<div class="w-10 h-5 bg-surface-container-highest peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-primary relative"></div>
+</label>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- GROUP 5: Rota Optimizasyonu -->
+<div class="bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden">
+<div class="px-space-md py-3 bg-surface-container-low flex items-center justify-between cursor-pointer select-none">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-primary text-[20px]">route</span>
+<span class="font-headline-sm text-headline-sm text-on-surface font-bold">Rota Optimizasyonu</span>
+<span class="px-2 py-0.5 rounded text-[11px] font-bold bg-tertiary-fixed text-on-tertiary-fixed">3/3 Etkin</span>
+</div>
+<span class="material-symbols-outlined text-outline text-[20px]">expand_less</span>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead>
+<tr class="bg-surface-container-lowest text-outline font-label-sm text-label-sm uppercase tracking-wider">
+<th class="py-2.5 px-space-md w-1/3">Yetki &amp; Teknik Claim</th>
+<th class="py-2.5 px-space-md w-1/2">Açıklama</th>
+<th class="py-2.5 px-space-md text-center w-1/6">İzin Durumu</th>
+</tr>
+</thead>
+<tbody class="divide-y-0">
+<tr class="hover:bg-surface-container-low/60 transition-colors">
+<td class="py-3 px-space-md">
+<div class="flex flex-col">
+<span class="font-label-lg text-label-lg text-on-surface font-semibold">Optimizasyon Ekranını Görüntüleme</span>
+<span class="font-mono text-[11px] text-outline">optimization.view</span>
+</div>
+</td>
+<td class="py-3 px-space-md text-on-surface-variant font-body-sm text-body-sm">
+                    Sipariş rotalama arayüzü ve algoritmik parametreleri görme.
+                  </td>
+<td class="py-3 px-space-md text-center">
+<label class="inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-10 h-5 bg-surface-container-highest peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-primary relative"></div>
+</label>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low/60 transition-colors">
+<td class="py-3 px-space-md">
+<div class="flex flex-col">
+<span class="font-label-lg text-label-lg text-on-surface font-semibold">Optimizasyon Çalıştırma</span>
+<span class="font-mono text-[11px] text-outline">optimization.execute</span>
+</div>
+</td>
+<td class="py-3 px-space-md text-on-surface-variant font-body-sm text-body-sm">
+                    NN, 2-opt ve Dijkstra algoritmalarıyla rota hesaplama başlatma.
+                  </td>
+<td class="py-3 px-space-md text-center">
+<label class="inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-10 h-5 bg-surface-container-highest peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-primary relative"></div>
+</label>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low/60 transition-colors">
+<td class="py-3 px-space-md">
+<div class="flex flex-col">
+<span class="font-label-lg text-label-lg text-on-surface font-semibold">Optimizasyon Geçmişini Görüntüleme</span>
+<span class="font-mono text-[11px] text-outline">optimization.history.view</span>
+</div>
+</td>
+<td class="py-3 px-space-md text-on-surface-variant font-body-sm text-body-sm">
+                    Önceki rota çözümlerini ve anlık snapshot grafiklerini inceleme.
+                  </td>
+<td class="py-3 px-space-md text-center">
+<label class="inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-10 h-5 bg-surface-container-highest peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-primary relative"></div>
+</label>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- GROUP 6: Deneysel Analiz -->
+<div class="bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden">
+<div class="px-space-md py-3 bg-surface-container-low flex items-center justify-between cursor-pointer select-none">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-primary text-[20px]">science</span>
+<span class="font-headline-sm text-headline-sm text-on-surface font-bold">Deneysel Analiz</span>
+<span class="px-2 py-0.5 rounded text-[11px] font-bold bg-tertiary-fixed text-on-tertiary-fixed">4/4 Etkin</span>
+</div>
+<span class="material-symbols-outlined text-outline text-[20px]">expand_less</span>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead>
+<tr class="bg-surface-container-lowest text-outline font-label-sm text-label-sm uppercase tracking-wider">
+<th class="py-2.5 px-space-md w-1/3">Yetki &amp; Teknik Claim</th>
+<th class="py-2.5 px-space-md w-1/2">Açıklama</th>
+<th class="py-2.5 px-space-md text-center w-1/6">İzin Durumu</th>
+</tr>
+</thead>
+<tbody class="divide-y-0">
+<tr class="hover:bg-surface-container-low/60 transition-colors">
+<td class="py-3 px-space-md">
+<div class="flex flex-col">
+<span class="font-label-lg text-label-lg text-on-surface font-semibold">Deney Senaryolarını Görüntüleme</span>
+<span class="font-mono text-[11px] text-outline">experiments.scenarios.view</span>
+</div>
+</td>
+<td class="py-3 px-space-md text-on-surface-variant font-body-sm text-body-sm">
+                    Tanımlı akademik deney şablonlarını inceleme.
+                  </td>
+<td class="py-3 px-space-md text-center">
+<label class="inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-10 h-5 bg-surface-container-highest peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-primary relative"></div>
+</label>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low/60 transition-colors bg-primary-fixed/10">
+<td class="py-3 px-space-md">
+<div class="flex flex-col">
+<div class="flex items-center gap-1.5">
+<span class="font-label-lg text-label-lg text-on-surface font-semibold">Deney Senaryolarını Yönetme</span>
+<span class="px-1.5 py-0.2 rounded text-[9px] font-bold bg-primary text-on-primary">YENİ DEĞİŞİKLİK</span>
+</div>
+<span class="font-mono text-[11px] text-primary">experiments.scenarios.manage</span>
+</div>
+</td>
+<td class="py-3 px-space-md text-on-surface-variant font-body-sm text-body-sm">
+                    Yeni deney senaryoları tanımlama ve tohum parametrelerini düzenleme.
+                  </td>
+<td class="py-3 px-space-md text-center">
+<label class="inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-10 h-5 bg-surface-container-highest peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-primary relative"></div>
+</label>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low/60 transition-colors">
+<td class="py-3 px-space-md">
+<div class="flex flex-col">
+<span class="font-label-lg text-label-lg text-on-surface font-semibold">Deney Çalıştırma</span>
+<span class="font-mono text-[11px] text-outline">experiments.execute</span>
+</div>
+</td>
+<td class="py-3 px-space-md text-on-surface-variant font-body-sm text-body-sm">
+                    Çoklu tekrar deney koşularını tetikleme ve batch yürütme.
+                  </td>
+<td class="py-3 px-space-md text-center">
+<label class="inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-10 h-5 bg-surface-container-highest peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-primary relative"></div>
+</label>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low/60 transition-colors">
+<td class="py-3 px-space-md">
+<div class="flex flex-col">
+<span class="font-label-lg text-label-lg text-on-surface font-semibold">Deney Sonuçlarını Görüntüleme</span>
+<span class="font-mono text-[11px] text-outline">experiments.results.view</span>
+</div>
+</td>
+<td class="py-3 px-space-md text-on-surface-variant font-body-sm text-body-sm">
+                    Algoritma karşılaştırmalı mesafe ve süre analizlerini görme.
+                  </td>
+<td class="py-3 px-space-md text-center">
+<label class="inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-10 h-5 bg-surface-container-highest peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-primary relative"></div>
+</label>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- GROUP 7: Sistem Yönetimi -->
+<div class="bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden">
+<div class="px-space-md py-3 bg-surface-container-low flex items-center justify-between cursor-pointer select-none">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-primary text-[20px]">settings</span>
+<span class="font-headline-sm text-headline-sm text-on-surface font-bold">Sistem Yönetimi</span>
+<span class="px-2 py-0.5 rounded text-[11px] font-bold bg-surface-container-high text-on-surface-variant">0/4 Etkin</span>
+</div>
+<span class="material-symbols-outlined text-outline text-[20px]">expand_less</span>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead>
+<tr class="bg-surface-container-lowest text-outline font-label-sm text-label-sm uppercase tracking-wider">
+<th class="py-2.5 px-space-md w-1/3">Yetki &amp; Teknik Claim</th>
+<th class="py-2.5 px-space-md w-1/2">Açıklama</th>
+<th class="py-2.5 px-space-md text-center w-1/6">İzin Durumu</th>
+</tr>
+</thead>
+<tbody class="divide-y-0">
+<tr class="hover:bg-surface-container-low/60 transition-colors opacity-75">
+<td class="py-3 px-space-md">
+<div class="flex flex-col">
+<span class="font-label-lg text-label-lg text-on-surface font-semibold">Kullanıcıları Görüntüleme</span>
+<span class="font-mono text-[11px] text-outline">users.view</span>
+</div>
+</td>
+<td class="py-3 px-space-md text-on-surface-variant font-body-sm text-body-sm">
+                    Kayıtlı kullanıcı hesaplarını ve oturum bilgilerini inceleme.
+                  </td>
+<td class="py-3 px-space-md text-center">
+<label class="inline-flex items-center cursor-pointer">
+<input class="sr-only peer" type="checkbox"/>
+<div class="w-10 h-5 bg-surface-container-highest peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-primary relative"></div>
+</label>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low/60 transition-colors opacity-75">
+<td class="py-3 px-space-md">
+<div class="flex flex-col">
+<span class="font-label-lg text-label-lg text-on-surface font-semibold">Kullanıcıları Yönetme</span>
+<span class="font-mono text-[11px] text-outline">users.manage</span>
+</div>
+</td>
+<td class="py-3 px-space-md text-on-surface-variant font-body-sm text-body-sm">
+                    Kullanıcı oluşturma, pasifleştirme ve şifre sıfırlama.
+                  </td>
+<td class="py-3 px-space-md text-center">
+<label class="inline-flex items-center cursor-pointer">
+<input class="sr-only peer" type="checkbox"/>
+<div class="w-10 h-5 bg-surface-container-highest peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-primary relative"></div>
+</label>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low/60 transition-colors opacity-75">
+<td class="py-3 px-space-md">
+<div class="flex flex-col">
+<span class="font-label-lg text-label-lg text-on-surface font-semibold">Rolleri ve Yetkileri Görüntüleme</span>
+<span class="font-mono text-[11px] text-outline">roles.view</span>
+</div>
+</td>
+<td class="py-3 px-space-md text-on-surface-variant font-body-sm text-body-sm">
+                    Sistem rolleri ve yetki matrisini inceleme.
+                  </td>
+<td class="py-3 px-space-md text-center">
+<label class="inline-flex items-center cursor-pointer">
+<input class="sr-only peer" type="checkbox"/>
+<div class="w-10 h-5 bg-surface-container-highest peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-primary relative"></div>
+</label>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low/60 transition-colors opacity-75">
+<td class="py-3 px-space-md">
+<div class="flex flex-col">
+<span class="font-label-lg text-label-lg text-on-surface font-semibold">Rol Yetkilerini Yönetme</span>
+<span class="font-mono text-[11px] text-outline">roles.permissions.manage</span>
+</div>
+</td>
+<td class="py-3 px-space-md text-on-surface-variant font-body-sm text-body-sm">
+                    Rol yetki matrisinde claim ekleme veya çıkarma.
+                  </td>
+<td class="py-3 px-space-md text-center">
+<label class="inline-flex items-center cursor-pointer">
+<input class="sr-only peer" type="checkbox"/>
+<div class="w-10 h-5 bg-surface-container-highest peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-primary relative"></div>
+</label>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<!-- Technical Architecture Footnote -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col md:flex-row items-center justify-between gap-space-sm text-outline font-body-sm text-body-sm">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-primary">terminal</span>
+<span>Claim Türü: <code class="font-mono text-[11px] text-on-surface bg-surface-container-high px-1.5 py-0.5 rounded">permission</code></span>
+<span>•</span>
+<span>Sağlayıcı: <code class="font-mono text-[11px] text-on-surface bg-surface-container-high px-1.5 py-0.5 rounded">RouteOpt.Core.Security.PermissionCatalog</code></span>
+</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">
+          Son Güncelleme: 02.04.2026 14:28 (Sistem Senkronize)
+        </div>
+</div>
+</div>
+</div>
+<!-- Save Confirmation Modal -->
+<div class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-on-surface/40 backdrop-blur-sm transition-opacity" id="confirmSaveModal">
+<div class="bg-surface-container-lowest rounded-xl max-w-lg w-full shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-150">
+<!-- Modal Header -->
+<div class="px-space-lg py-space-md bg-surface-container-low flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<div class="w-9 h-9 rounded-lg bg-primary text-on-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]">security_update_good</span>
+</div>
+<span class="font-headline-sm text-headline-sm text-on-surface font-bold">Rol Yetkilerini Güncelle</span>
+</div>
+<button class="w-8 h-8 rounded-lg flex items-center justify-center text-outline hover:bg-surface-container-high hover:text-on-surface transition-colors" onclick="document.getElementById('confirmSaveModal').classList.add('hidden')">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</button>
+</div>
+<!-- Modal Body -->
+<div class="p-space-lg flex flex-col gap-space-md">
+<p class="font-body-md text-body-md text-on-surface">
+<strong class="text-primary font-bold">Araştırmacı (Researcher)</strong> rolünün yetki değişiklikleri kaydedilecektir. Bu role atanmış tüm kullanıcıların oturum claimleri bir sonraki istekte otomatik yenilenecektir.
+        </p>
+<!-- Change Summary Box -->
+<div class="p-space-md rounded-xl bg-surface-container-low flex flex-col gap-2">
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider">Değişiklik Özeti</span>
+<div class="flex items-center justify-between text-body-sm font-body-sm">
+<span class="flex items-center gap-1.5 text-tertiary font-bold">
+<span class="material-symbols-outlined text-[18px]">add_circle</span>
+              1 yetki eklendi
+            </span>
+<span class="font-mono text-[11px] text-on-surface-variant bg-surface-container-lowest px-2 py-0.5 rounded shadow-sm">
+              experiments.scenarios.manage
+            </span>
+</div>
+<div class="flex items-center justify-between text-body-sm font-body-sm text-outline">
+<span class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[18px]">remove_circle_outline</span>
+              0 yetki kaldırıldı
+            </span>
+<span class="text-[11px]">Değişiklik yok</span>
+</div>
+</div>
+<div class="p-space-sm rounded-lg bg-primary-fixed/20 text-on-surface-variant font-body-sm text-[12px] flex items-start gap-2">
+<span class="material-symbols-outlined text-primary text-[18px] shrink-0 mt-0.5">verified_user</span>
+<span>ASP.NET Core Identity RoleClaim tablosunda anlık atomik transaction başlatılacaktır.</span>
+</div>
+</div>
+<!-- Modal Footer -->
+<div class="px-space-lg py-space-md bg-surface-container-low flex items-center justify-end gap-space-sm">
+<button class="px-space-md py-2 rounded-lg bg-surface-container-lowest hover:bg-surface-container text-on-surface font-label-lg text-label-lg transition-colors shadow-sm" onclick="document.getElementById('confirmSaveModal').classList.add('hidden')">
+          İptal
+        </button>
+<button class="px-space-md py-2 rounded-lg bg-primary hover:bg-primary-container text-on-primary font-label-lg text-label-lg flex items-center gap-1 shadow-md transition-all" onclick="document.getElementById('confirmSaveModal').classList.add('hidden')">
+<span class="material-symbols-outlined text-[18px]">check</span>
+<span>Değişiklikleri Onayla</span>
+</button>
+</div>
+</div>
+</div>
+</div></main><footer class="w-full bg-surface-container-lowest py-space-sm px-space-lg shadow-[0_-1px_6px_rgba(0,0,0,0.02)]"><div class="flex flex-col sm:flex-row items-center justify-between gap-space-xs text-on-surface-variant font-body-sm text-body-sm"><p>© 2026 RouteOpt Lojistik ve Rota Optimizasyon Sistemleri. Akademik Operasyon Sürümü.</p><p class="font-label-sm text-label-sm text-outline">Çekirdek Algoritmalar: <span class="text-on-surface font-semibold">Dijkstra + Nearest Neighbor + 2-opt</span></p></div></footer></div>
+</body></html>

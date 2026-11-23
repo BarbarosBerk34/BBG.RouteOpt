@@ -1,0 +1,70 @@
+/* RouteOpt - Otika Light Mode Custom Enhancements */
+
+/* Brand & Logo Styles */
+.main-sidebar .sidebar-brand a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 19px;
+    letter-spacing: 0.5px;
+    color: #212529;
+}
+
+.main-sidebar .sidebar-brand .header-logo {
+    max-height: 36px;
+    margin-right: 8px;
+}
+
+body.sidebar-mini .main-sidebar .sidebar-brand a .header-logo {
+    margin-right: 0;
+}
+
+/* Feather Icon Alignment */
+[data-feather] {
+    vertical-align: middle;
+}
+
+.btn [data-feather] {
+    margin-top: -2px;
+}
+
+/* Card Statistics Adjustments */
+.card-statistic-4 .card-content h5 {
+    font-size: 13px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.card-statistic-4 .banner-img img {
+    max-height: 72px;
+    object-fit: contain;
+}
+
+/* Light Mode Card and Table Clean Borders */
+body.light .card {
+    border: 1px solid #eef2f5;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.03);
+}
+
+body.light .table th {
+    font-weight: 600;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: #6c757d;
+}
+
+/* Empty State Styling */
+.empty-state {
+    text-align: center;
+    padding: 30px;
+}
+
+.empty-state-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}

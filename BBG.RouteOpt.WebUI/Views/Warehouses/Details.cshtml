@@ -1,0 +1,214 @@
+@model BBG.RouteOpt.WebUI.Models.Warehouses.WarehouseDetailsViewModel
+@{
+    ViewData["Title"] = $"Depo Detayı - {Model.Warehouse.Code}";
+    var w = Model.Warehouse;
+}
+
+<section class="section">
+    <div class="section-header d-flex justify-content-between align-items-center">
+        <h1>Depo Detayları: @w.Code</h1>
+        <div class="section-header-breadcrumb">
+            <div class="breadcrumb-item"><a asp-controller="Home" asp-action="Index">Dashboard</a></div>
+            <div class="breadcrumb-item"><a asp-action="Index">Depolar</a></div>
+            <div class="breadcrumb-item active">@w.Code</div>
+        </div>
+    </div>
+
+    <div class="section-body">
+        @if (TempData["SuccessMessage"] != null)
+        {
+            <div class="alert alert-success alert-dismissible show fade">
+                <div class="alert-body">
+                    <button class="close" data-dismiss="alert"><span>&times;</span></button>
+                    <i class="fas fa-check-circle mr-2"></i>@TempData["SuccessMessage"]
+                </div>
+            </div>
+        }
+
+        @if (TempData["ErrorMessage"] != null)
+        {
+            <div class="alert alert-danger alert-dismissible show fade">
+                <div class="alert-body">
+                    <button class="close" data-dismiss="alert"><span>&times;</span></button>
+                    <i class="fas fa-exclamation-triangle mr-2"></i>@TempData["ErrorMessage"]
+                </div>
+            </div>
+        }
+
+        <div class="row">
+            <!-- Genel Bilgiler Kartı -->
+            <div class="col-12 col-lg-7">
+                <div class="card card-primary shadow-sm">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <h4>Depo Tanım & Parametreleri</h4>
+                        <div>
+                            @if (w.IsActive)
+                            {
+                                <span class="badge badge-success mr-1">Aktif Depo</span>
+                            }
+                            else
+                            {
+                                <span class="badge badge-secondary mr-1">Pasif Depo</span>
+                            }
+
+                            @if (w.HasDepot)
+                            {
+                                <span class="badge badge-info"><i class="fas fa-map-pin mr-1"></i> Depot Tanımlı</span>
+                            }
+                            else
+                            {
+                                <span class="badge badge-danger"><i class="fas fa-exclamation mr-1"></i> Depot Eksik</span>
+                            }
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <table class="table table-sm table-borderless mb-0">
+                            <tbody>
+                                <tr>
+                                    <th style="width: 200px;" class="text-muted">Depo Kodu</th>
+                                    <td class="font-weight-bold"><code>@w.Code</code></td>
+                                </tr>
+                                <tr>
+                                    <th class="text-muted">Depo Adı</th>
+                                    <td class="font-weight-600">@w.Name</td>
+                                </tr>
+                                <tr>
+                                    <th class="text-muted">Açıklama</th>
+                                    <td>@(string.IsNullOrWhiteSpace(w.Description) ? "-" : w.Description)</td>
+                                </tr>
+                                <tr>
+                                    <th class="text-muted">Türetilen Şablon</th>
+                                    <td>@(string.IsNullOrEmpty(w.TemplateName) ? "Serbest Yerleşim (Şablonsuz)" : w.TemplateName)</td>
+                                </tr>
+                                <tr>
+                                    <th class="text-muted">Izgara Boyutları</th>
+                                    <td>@w.RowCount Satır x @w.ColumnCount Sütun (Toplam: @w.TotalExpectedCells ayrık hücre)</td>
+                                </tr>
+                                <tr>
+                                    <th class="text-muted">Fiziki Metrik Boyutlar</th>
+                                    <td>@w.Width metre (Genişlik) x @w.Length metre (Uzunluk)</td>
+                                </tr>
+                                <tr>
+                                    <th class="text-muted">Hücre Başına Ölçü</th>
+                                    <td>@w.CellWidth.ToString("F2") m x @w.CellLength.ToString("F2") m</td>
+                                </tr>
+                                <tr>
+                                    <th class="text-muted">Başlangıç İstasyonu (Depot)</th>
+                                    <td>
+                                        @if (w.HasDepot)
+                                        {
+                                            <span class="text-success font-weight-600"><i class="fas fa-check-circle mr-1"></i> @w.DepotCoordinateText</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="text-danger font-weight-600"><i class="fas fa-times-circle mr-1"></i> Tanımlı değil (Yerleşim düzenlenmeli)</span>
+                                        }
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <th class="text-muted">Kayıt / Güncelleme</th>
+                                    <td class="text-small">
+                                        Oluşturulma: @w.CreatedAt.ToLocalTime().ToString("dd.MM.yyyy HH:mm")
+                                        @if (w.UpdatedAt.HasValue)
+                                        {
+                                            <span class="ml-2">| Son Güncelleme: @w.UpdatedAt.Value.ToLocalTime().ToString("dd.MM.yyyy HH:mm")</span>
+                                        }
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="card-footer bg-whitesmoke text-right">
+                        @if (Model.CanViewLayout || Model.CanManageLayout)
+                        {
+                            <a asp-controller="WarehouseLayouts" asp-action="Design" asp-route-id="@w.Id" class="btn btn-success mr-1">
+                                <i class="fas fa-th mr-1"></i> Yerleşim Tasarımı & Harita
+                            </a>
+                        }
+                        @if (Model.CanEdit)
+                        {
+                            <a asp-action="Edit" asp-route-id="@w.Id" class="btn btn-primary mr-1">
+                                <i class="fas fa-edit mr-1"></i> Bilgileri Düzenle
+                            </a>
+                        }
+                        <a asp-action="Index" class="btn btn-outline-secondary">Geri Dön</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dağılım ve İstatistik Kartı -->
+            <div class="col-12 col-lg-5">
+                <div class="card shadow-sm">
+                    <div class="card-header">
+                        <h4>Izgara Hücre Dağılımı</h4>
+                    </div>
+                    <div class="card-body">
+                        <div class="row text-center mb-3">
+                            <div class="col-6 mb-3">
+                                <div class="border rounded p-2 bg-light">
+                                    <div class="text-muted text-small">Tanımlı Hücre</div>
+                                    <div class="h5 mb-0 text-primary font-weight-bold">@w.ConfiguredCellCount / @w.TotalExpectedCells</div>
+                                </div>
+                            </div>
+                            <div class="col-6 mb-3">
+                                <div class="border rounded p-2 bg-light">
+                                    <div class="text-muted text-small">Başlangıç (Depot)</div>
+                                    <div class="h5 mb-0 text-success font-weight-bold">@w.DepotCount / 1</div>
+                                </div>
+                            </div>
+                            <div class="col-6 mb-3">
+                                <div class="border rounded p-2 bg-light">
+                                    <div class="text-muted text-small">Depolama Rafı (Rack)</div>
+                                    <div class="h5 mb-0 text-info font-weight-bold">@w.StorageRackCount</div>
+                                </div>
+                            </div>
+                            <div class="col-6 mb-3">
+                                <div class="border rounded p-2 bg-light">
+                                    <div class="text-muted text-small">Koridor (Walkway)</div>
+                                    <div class="h5 mb-0 text-secondary font-weight-bold">@w.WalkwayCount</div>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="border rounded p-2 bg-light">
+                                    <div class="text-muted text-small">Engel (Obstacle)</div>
+                                    <div class="h5 mb-0 text-danger font-weight-bold">@w.ObstacleCount</div>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="border rounded p-2 bg-light">
+                                    <div class="text-muted text-small">Paketleme İstasyonu</div>
+                                    <div class="h5 mb-0 text-warning font-weight-bold">@w.PackingStationCount</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <hr />
+                        <h6>İlişkili Varlık Özeti</h6>
+                        <ul class="list-group list-group-flush text-small">
+                            <li class="list-group-item d-flex justify-content-between align-items-center px-0">
+                                <span><i class="fas fa-map-marker-alt text-info mr-2"></i>Toplama Noktaları (Adresler)</span>
+                                <span class="badge badge-info badge-pill">@w.PickingLocationCount</span>
+                            </li>
+                            <li class="list-group-item d-flex justify-content-between align-items-center px-0">
+                                <span><i class="fas fa-box text-warning mr-2"></i>Kayıtlı Ürünler (SKU)</span>
+                                <span class="badge badge-warning badge-pill">@w.ProductCount</span>
+                            </li>
+                            <li class="list-group-item d-flex justify-content-between align-items-center px-0">
+                                <span><i class="fas fa-shopping-cart text-primary mr-2"></i>Siparişler</span>
+                                <span class="badge badge-primary badge-pill">@w.OrderCount</span>
+                            </li>
+                            <li class="list-group-item d-flex justify-content-between align-items-center px-0">
+                                <span><i class="fas fa-route text-success mr-2"></i>Optimizasyon Çalıştırmaları</span>
+                                <span class="badge badge-success badge-pill">@w.OptimizationRunCount</span>
+                            </li>
+                            <li class="list-group-item d-flex justify-content-between align-items-center px-0">
+                                <span><i class="fas fa-flask text-secondary mr-2"></i>Deney Senaryoları</span>
+                                <span class="badge badge-secondary badge-pill">@w.ExperimentScenarioCount</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

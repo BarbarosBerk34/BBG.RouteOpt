@@ -45,13 +45,15 @@ public class RouteOptDbContext : IdentityDbContext<
         builder.Entity<AppUser>(entity =>
         {
             entity.ToTable("User");
-            entity.Property(u => u.FullName).HasMaxLength(150);
+            entity.Property(u => u.FullName).HasMaxLength(150).IsRequired();
+            entity.Property(u => u.IsActive).IsRequired().HasDefaultValue(true);
         });
 
         builder.Entity<AppRole>(entity =>
         {
             entity.ToTable("Role");
-            entity.Property(r => r.Description).HasMaxLength(250);
+            entity.Property(r => r.DisplayName).HasMaxLength(100).IsRequired();
+            entity.Property(r => r.Description).HasMaxLength(500);
         });
 
         builder.Entity<IdentityUserRole<Guid>>(entity =>
@@ -81,5 +83,8 @@ public class RouteOptDbContext : IdentityDbContext<
 
         // Fluent API konfigürasyonlarını otomatik uygula
         builder.ApplyConfigurationsFromAssembly(typeof(RouteOptDbContext).Assembly);
+
+        // Başlangıç rolleri, kullanıcıları ve RoleClaim izinlerini tohumla (seed)
+        IdentitySeedData.SeedIdentityData(builder);
     }
 }
