@@ -1,0 +1,334 @@
+@model BBG.RouteOpt.WebUI.Models.Orders.OrderDetailsViewModel
+@{
+    var order = Model.Order;
+    ViewData["Title"] = $"Sipariş Detayı: {order.OrderNumber}";
+}
+
+<section class="section">
+    <div class="section-header d-flex justify-content-between align-items-center">
+        <h1>Sipariş Detayı: <code class="text-primary font-weight-bold">@order.OrderNumber</code></h1>
+        <div class="section-header-breadcrumb">
+            <div class="breadcrumb-item"><a asp-controller="Home" asp-action="Index">Dashboard</a></div>
+            <div class="breadcrumb-item"><a asp-action="Index">Siparişler</a></div>
+            <div class="breadcrumb-item active">@order.OrderNumber</div>
+        </div>
+    </div>
+
+    <div class="section-body">
+        @if (TempData["SuccessMessage"] != null)
+        {
+            <div class="alert alert-success alert-dismissible show fade">
+                <div class="alert-body">
+                    <button class="close" data-dismiss="alert"><span>&times;</span></button>
+                    <i class="fas fa-check-circle mr-2"></i>@TempData["SuccessMessage"]
+                </div>
+            </div>
+        }
+
+        @if (TempData["ErrorMessage"] != null)
+        {
+            <div class="alert alert-danger alert-dismissible show fade">
+                <div class="alert-body">
+                    <button class="close" data-dismiss="alert"><span>&times;</span></button>
+                    <i class="fas fa-exclamation-triangle mr-2"></i>@TempData["ErrorMessage"]
+                </div>
+            </div>
+        }
+
+        <!-- KPI Kartları (Stitch Entegrasyonu) -->
+        <div class="row">
+            <div class="col-lg-3 col-md-6 col-sm-6 col-12">
+                <div class="card card-statistic-1 shadow-sm">
+                    <div class="card-icon bg-primary">
+                        <i class="fas fa-boxes"></i>
+                    </div>
+                    <div class="card-wrap">
+                        <div class="card-header">
+                            <h4>Toplam Ürün Adedi</h4>
+                        </div>
+                        <div class="card-body">
+                            @order.TotalQuantity <span class="text-small text-muted font-normal">(@order.DistinctProductCount Farklı Ürün)</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6 col-sm-6 col-12">
+                <div class="card card-statistic-1 shadow-sm">
+                    <div class="card-icon bg-info">
+                        <i class="fas fa-map-marked-alt"></i>
+                    </div>
+                    <div class="card-wrap">
+                        <div class="card-header">
+                            <h4>Ayrık Toplama Durakları</h4>
+                        </div>
+                        <div class="card-body">
+                            @order.DistinctLocationsCount <span class="text-small text-muted font-normal">Durak</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6 col-sm-6 col-12">
+                <div class="card card-statistic-1 shadow-sm">
+                    <div class="card-icon bg-warning">
+                        <i class="fas fa-weight-hanging"></i>
+                    </div>
+                    <div class="card-wrap">
+                        <div class="card-header">
+                            <h4>Toplam Ağırlık</h4>
+                        </div>
+                        <div class="card-body">
+                            @order.TotalWeight.ToString("F2") <span class="text-small text-muted font-normal">kg</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6 col-sm-6 col-12">
+                <div class="card card-statistic-1 shadow-sm">
+                    <div class="card-icon bg-success">
+                        <i class="fas fa-cube"></i>
+                    </div>
+                    <div class="card-wrap">
+                        <div class="card-header">
+                            <h4>Toplam Hacim</h4>
+                        </div>
+                        <div class="card-body">
+                            @order.TotalVolume.ToString("F4") <span class="text-small text-muted font-normal">m³</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <!-- Sol Kolon: Kalemler Tablosu -->
+            <div class="col-lg-8 col-md-12">
+                <div class="card shadow-sm">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <h4>
+                            <i class="fas fa-list-ol mr-2 text-primary"></i>
+                            Sipariş Kalemleri (@order.Lines.Count Satır)
+                        </h4>
+                        <span class="badge badge-light border">Başlangıç Sıralı (1..@order.Lines.Count)</span>
+                    </div>
+                    <div class="card-body p-0">
+                        <div class="table-responsive">
+                            <table class="table table-striped table-hover mb-0">
+                                <thead class="thead-light">
+                                    <tr>
+                                        <th class="text-center" style="width: 50px;">Sıra</th>
+                                        <th>Ürün (SKU & Adı)</th>
+                                        <th>Toplama Noktası</th>
+                                        <th class="text-center">Hücre (R,C)</th>
+                                        <th class="text-center">Miktar</th>
+                                        <th class="text-right">Ağırlık</th>
+                                        <th class="text-center">Durum</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @if (!order.Lines.Any())
+                                    {
+                                        <tr>
+                                            <td colspan="7" class="text-center py-4 text-muted">
+                                                Bu siparişte ürün kalemi bulunmamaktadır.
+                                            </td>
+                                        </tr>
+                                    }
+                                    @foreach (var line in order.Lines)
+                                    {
+                                        <tr>
+                                            <td class="text-center font-weight-bold">
+                                                <span class="badge badge-primary rounded-circle">@line.InitialSequence</span>
+                                            </td>
+                                            <td>
+                                                <a asp-controller="Products" asp-action="Details" asp-route-id="@line.ProductId" class="font-weight-600 text-dark">
+                                                    <code>@line.ProductSku</code> — @line.ProductName
+                                                </a>
+                                                @if (!string.IsNullOrEmpty(line.ProductCategory))
+                                                {
+                                                    <span class="badge badge-light border ml-1">@line.ProductCategory</span>
+                                                }
+                                            </td>
+                                            <td>
+                                                <a asp-controller="PickingLocations" asp-action="Details" asp-route-id="@line.PickingLocationId" class="font-weight-bold">
+                                                    <code>@line.LocationCode</code>
+                                                </a>
+                                            </td>
+                                            <td class="text-center font-mono font-weight-bold text-primary">
+                                                @line.CellCoordinateText
+                                            </td>
+                                            <td class="text-center font-weight-bold">
+                                                <span class="badge badge-secondary px-2 py-1">@line.Quantity Adet</span>
+                                            </td>
+                                            <td class="text-right text-muted font-weight-500">
+                                                @line.TotalWeight.ToString("F2") kg
+                                            </td>
+                                            <td class="text-center">
+                                                @if (line.IsPicked)
+                                                {
+                                                    <span class="badge badge-success"><i class="fas fa-check mr-1"></i>Toplandı</span>
+                                                }
+                                                else
+                                                {
+                                                    <span class="badge badge-info"><i class="fas fa-clock mr-1"></i>Bekliyor</span>
+                                                }
+                                            </td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sağ Kolon: Başlık, Durum ve Yaşam Döngüsü Bilgileri -->
+            <div class="col-lg-4 col-md-12">
+                <div class="card shadow-sm mb-4">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <h4><i class="fas fa-info-circle mr-2 text-info"></i>Sipariş Bilgileri</h4>
+                        <div>
+                            @switch (order.Status)
+                            {
+                                case OrderStatus.Ready:
+                                    <span class="badge badge-success"><i class="fas fa-check-circle mr-1"></i>Hazır</span>
+                                    break;
+                                case OrderStatus.InProgress:
+                                    <span class="badge badge-warning"><i class="fas fa-spinner fa-spin mr-1"></i>Toplama Aşamasında</span>
+                                    break;
+                                case OrderStatus.Completed:
+                                    <span class="badge badge-primary"><i class="fas fa-box-check mr-1"></i>Tamamlandı</span>
+                                    break;
+                                case OrderStatus.Cancelled:
+                                    <span class="badge badge-danger"><i class="fas fa-ban mr-1"></i>İptal Edildi</span>
+                                    break;
+                            }
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <ul class="list-group list-group-flush">
+                            <li class="list-group-item d-flex justify-content-between align-items-center px-0">
+                                <span class="text-muted"><i class="fas fa-warehouse mr-2"></i>Depo</span>
+                                <span class="font-weight-bold">
+                                    <a asp-controller="Warehouses" asp-action="Details" asp-route-id="@order.WarehouseId">
+                                        @order.WarehouseCode — @order.WarehouseName
+                                    </a>
+                                </span>
+                            </li>
+                            <li class="list-group-item d-flex justify-content-between align-items-center px-0">
+                                <span class="text-muted"><i class="fas fa-flag mr-2"></i>Öncelik</span>
+                                <span>
+                                    @switch (order.Priority)
+                                    {
+                                        case 4:
+                                            <span class="badge badge-danger">Acil (4)</span>
+                                            break;
+                                        case 3:
+                                            <span class="badge badge-warning">Yüksek (3)</span>
+                                            break;
+                                        case 2:
+                                            <span class="badge badge-info">Normal (2)</span>
+                                            break;
+                                        default:
+                                            <span class="badge badge-light border">Düşük (1)</span>
+                                            break;
+                                    }
+                                </span>
+                            </li>
+                            <li class="list-group-item d-flex justify-content-between align-items-center px-0">
+                                <span class="text-muted"><i class="fas fa-calendar-alt mr-2"></i>Sipariş Tarihi</span>
+                                <span class="font-mono">@order.OrderDate.ToString("dd.MM.yyyy")</span>
+                            </li>
+                            <li class="list-group-item d-flex justify-content-between align-items-center px-0">
+                                <span class="text-muted"><i class="fas fa-clock mr-2"></i>Kayıt Tarihi</span>
+                                <span class="font-mono">@order.CreatedAt.ToString("dd.MM.yyyy HH:mm")</span>
+                            </li>
+                            @if (order.PickingStartedAt.HasValue)
+                            {
+                                <li class="list-group-item d-flex justify-content-between align-items-center px-0">
+                                    <span class="text-muted"><i class="fas fa-play mr-2"></i>Toplama Başlangıç</span>
+                                    <span class="font-mono">@order.PickingStartedAt.Value.ToString("dd.MM.yyyy HH:mm")</span>
+                                </li>
+                            }
+                            @if (order.PickingCompletedAt.HasValue)
+                            {
+                                <li class="list-group-item d-flex justify-content-between align-items-center px-0">
+                                    <span class="text-muted"><i class="fas fa-check-double mr-2"></i>Toplama Bitiş</span>
+                                    <span class="font-mono">@order.PickingCompletedAt.Value.ToString("dd.MM.yyyy HH:mm")</span>
+                                </li>
+                            }
+                            @if (!string.IsNullOrEmpty(order.CompletedByUserName))
+                            {
+                                <li class="list-group-item d-flex justify-content-between align-items-center px-0">
+                                    <span class="text-muted"><i class="fas fa-user-check mr-2"></i>Toplayan Personel</span>
+                                    <span class="font-weight-600">@order.CompletedByUserName</span>
+                                </li>
+                            }
+                        </ul>
+
+                        @if (!string.IsNullOrEmpty(order.Notes))
+                        {
+                            <div class="alert alert-light border mt-3 mb-0">
+                                <strong>Notlar / Gerekçe:</strong>
+                                <p class="mb-0 text-small text-muted">@order.Notes</p>
+                            </div>
+                        }
+                    </div>
+                    <div class="card-footer bg-whitesmoke d-flex justify-content-between align-items-center">
+                        <a asp-action="Index" class="btn btn-outline-secondary">
+                            <i class="fas fa-arrow-left mr-1"></i> Listeye Dön
+                        </a>
+                        <div>
+                            @if (Model.CanEdit)
+                            {
+                                <a asp-action="Edit" asp-route-id="@order.Id" class="btn btn-warning mr-1">
+                                    <i class="fas fa-edit mr-1"></i> Düzenle
+                                </a>
+                            }
+                            @if (Model.CanCancel)
+                            {
+                                <button type="button" class="btn btn-danger" data-toggle="modal" data-target="#cancelModal">
+                                    <i class="fas fa-ban mr-1"></i> İptal Et
+                                </button>
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Sipariş İptal Onay Modalı -->
+@if (Model.CanCancel)
+{
+    <div class="modal fade" id="cancelModal" tabindex="-1" role="dialog" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header bg-danger text-white">
+                    <h5 class="modal-title"><i class="fas fa-exclamation-triangle mr-2"></i>Sipariş İptal Onayı</h5>
+                    <button type="button" class="close text-white" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <form method="post" asp-action="Cancel" asp-route-id="@order.Id">
+                    @Html.AntiForgeryToken()
+                    <div class="modal-body">
+                        <p>
+                            <strong class="text-danger font-mono">@order.OrderNumber</strong> numaralı siparişi iptal etmek istediğinize emin misiniz?
+                        </p>
+                        <div class="form-group mb-0">
+                            <label for="cancelReason" class="font-weight-bold">İptal Nedeni (Opsiyonel):</label>
+                            <textarea class="form-control" name="reason" id="cancelReason" rows="2" placeholder="İptal gerekçesini belirtiniz..."></textarea>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-dismiss="modal">Vazgeç</button>
+                        <button type="submit" class="btn btn-danger">
+                            <i class="fas fa-ban mr-1"></i> Siparişi İptal Et
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+}

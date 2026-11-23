@@ -1,0 +1,53 @@
+@startuml
+skinparam dpi 220
+skinparam defaultFontName Arial
+skinparam defaultFontSize 10
+skinparam shadowing false
+
+start
+
+:Kullanıcı sipariş ve depo seçimini gerçekleştirir;
+:Girdi parametreleri ve yetki denetimi doğrulanır;
+
+if (Depo yerleşimi ve ızgara geçerli mi?) then (Hayır)
+    #FFCDD2:Hata Bildir: Depo yerleşimi geçersiz\n(Depot eksik veya hücre sınır hatası);
+    stop
+else (Evet)
+    :Siparişe ait ürün kalemleri ve toplama noktaları sorgulanır;
+endif
+
+if (Tüm ürünlerin tanımlı ve geçerli toplama noktası var mı?) then (Hayır)
+    #FFCDD2:Hata Bildir: Toplama noktası bulunmayan ürün mevcut (FR-003, BR-004);
+    stop
+else (Evet)
+endif
+
+:Depodaki yürünebilir hücrelerden (Walkway, Depot) graf G=(V,E) oluşturulur;
+:Raf toplama noktalarının yürünebilir koridor komşuluğu kontrol edilir;
+
+if (Tüm toplama noktaları Depot'tan koridorlar üzerinden erişilebilir mi?) then (Hayır)
+    #FFCDD2:Hata Bildir: Erişilemeyen toplama noktası tespit edildi\n(Koridor bağlantısı kopuk - PL-05 / BR-006);
+    stop
+else (Evet)
+endif
+
+:Dijkstra algoritması ile Depot ve toplama noktaları\narasındaki en kısa yollar hesaplanır;
+:Çiftler arası mesafe matrisi (Distance Matrix) oluşturulur;
+
+fork
+    :Sipariş geliş sırasına göre Referans Rota mesafesi hesaplanır (Baseline - BR-015);
+fork again
+    :Nearest Neighbor sezgiseli çalıştırılır:\nDepot'tan başla, en yakın ziyaret edilmemiş noktaya git;
+    :2-opt yerel arama algoritması çalıştırılır:\nİki kenar değişimiyle rotayı iyileştir;
+end fork
+
+:Metrikler karşılaştırılır: Toplam Mesafe, Çalışma Süresi (ms), İyileşme Oranı (%);
+:Dijkstra düğüm yolları ile hücre koordinat güzergâhı (RoutePathJson) oluşturulur;
+
+:Optimizasyon çalıştırması (OptimizationRun) ve\nalgoritma sonuçları (OptimizationResult) veritabanına kaydedilir;
+
+:2D Depo Izgara Haritası üzerinde rota güzergâhı ve\nadım adım toplama listesi görselleştirilir;
+
+stop
+
+@enduml

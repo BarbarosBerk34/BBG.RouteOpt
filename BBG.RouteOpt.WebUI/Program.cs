@@ -1,4 +1,5 @@
 using BBG.RouteOpt.Application;
+using BBG.RouteOpt.Application.Common;
 using BBG.RouteOpt.Persistence;
 using BBG.RouteOpt.Persistence.Identity;
 using BBG.RouteOpt.WebUI.Authorization;
@@ -70,5 +71,21 @@ app.MapControllerRoute(
     name: "default",
     pattern: "{controller=Home}/{action=Index}/{id?}")
     .WithStaticAssets();
+
+// Seed demo data in Development/Test environments
+if (app.Environment.IsDevelopment() || app.Environment.IsEnvironment("Test"))
+{
+    using var scope = app.Services.CreateScope();
+    try
+    {
+        var seeder = scope.ServiceProvider.GetRequiredService<IDemoDataSeeder>();
+        await seeder.SeedAsync();
+    }
+    catch (Exception ex)
+    {
+        var logger = scope.ServiceProvider.GetRequiredService<ILogger<Program>>();
+        logger.LogError(ex, "An error occurred while seeding demo data.");
+    }
+}
 
 app.Run();

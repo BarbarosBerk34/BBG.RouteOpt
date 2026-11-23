@@ -1,0 +1,135 @@
+@startuml
+skinparam dpi 220
+skinparam defaultFontName Arial
+skinparam defaultFontSize 9
+skinparam shadowing false
+
+entity "WarehouseTemplates" as WT {
+    * Id : uniqueidentifier <<PK>>
+    --
+    * Code : nvarchar(50)
+    * Name : nvarchar(150)
+    * RowCount / ColumnCount : int
+}
+
+entity "Warehouses" as WH {
+    * Id : uniqueidentifier <<PK>>
+    --
+    TemplateId : uniqueidentifier <<FK>>
+    * Code / Name : nvarchar
+    * RowCount / ColumnCount : int
+    * Width / Length : float
+}
+
+entity "WarehouseCells" as WC {
+    * Id : uniqueidentifier <<PK>>
+    --
+    * WarehouseId : uniqueidentifier <<FK>>
+    * Row / Column : int
+    * CellType / IsAccessible
+}
+
+entity "PickingLocations" as PL {
+    * Id : uniqueidentifier <<PK>>
+    --
+    * WarehouseId : uniqueidentifier <<FK>>
+    * WarehouseCellId : uniqueidentifier <<FK>>
+    * LocationCode : nvarchar(50)
+    * Side : int
+}
+
+entity "Products" as PR {
+    * Id : uniqueidentifier <<PK>>
+    --
+    * WarehouseId : uniqueidentifier <<FK>>
+    * PickingLocationId : uniqueidentifier <<FK>>
+    * Sku / Name / Weight / Volume
+}
+
+entity "Orders" as ORD {
+    * Id : uniqueidentifier <<PK>>
+    --
+    * WarehouseId : uniqueidentifier <<FK>>
+    * OrderNumber : nvarchar(50)
+    * Status : int
+    * Priority : int
+    * OrderDate : datetime2
+}
+
+entity "OrderLines" as ORL {
+    * Id : uniqueidentifier <<PK>>
+    --
+    * OrderId : uniqueidentifier <<FK>>
+    * ProductId : uniqueidentifier <<FK>>
+    * PickingLocationId : uniqueidentifier <<FK>>
+    * Quantity / InitialSequence : int
+    * IsPicked : bit
+}
+
+entity "OptimizationRuns" as ORUN {
+    * Id : uniqueidentifier <<PK>>
+    --
+    OrderId : uniqueidentifier <<FK>>
+    * WarehouseId : uniqueidentifier <<FK>>
+    * RunNumber / ExecutedAt
+    * AlgorithmVersion / InputSnapshotJson
+}
+
+entity "OptimizationResults" as ORES {
+    * Id : uniqueidentifier <<PK>>
+    --
+    * OptimizationRunId : uniqueidentifier <<FK>>
+    * AlgorithmType : int
+    * TotalDistance : float
+    * ExecutionTimeMs : float
+    * ImprovementPercentage : float
+    * VisitSequenceJson / RoutePathJson
+}
+
+entity "ExperimentScenarios" as ESC {
+    * Id : uniqueidentifier <<PK>>
+    --
+    WarehouseId / TemplateId : <<FK>>
+    * Name : nvarchar(150)
+    * OrderCount / ItemsPerOrder : int
+    Seed : int
+    * ParametersJson : nvarchar(max)
+}
+
+entity "ExperimentRuns" as ERUN {
+    * Id : uniqueidentifier <<PK>>
+    --
+    * ScenarioId : uniqueidentifier <<FK>>
+    * RunNumber : int
+    * Status / ExecutionDurationMs
+    * InputSnapshotJson : nvarchar(max)
+}
+
+entity "ExperimentResults" as ERES {
+    * Id : uniqueidentifier <<PK>>
+    --
+    * ExperimentRunId : uniqueidentifier <<FK>>
+    * AlgorithmType : int
+    * TotalDistance / ExecutionTimeMs
+    * ImprovementPercentage : float
+}
+
+WT |o..o{ WH : "[SetNull]"
+WH ||--|{ WC : "[Cascade]"
+WH ||--o{ PL : "[Restrict]"
+WC ||--o{ PL : "[Restrict]"
+WH ||--o{ PR : "[Restrict]"
+PL ||--o{ PR : "[Restrict]"
+WH ||--o{ ORD : "[Restrict]"
+ORD ||--|{ ORL : "[Cascade]"
+PR ||--o{ ORL : "[Restrict]"
+PL ||--o{ ORL : "[Restrict]"
+WH ||--o{ ORUN : "[Restrict]"
+ORD |o..o{ ORUN : "[Restrict]"
+ORUN ||--|{ ORES : "[Cascade]"
+WH |o..o{ ESC : "[Restrict]"
+WT |o..o{ ESC : "[SetNull]"
+ESC ||--|{ ERUN : "[Restrict]"
+ERUN ||--|{ ERES : "[Cascade]"
+
+@enduml

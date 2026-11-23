@@ -299,4 +299,51 @@ public static class PermissionCatalog
         Permissions.Picking.Start,
         Permissions.Picking.Complete
     };
+
+    /// <summary>
+    /// Viewer (Görüntüleyici) rolü için varsayılan yetkiler (Salt Okunur).
+    /// Yazma, silme, yönetme veya optimizasyon çalıştırma yetkisi içermez.
+    /// </summary>
+    public static IReadOnlyList<string> GetViewerPermissions() => new[]
+    {
+        Permissions.Dashboard.View,
+
+        Permissions.Warehouses.View,
+        Permissions.WarehouseLayouts.View,
+
+        Permissions.Products.View,
+        Permissions.PickingLocations.View,
+
+        Permissions.Orders.View,
+
+        Permissions.Optimizations.View,
+        Permissions.Experiments.View,
+        Permissions.Picking.View
+    };
+
+    /// <summary>
+    /// Rol adına göre varsayılan yetki listesini döner.
+    /// </summary>
+    public static IReadOnlyList<string> GetDefaultPermissionsForRole(string? roleName)
+    {
+        if (string.IsNullOrWhiteSpace(roleName))
+            return Array.Empty<string>();
+
+        if (roleName.Equals(SystemRoles.Admin, StringComparison.OrdinalIgnoreCase))
+            return GetAdminPermissions();
+
+        if (roleName.Equals(SystemRoles.WarehouseManager, StringComparison.OrdinalIgnoreCase))
+            return GetWarehouseManagerPermissions();
+
+        if (roleName.Equals(SystemRoles.Researcher, StringComparison.OrdinalIgnoreCase))
+            return GetResearcherPermissions();
+
+        if (roleName.Equals(SystemRoles.Picker, StringComparison.OrdinalIgnoreCase))
+            return GetPickerPermissions();
+
+        if (roleName.Equals(SystemRoles.Viewer, StringComparison.OrdinalIgnoreCase))
+            return GetViewerPermissions();
+
+        return Array.Empty<string>();
+    }
 }

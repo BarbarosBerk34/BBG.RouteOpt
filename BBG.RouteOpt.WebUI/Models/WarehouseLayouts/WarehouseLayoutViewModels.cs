@@ -1,3 +1,4 @@
+using BBG.RouteOpt.Application.Graph;
 using BBG.RouteOpt.Application.WarehouseLayouts;
 using BBG.RouteOpt.Application.Warehouses;
 
@@ -13,5 +14,11 @@ public class WarehouseLayoutIndexViewModel
 public class WarehouseLayoutDesignViewModel
 {
     public WarehouseLayoutDto Layout { get; set; } = null!;
+    public bool CanManage { get; set; }
+}
+
+public class WarehouseLayoutGraphViewModel
+{
+    public WarehouseGraphDto GraphDto { get; set; } = null!;
     public bool CanManage { get; set; }
 }

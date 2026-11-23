@@ -1,4 +1,5 @@
 using BBG.RouteOpt.Application.Common;
+using BBG.RouteOpt.Application.Graph;
 using BBG.RouteOpt.Domain.Entities;
 using BBG.RouteOpt.Domain.Enums;
 
@@ -6,11 +7,13 @@ namespace BBG.RouteOpt.Application.WarehouseLayouts;
 
 /// <summary>
 /// Depo ızgara hücrelerinin yürünebilirlik, komşuluk ve Depot'tan erişilebilirlik (BFS) doğrulamalarını yürüten servis.
-/// PL-05 kuralı uyarınca toplama noktası atanacak raf hücrelerinin erişilebilirliğini bağımsız doğrular.
-/// İleride Task 04 graf servisine kolayca aktarılacak şekilde tasarlanmıştır.
+/// PL-05 ve OR-03 kuralları uyarınca toplama noktası atanacak raf hücrelerinin erişilebilirliğini bağımsız doğrular.
+/// Merkezi graf altyapısı (WarehouseGraphOptions) ile uyumlu olarak çalışır.
 /// </summary>
 public static class WarehouseAccessibilityValidator
 {
+    private static readonly WarehouseGraphOptions DefaultOptions = new();
+
     private static readonly (int dRow, int dCol)[] OrthogonalDirections = new[]
     {
         (-1, 0), // Yukarı
@@ -29,6 +32,21 @@ public static class WarehouseAccessibilityValidator
         int rowCount,
         int columnCount)
     {
+        return ValidateRackAccessibility(targetRackCell, allCells, rowCount, columnCount, DefaultOptions);
+    }
+
+    /// <summary>
+    /// Graf seçeneklerini dikkate alarak bir raf hücresinin Depot'tan erişilebilirliğini doğrular.
+    /// </summary>
+    public static ServiceResult ValidateRackAccessibility(
+        WarehouseCell targetRackCell,
+        IEnumerable<WarehouseCell> allCells,
+        int rowCount,
+        int columnCount,
+        WarehouseGraphOptions? options)
+    {
+        options ??= DefaultOptions;
+
         if (targetRackCell.CellType != WarehouseCellType.StorageRack)
         {
             return ServiceResult.Failure($"Toplama noktası yalnızca Depolama Rafı (StorageRack) tipindeki bir hücreye atanabilir. Seçilen hücre tipi: {targetRackCell.CellType}.");
@@ -38,6 +56,11 @@ public static class WarehouseAccessibilityValidator
         if (depotCell == null)
         {
             return ServiceResult.Failure("Depo yerleşiminde tanımlı bir başlangıç/bitiş noktası (Depot) bulunmamaktadır. Toplama noktası eklemeden önce yerleşimde bir Depot tanımlanmalıdır.");
+        }
+
+        if (!depotCell.IsAccessible)
+        {
+            return ServiceResult.Failure("Depot hücresi erişime kapalıdır (IsAccessible=false).");
         }
 
         var cellMap = allCells.ToDictionary(c => (c.Row, c.Column));
@@ -51,7 +74,7 @@ public static class WarehouseAccessibilityValidator
 
             if (nRow >= 0 && nRow < rowCount && nCol >= 0 && nCol < columnCount)
             {
-                if (cellMap.TryGetValue((nRow, nCol), out var neighbor) && IsWalkableCell(neighbor))
+                if (cellMap.TryGetValue((nRow, nCol), out var neighbor) && IsWalkableCell(neighbor, options))
                 {
                     walkableNeighbors.Add(neighbor);
                 }
@@ -84,7 +107,7 @@ public static class WarehouseAccessibilityValidator
                 if (nextRow >= 0 && nextRow < rowCount && nextCol >= 0 && nextCol < columnCount)
                 {
                     var nextCoord = (nextRow, nextCol);
-                    if (!visited.Contains(nextCoord) && cellMap.TryGetValue(nextCoord, out var nextCell) && IsWalkableCell(nextCell))
+                    if (!visited.Contains(nextCoord) && cellMap.TryGetValue(nextCoord, out var nextCell) && IsWalkableCell(nextCell, options))
                     {
                         visited.Add(nextCoord);
                         queue.Enqueue(nextCoord);
@@ -105,15 +128,15 @@ public static class WarehouseAccessibilityValidator
     }
 
     /// <summary>
-    /// Bir hücrenin sipariş toplayıcı tarafından yürünebilir olup olmadığını kontrol eder.
-    /// Koridor (Walkway), Depot ve Paketleme İstasyonu yürünebilirdir.
+    /// Bir hücrenin merkezi graf kurallarına göre toplayıcı tarafından yürünebilir olup olmadığını kontrol eder.
     /// </summary>
-    public static bool IsWalkableCell(WarehouseCell cell)
-    {
-        if (!cell.IsAccessible) return false;
+    public static bool IsWalkableCell(WarehouseCell cell) => IsWalkableCell(cell, DefaultOptions);
 
-        return cell.CellType == WarehouseCellType.Walkway ||
-               cell.CellType == WarehouseCellType.Depot ||
-               cell.CellType == WarehouseCellType.PackingStation;
+    /// <summary>
+    /// Belirtilen graf seçeneklerine göre bir hücrenin toplayıcı tarafından yürünebilir olup olmadığını kontrol eder.
+    /// </summary>
+    public static bool IsWalkableCell(WarehouseCell cell, WarehouseGraphOptions? options)
+    {
+        return (options ?? DefaultOptions).IsCellWalkable(cell.CellType, cell.IsAccessible);
     }
 }

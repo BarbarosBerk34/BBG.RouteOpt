@@ -1,0 +1,80 @@
+@startuml
+skinparam dpi 220
+skinparam defaultFontName Arial
+skinparam defaultFontSize 11
+skinparam packageStyle rectangle
+skinparam shadowing false
+skinparam actorStyle awesome
+
+skinparam usecase {
+    BackgroundColor #F0F4F8
+    BorderColor #2B4C7E
+    ArrowColor #2B4C7E
+}
+skinparam actor {
+    BackgroundColor #E2E8F0
+    BorderColor #1E293B
+}
+
+left to right direction
+
+actor "Depo Yöneticisi" as DM
+actor "Sipariş Toplama Personeli" as OP
+actor "Araştırmacı / Sistem Kullanıcısı" as RS
+actor "Sistem Yöneticisi" as SA
+
+rectangle "RouteOpt Rota Optimizasyon Sistemi" {
+    package "Depo ve Konum Yönetimi" {
+        usecase "UC-001: Depo Yerleşimi\nOluşturma ve Düzenleme" as UC001
+        usecase "UC-002: Ürün ve Toplama\nNoktası Tanımlama" as UC002
+    }
+
+    package "Sipariş ve Rota Yönetimi" {
+        usecase "UC-003: Sipariş Oluşturma\nve Yönetme" as UC003
+        usecase "UC-004: Referans Rota\nHesaplama (Başlangıç Sırası)" as UC004
+        usecase "UC-005: Nearest Neighbor\nRota Hesaplama" as UC005
+        usecase "UC-006: 2-opt ile\nRota İyileştirme" as UC006
+        usecase "UC-007: Rota Sonuçlarını\nKarşılaştırma" as UC007
+        usecase "UC-008: Güzergâh\nGörselleştirme (2D Harita)" as UC008
+        usecase "UC-009: Rota Çıktısı Alma\nve Toplama Listesi" as UC009
+    }
+
+    package "Deneysel Değerlendirme ve Kıyaslama" {
+        usecase "UC-010: Toplu Deney\nSenaryosu Çalıştırma" as UC010
+        usecase "UC-011: Deney Sonuçlarını\nDışa Aktarma (CSV/Excel)" as UC011
+    }
+
+    package "Sistem Yönetimi ve Güvenlik" {
+        usecase "UC-012: Kullanıcı ve\nRol/Yetki Yönetimi" as UC012
+        usecase "UC-013: Sistem Parametrelerini\nYapılandırma" as UC013
+    }
+}
+
+DM --> UC001
+DM --> UC002
+DM --> UC003
+DM --> UC007
+DM --> UC008
+
+OP --> UC008
+OP --> UC009
+
+RS --> UC004
+RS --> UC005
+RS --> UC006
+RS --> UC007
+RS --> UC010
+RS --> UC011
+
+SA --> UC012
+SA --> UC013
+
+UC006 ..> UC005 : <<extend>>
+UC007 ..> UC004 : <<include>>
+UC007 ..> UC005 : <<include>>
+UC007 ..> UC006 : <<include>>
+UC008 ..> UC007 : <<extend>>
+UC009 ..> UC008 : <<extend>>
+UC011 ..> UC010 : <<extend>>
+
+@enduml

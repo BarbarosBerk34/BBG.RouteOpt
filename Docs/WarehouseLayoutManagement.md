@@ -117,8 +117,9 @@ catch (Exception)
 
 ---
 
-## 6. Gelecek Görev Bağlantısı
+## 6. Topolojik Rota Grafı ve Gelecek Görev Bağlantısı
 
-Bu görev kapsamında graf oluşturma ve en kısa yol algoritmaları geliştirilmemiştir:
-- **Task 04 (Graf Oluşturma & Dijkstra):** Bu yerleşimde oluşturulan `Walkway` ve `Depot` hücreleri komşuluk ilişkilerine göre düğümlere (node) ve kenarlara (edge) dönüştürülecektir.
-- **Task 05 (NN & 2-Opt):** Depot noktasından başlayıp tüm toplama noktalarını dolaşarak Depot'a dönen rotalar hesaplanacaktır.
+Task 04 kapsamında, bu yerleşimde oluşturulan `Walkway` ve `Depot` hücreleri komşuluk ilişkilerine göre düğümlere (`GraphNode`) ve 4 yönlü fiziksel mesafeli yönsüz kenarlara (`GraphEdge`) dönüştürülmüştür:
+- **Graf Modeli & Analiz Ekranı:** Ayrıntılı bilgi ve görselleştirme için [Depo Graf Modeli (Warehouse Graph Model)](file:///C:/Users/berkg/Projects/Dotnet/BBG.RouteOpt/Docs/WarehouseGraphModel.md) dokümanına bakınız.
+- **Task 05 (Dijkstra & Mesafe Matrisi):** Depot ve tüm toplama noktaları arasındaki en kısa yol ve mesafe matrisi graf üzerinden hesaplanacaktır.
+- **Task 06 (NN & 2-Opt):** Depot noktasından başlayıp siparişteki tüm ürün lokasyonlarını dolaşarak Depot'a dönen rotalar hesaplanacaktır.

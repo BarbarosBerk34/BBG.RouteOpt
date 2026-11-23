@@ -10,7 +10,7 @@ namespace BBG.RouteOpt.Persistence.Context;
 /// RouteOpt veri tabanı bağlamı.
 /// ASP.NET Core Identity ve uygulama domain entity'lerini tek bir DbContext üzerinde yönetir.
 /// </summary>
-public class RouteOptDbContext : IdentityDbContext<
+public class RouteOptDbContext(DbContextOptions<RouteOptDbContext> options) : IdentityDbContext<
     AppUser,
     AppRole,
     Guid,
@@ -18,12 +18,8 @@ public class RouteOptDbContext : IdentityDbContext<
     IdentityUserRole<Guid>,
     IdentityUserLogin<Guid>,
     IdentityRoleClaim<Guid>,
-    IdentityUserToken<Guid>>
+    IdentityUserToken<Guid>>(options)
 {
-    public RouteOptDbContext(DbContextOptions<RouteOptDbContext> options) : base(options)
-    {
-    }
-
     public DbSet<WarehouseTemplate> WarehouseTemplates => Set<WarehouseTemplate>();
     public DbSet<Warehouse> Warehouses => Set<Warehouse>();
     public DbSet<WarehouseCell> WarehouseCells => Set<WarehouseCell>();
@@ -44,41 +40,41 @@ public class RouteOptDbContext : IdentityDbContext<
         // Kural: Varsayılan 'AspNet' tablo öneklerini kullanma, belirtilen tablo isimlerini ata
         builder.Entity<AppUser>(entity =>
         {
-            entity.ToTable("User");
+            entity.ToTable("Users");
             entity.Property(u => u.FullName).HasMaxLength(150).IsRequired();
             entity.Property(u => u.IsActive).IsRequired().HasDefaultValue(true);
         });
 
         builder.Entity<AppRole>(entity =>
         {
-            entity.ToTable("Role");
+            entity.ToTable("Roles");
             entity.Property(r => r.DisplayName).HasMaxLength(100).IsRequired();
             entity.Property(r => r.Description).HasMaxLength(500);
         });
 
         builder.Entity<IdentityUserRole<Guid>>(entity =>
         {
-            entity.ToTable("UserRole");
+            entity.ToTable("UserRoles");
         });
 
         builder.Entity<IdentityUserClaim<Guid>>(entity =>
         {
-            entity.ToTable("UserClaim");
+            entity.ToTable("UserClaims");
         });
 
         builder.Entity<IdentityUserLogin<Guid>>(entity =>
         {
-            entity.ToTable("UserLogin");
+            entity.ToTable("UserLogins");
         });
 
         builder.Entity<IdentityUserToken<Guid>>(entity =>
         {
-            entity.ToTable("UserToken");
+            entity.ToTable("UserTokens");
         });
 
         builder.Entity<IdentityRoleClaim<Guid>>(entity =>
         {
-            entity.ToTable("RoleClaim");
+            entity.ToTable("RoleClaims");
         });
 
         // Fluent API konfigürasyonlarını otomatik uygula

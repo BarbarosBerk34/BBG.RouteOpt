@@ -1,0 +1,73 @@
+@startuml
+skinparam dpi 220
+skinparam defaultFontName Arial
+skinparam defaultFontSize 10
+skinparam shadowing false
+
+actor "Depo Yöneticisi\n(İstemci Tarayıcı)" as Client
+participant "WarehouseLayoutsController\n(WebUI)" as Ctrl
+participant "WarehouseLayoutService\n(Persistence)" as Svc
+participant "RouteOptDbContext\n(EF Core)" as Db
+database "SQL Server DB" as SQL
+
+Client -> Ctrl : AJAX POST /WarehouseLayouts/Design\n(SaveWarehouseLayoutDto - JSON)
+activate Ctrl
+
+Ctrl -> Ctrl : ModelState ve AntiForgery Doğrulaması
+
+Ctrl -> Svc : SaveLayoutAsync(dto, cancellationToken)
+activate Svc
+
+Svc -> Db : Database.BeginTransactionAsync()
+activate Db
+Db -> SQL : BEGIN TRANSACTION
+deactivate Db
+
+Svc -> Db : Warehouses.FindAsync(warehouseId)
+activate Db
+Db --> Svc : warehouse (RowCount, ColumnCount)
+deactivate Db
+
+Svc -> Svc : Sınır Kontrolü (0 <= Row < RowCount, 0 <= Col < ColumnCount)
+Svc -> Svc : Tekil Depot Kontrolü (DepotCount == 1 - BR-011)
+
+Svc -> Db : PickingLocations.Where(WarehouseId == id).ToListAsync()
+activate Db
+Db --> Svc : activePickingLocations (Hücre Koruması)
+deactivate Db
+
+Svc -> Svc : Lokasyon Tanımlı Hücrelerin StorageRack Dışına\nDeğiştirilmediğini Doğrula (PL-05 Koruması)
+
+Svc -> Db : WarehouseCells.Where(WarehouseId == id).ToListAsync()
+activate Db
+Db --> Svc : existingCells
+deactivate Db
+
+loop Gelen hücre verilerini işle
+    alt Mevcut hücre güncelleniyor
+        Svc -> Svc : CellType, XCoordinate, YCoordinate, IsAccessible güncelle
+    else Yeni hücre ekleniyor
+        Svc -> Db : WarehouseCells.Add(newCell)
+    end
+end
+
+Svc -> Db : Yetim kalan hücreleri sil (Remove)
+
+Svc -> Db : SaveChangesAsync(cancellationToken)
+activate Db
+Db -> SQL : INSERT / UPDATE / DELETE SQL İfadeleri
+SQL --> Db : Etkilenen Kayıt Sayısı
+deactivate Db
+
+Svc -> Db : transaction.CommitAsync()
+activate Db
+Db -> SQL : COMMIT TRANSACTION
+deactivate Db
+
+Svc --> Ctrl : ServiceResult.Success()
+deactivate Svc
+
+Ctrl --> Client : HTTP 200 OK (JSON: { success: true, message: "Başarıyla kaydedildi." })
+deactivate Ctrl
+
+@enduml

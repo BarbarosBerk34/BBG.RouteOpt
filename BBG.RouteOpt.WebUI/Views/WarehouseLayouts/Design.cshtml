@@ -227,6 +227,9 @@
                                 <i class="fas fa-undo mr-1"></i> Sıfırla
                             </button>
                         }
+                        <a asp-action="Graph" asp-route-id="@layout.WarehouseId" class="btn btn-outline-info mr-1" title="Topolojik Rota Grafı Analizi">
+                            <i class="fas fa-project-diagram mr-1"></i> Graf Analizi
+                        </a>
                         <a asp-controller="Warehouses" asp-action="Details" asp-route-id="@layout.WarehouseId" class="btn btn-outline-secondary">
                             <i class="fas fa-arrow-left mr-1"></i> Depo Detayı
                         </a>

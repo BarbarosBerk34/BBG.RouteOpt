@@ -1,0 +1,54 @@
+@startuml
+skinparam dpi 220
+skinparam defaultFontName Arial
+skinparam defaultFontSize 11
+skinparam packageStyle rectangle
+skinparam shadowing false
+
+skinparam package {
+    BackgroundColor #F8FAFC
+    BorderColor #2B4C7E
+}
+
+package "Sunum Katmanı\nRouteOpt.WebUI" as UI #EFF6FF {
+    component "ASP.NET Core 10 MVC Controllers\n(Warehouses, Layouts, PickingLocations, Products, Roles)" as Ctrls
+    component "Razor Views ve Otika Light UI\n(2D Izgara Editörü, Dashboard, Listeler)" as Views
+    component "Özel Yetkilendirme Altyapısı\n([HasPermission], PermissionPolicyProvider, ClaimsPrincipal)" as AuthUI
+}
+
+package "Uygulama Katmanı\nRouteOpt.Application" as App #F0FDF4 {
+    component "Servis Sözleşmeleri (Interfaces)\n(IWarehouseService, IWarehouseLayoutService, IPickingLocationService, IProductService)" as Interfaces
+    component "Veri Transfer Nesneleri (DTOs) ve Sonuç Deseni\n(WarehouseDto, WarehouseLayoutDto, ServiceResult)" as DTOs
+    component "Yetkilendirme Sözleşmesi ve Katalog\n(PermissionCatalog, IPermissionEvaluator, Permissions)" as PermCat
+    component "İş Mantığı ve Doğrulama Kuralları\n(WarehouseAccessibilityValidator, Tekil Depot Doğrulaması)" as Validators
+}
+
+package "Çekirdek Etki Alanı Katmanı\nRouteOpt.Domain" as Dom #FEF3C7 {
+    component "Temel Varlıklar (Domain Entities)\n(Warehouse, WarehouseCell, WarehouseTemplate, Product, PickingLocation, BaseEntity)" as Entities
+    component "Gelecek Rota ve Deney Varlıkları (Designed)\n(Order, OrderLine, OptimizationRun, OptimizationResult, ExperimentScenario...)" as FutureEnt
+    component "Sabitler ve Tipler (Domain Enums)\n(WarehouseCellType, LocationSide, OrderStatus, RoutingAlgorithmType)" as Enums
+}
+
+package "Kalıcılık Katmanı\nRouteOpt.Persistence" as Pers #FDF2F8 {
+    component "Veri Tabanı Bağlamı (RouteOptDbContext)\n(EF Core 10.0, Fluent API Configurations)" as DbCtx
+    component "Servis Gerçekleştirmeleri (EF Core Services)\n(WarehouseService, WarehouseLayoutService, ProductService, PickingLocationService)" as Services
+    component "Identity Güvenlik ve Tohumlama\n(AppUser, AppRole, IdentitySeedData, Migration Yönetimi)" as Ident
+    database "Microsoft SQL Server 2022\nDeveloper Edition" as DB
+}
+
+package "Altyapı Katmanı (Infrastructure)\nRouteOpt.Infrastructure" as Infra #F5F3FF {
+    component "Graf Tabanlı En Kısa Yol Motoru (Tasarım)\n(Dijkstra En Kısa Yol Hesaplayıcısı, Mesafe Matrisi)" as GraphEng
+    component "Sezgisel Rota Optimizasyon Motoru (Tasarım)\n(Nearest Neighbor Sezgiseli, 2-opt İyileştirme Motoru)" as OptEng
+    component "Akademik Dışa Aktarma ve Raporlama (Tasarım)\n(CSV / Excel Benchmark Exporter, SVG Rota Çizici)" as Exporters
+}
+
+UI --> App : "Çağırır (DTO / Interface)"
+UI --> Pers : "Dependency Injection ve Startup"
+Pers ..|> Interfaces : "İmplemente Eder"
+Pers --> Dom : "Haritalar (Entities / Enums)"
+Pers --> DB : "SQL / T-SQL Sorgulama"
+App --> Dom : "Referans Alır"
+Infra ..|> Interfaces : "Algoritma Servislerini Bağlar"
+Infra --> Dom : "Graf Modelini Kullanır"
+
+@enduml

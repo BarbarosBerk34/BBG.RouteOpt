@@ -1,0 +1,408 @@
+@model BBG.RouteOpt.WebUI.Models.Orders.CreateOrderViewModel
+@{
+    ViewData["Title"] = "Yeni Sipariş Oluştur";
+}
+
+<section class="section">
+    <div class="section-header d-flex justify-content-between align-items-center">
+        <h1>Yeni Sipariş Oluştur</h1>
+        <div class="section-header-breadcrumb">
+            <div class="breadcrumb-item"><a asp-controller="Home" asp-action="Index">Dashboard</a></div>
+            <div class="breadcrumb-item"><a asp-action="Index">Siparişler</a></div>
+            <div class="breadcrumb-item active">Yeni Sipariş</div>
+        </div>
+    </div>
+
+    <div class="section-body">
+        <form asp-action="Create" method="post" id="orderForm">
+            @Html.AntiForgeryToken()
+            <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+
+            <div class="row">
+                <!-- Sol Kolon: Temel Sipariş Bilgileri -->
+                <div class="col-lg-4 col-md-12">
+                    <div class="card card-primary shadow-sm">
+                        <div class="card-header">
+                            <h4><i class="fas fa-file-invoice mr-2 text-primary"></i>Sipariş Başlığı</h4>
+                        </div>
+                        <div class="card-body">
+                            <!-- Depo Seçimi -->
+                            <div class="form-group">
+                                <label asp-for="WarehouseId" class="font-weight-bold">
+                                    Depo <span class="text-danger">*</span>
+                                </label>
+                                <select asp-for="WarehouseId" asp-items="Model.AvailableWarehouses" class="form-control select2" id="warehouseSelect">
+                                    <option value="">-- Depo Seçiniz --</option>
+                                </select>
+                                <span asp-validation-for="WarehouseId" class="text-danger"></span>
+                            </div>
+
+                            <!-- Sipariş Numarası -->
+                            <div class="form-group">
+                                <label asp-for="OrderNumber" class="font-weight-bold">
+                                    Sipariş Numarası <span class="text-danger">*</span>
+                                </label>
+                                <div class="input-group">
+                                    <div class="input-group-prepend">
+                                        <div class="input-group-text"><i class="fas fa-barcode"></i></div>
+                                    </div>
+                                    <input asp-for="OrderNumber" class="form-control font-mono font-weight-bold" id="orderNumberInput" placeholder="SIP-2026-0001" />
+                                </div>
+                                <span asp-validation-for="OrderNumber" class="text-danger"></span>
+                                <small class="form-text text-muted">Sistem genelinde benzersiz olmalıdır.</small>
+                            </div>
+
+                            <!-- Öncelik ve Tarih -->
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label asp-for="Priority" class="font-weight-bold">Öncelik</label>
+                                        <select asp-for="Priority" class="form-control">
+                                            <option value="1">Düşük (1)</option>
+                                            <option value="2">Normal (2)</option>
+                                            <option value="3">Yüksek (3)</option>
+                                            <option value="4">Acil (4)</option>
+                                        </select>
+                                        <span asp-validation-for="Priority" class="text-danger"></span>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label asp-for="OrderDate" class="font-weight-bold">Tarih</label>
+                                        <input asp-for="OrderDate" class="form-control" type="date" value="@Model.OrderDate.ToString("yyyy-MM-dd")" />
+                                        <span asp-validation-for="OrderDate" class="text-danger"></span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Notlar -->
+                            <div class="form-group mb-0">
+                                <label asp-for="Notes" class="font-weight-bold">Sipariş Notları</label>
+                                <textarea asp-for="Notes" class="form-control" rows="3" placeholder="Sipariş veya müşteri notu..."></textarea>
+                                <span asp-validation-for="Notes" class="text-danger"></span>
+                            </div>
+                        </div>
+
+                        <!-- Canlı Özet Sayaçları (Stitch Entegrasyonu) -->
+                        <div class="card-footer bg-whitesmoke">
+                            <h6 class="font-weight-bold text-dark mb-2">Canlı Sipariş Özeti</h6>
+                            <div class="d-flex justify-content-between mb-1 text-small">
+                                <span class="text-muted">Farklı Ürün:</span>
+                                <strong id="summaryDistinctProducts">0 Kalem</strong>
+                            </div>
+                            <div class="d-flex justify-content-between mb-1 text-small">
+                                <span class="text-muted">Toplam Adet:</span>
+                                <strong id="summaryTotalQuantity">0 Adet</strong>
+                            </div>
+                            <div class="d-flex justify-content-between mb-1 text-small">
+                                <span class="text-muted">Toplam Ağırlık:</span>
+                                <strong id="summaryTotalWeight">0.00 kg</strong>
+                            </div>
+                            <div class="d-flex justify-content-between text-small">
+                                <span class="text-muted">Ayrık Duraklar:</span>
+                                <strong id="summaryDistinctLocations" class="text-primary font-mono">0 Durak</strong>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sağ Kolon: Ürün Ekleme ve Kalem Listesi -->
+                <div class="col-lg-8 col-md-12">
+                    <!-- Ürün Seçici Kartı (Stitch Tasarımından) -->
+                    <div class="card shadow-sm mb-4">
+                        <div class="card-header bg-light">
+                            <h4><i class="fas fa-cart-plus mr-2 text-primary"></i>Ürün Kataloğundan Kalem Ekle</h4>
+                        </div>
+                        <div class="card-body py-3">
+                            <div class="form-row align-items-end">
+                                <div class="col-md-7 mb-2 mb-md-0">
+                                    <label class="font-weight-bold text-small">Eklenecek Ürün (Depo Aktif Kataloğu):</label>
+                                    <select id="productSelect" class="form-control select2">
+                                        <option value="">-- Önce Depo Seçiniz --</option>
+                                        @foreach (var p in Model.AvailableProducts)
+                                        {
+                                            <option value="@p.Id"
+                                                    data-sku="@p.Sku"
+                                                    data-name="@p.Name"
+                                                    data-location="@p.LocationCode"
+                                                    data-coord="@p.CoordinateText"
+                                                    data-weight="@p.Weight"
+                                                    data-volume="@p.Volume">
+                                                @p.DisplayText
+                                            </option>
+                                        }
+                                    </select>
+                                </div>
+                                <div class="col-md-2 mb-2 mb-md-0">
+                                    <label class="font-weight-bold text-small">Miktar:</label>
+                                    <input type="number" id="quantityInput" class="form-control text-center font-weight-bold" min="1" value="1" />
+                                </div>
+                                <div class="col-md-3">
+                                    <button type="button" class="btn btn-primary btn-block" id="btnAddLine">
+                                        <i class="fas fa-plus mr-1"></i> Kalem Ekle
+                                    </button>
+                                </div>
+                            </div>
+                            <div id="productAlertArea" class="mt-2"></div>
+                        </div>
+                    </div>
+
+                    <!-- Kalem Tablosu -->
+                    <div class="card shadow-sm">
+                        <div class="card-header d-flex justify-content-between align-items-center">
+                            <h4>
+                                <i class="fas fa-list-ol mr-2 text-primary"></i>
+                                Sipariş Kalemleri (<span id="lineCountBadge">0</span>)
+                            </h4>
+                            <span class="badge badge-info">1'den Başlayan Kesintisiz Sıra (OR-05)</span>
+                        </div>
+                        <div class="card-body p-0">
+                            <div class="table-responsive">
+                                <table class="table table-striped table-hover mb-0" id="linesTable">
+                                    <thead class="thead-light">
+                                        <tr>
+                                            <th class="text-center" style="width: 50px;">Sıra</th>
+                                            <th>Ürün (SKU & Adı)</th>
+                                            <th>Dondurulmuş Lokasyon</th>
+                                            <th class="text-center" style="width: 120px;">Miktar</th>
+                                            <th class="text-right">Ağırlık</th>
+                                            <th class="text-center" style="width: 70px;">İşlem</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="linesTableBody">
+                                        <tr id="emptyLinesRow">
+                                            <td colspan="6" class="text-center py-5 text-muted">
+                                                <i class="fas fa-boxes fa-2x mb-2 d-block text-secondary"></i>
+                                                Henüz ürün kalemi eklenmedi. Yukarıdaki alandan ürün seçip <strong>Kalem Ekle</strong> butonuna tıklayınız.
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        <div class="card-footer bg-whitesmoke d-flex justify-content-between align-items-center">
+                            <a asp-action="Index" class="btn btn-outline-secondary">
+                                <i class="fas fa-times mr-1"></i> İptal
+                            </a>
+                            <button type="submit" class="btn btn-primary btn-lg" id="btnSubmitOrder">
+                                <i class="fas fa-save mr-1"></i> Siparişi Kaydet
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        $(document).ready(function () {
+            let lines = [];
+
+            // Depo değiştiğinde yeni numara ve ürünleri AJAX ile yükle
+            $('#warehouseSelect').on('change', function () {
+                const warehouseId = $(this).val();
+                if (!warehouseId) return;
+
+                // Yeni sipariş numarası üret
+                $.getJSON('@Url.Action("GetNextOrderNumber", "Orders")', { warehouseId: warehouseId })
+                    .done(function (data) {
+                        if (data && data.orderNumber) {
+                            $('#orderNumberInput').val(data.orderNumber);
+                        }
+                    });
+
+                // Ürün seçeneklerini yükle
+                const productSelect = $('#productSelect');
+                productSelect.empty().append('<option value="">Ürünler yükleniyor...</option>');
+
+                $.getJSON('@Url.Action("GetProductsByWarehouse", "Orders")', { warehouseId: warehouseId })
+                    .done(function (data) {
+                        productSelect.empty();
+                        if (data.length === 0) {
+                            productSelect.append('<option value="">Bu depoda aktif toplama noktalı ürün bulunamadı</option>');
+                        } else {
+                            productSelect.append('<option value="">-- Ürün Seçiniz (' + data.length + ' ürün mevcut) --</option>');
+                            $.each(data, function (i, p) {
+                                const option = $('<option>', {
+                                    value: p.id,
+                                    text: `${p.sku} — ${p.name} (${p.locationCode} / ${p.coordinateText}) [${p.weight.toFixed(2)}kg]`
+                                });
+                                option.attr('data-sku', p.sku);
+                                option.attr('data-name', p.name);
+                                option.attr('data-location', p.locationCode);
+                                option.attr('data-coord', p.coordinateText);
+                                option.attr('data-weight', p.weight);
+                                option.attr('data-volume', p.volume);
+                                productSelect.append(option);
+                            });
+                        }
+                    });
+
+                // Eğer depo değiştiyse ve mevcut kalemler varsa kullanıcıyı uyar ve listeyi temizle
+                if (lines.length > 0) {
+                    lines = [];
+                    renderLines();
+                    $('#productAlertArea').html('<div class="alert alert-warning py-1 px-2 text-small">Depo değiştiği için önceki kalemler temizlendi (OR-01).</div>');
+                }
+            });
+
+            // Kalem Ekle Butonu
+            $('#btnAddLine').on('click', function () {
+                $('#productAlertArea').empty();
+                const productSelect = $('#productSelect');
+                const selectedOption = productSelect.find('option:selected');
+                const productId = productSelect.val();
+
+                if (!productId) {
+                    $('#productAlertArea').html('<div class="alert alert-danger py-1 px-2 text-small">Lütfen eklenecek bir ürün seçiniz.</div>');
+                    return;
+                }
+
+                // OR-07: Tekrarlanan ürün kontrolü
+                const existing = lines.find(l => l.productId === productId);
+                if (existing) {
+                    $('#productAlertArea').html('<div class="alert alert-warning py-1 px-2 text-small">Bu ürün zaten siparişte mevcuttur (OR-07). Lütfen miktarını listeden güncelleyiniz.</div>');
+                    return;
+                }
+
+                const quantity = parseInt($('#quantityInput').val()) || 1;
+                if (quantity <= 0) {
+                    $('#productAlertArea').html('<div class="alert alert-danger py-1 px-2 text-small">Miktar 1 veya daha büyük olmalıdır (OR-04).</div>');
+                    return;
+                }
+
+                const lineItem = {
+                    productId: productId,
+                    sku: selectedOption.data('sku'),
+                    name: selectedOption.data('name'),
+                    location: selectedOption.data('location'),
+                    coord: selectedOption.data('coord'),
+                    weight: parseFloat(selectedOption.data('weight')) || 0,
+                    volume: parseFloat(selectedOption.data('volume')) || 0,
+                    quantity: quantity
+                };
+
+                lines.push(lineItem);
+                renderLines();
+
+                // Inputları sıfırla
+                $('#quantityInput').val(1);
+            });
+
+            // Satır Silme
+            $(document).on('click', '.btn-remove-line', function () {
+                const index = $(this).data('index');
+                lines.splice(index, 1);
+                renderLines();
+            });
+
+            // Miktar Değişimi
+            $(document).on('change', '.line-qty-input', function () {
+                const index = $(this).data('index');
+                const newQty = parseInt($(this).val()) || 1;
+                if (newQty <= 0) {
+                    $(this).val(1);
+                    lines[index].quantity = 1;
+                } else {
+                    lines[index].quantity = newQty;
+                }
+                updateLiveSummary();
+            });
+
+            function renderLines() {
+                const tbody = $('#linesTableBody');
+                tbody.empty();
+
+                if (lines.length === 0) {
+                    tbody.append(`
+                        <tr id="emptyLinesRow">
+                            <td colspan="6" class="text-center py-5 text-muted">
+                                <i class="fas fa-boxes fa-2x mb-2 d-block text-secondary"></i>
+                                Henüz ürün kalemi eklenmedi. Yukarıdaki alandan ürün seçip <strong>Kalem Ekle</strong> butonuna tıklayınız.
+                            </td>
+                        </tr>`);
+                } else {
+                    $.each(lines, function (i, item) {
+                        const seq = i + 1; // OR-05: 1'den başlayan sıra
+                        const totalItemWeight = (item.quantity * item.weight).toFixed(2);
+
+                        const rowHtml = `
+                            <tr>
+                                <td class="text-center font-weight-bold">
+                                    <span class="badge badge-primary rounded-circle">${seq}</span>
+                                    <input type="hidden" name="Lines[${i}].ProductId" value="${item.productId}" />
+                                    <input type="hidden" name="Lines[${i}].Quantity" value="${item.quantity}" />
+                                    <input type="hidden" name="Lines[${i}].InitialSequence" value="${seq}" />
+                                </td>
+                                <td>
+                                    <strong><code>${item.sku}</code></strong> — ${item.name}
+                                </td>
+                                <td>
+                                    <span class="font-weight-bold"><code>${item.location}</code></span>
+                                    <span class="badge badge-info ml-1 font-mono">${item.coord}</span>
+                                </td>
+                                <td class="text-center">
+                                    <input type="number" min="1" class="form-control form-control-sm text-center font-weight-bold line-qty-input" data-index="${i}" value="${item.quantity}" style="width: 80px; margin: 0 auto;" />
+                                </td>
+                                <td class="text-right text-muted font-weight-500 font-mono item-weight-cell">
+                                    ${totalItemWeight} kg
+                                </td>
+                                <td class="text-center">
+                                    <button type="button" class="btn btn-sm btn-outline-danger btn-remove-line" data-index="${i}" title="Satırı Sil">
+                                        <i class="fas fa-trash-alt"></i>
+                                    </button>
+                                </td>
+                            </tr>`;
+                        tbody.append(rowHtml);
+                    });
+                }
+
+                updateLiveSummary();
+            }
+
+            function updateLiveSummary() {
+                $('#lineCountBadge').text(lines.length);
+                $('#summaryDistinctProducts').text(`${lines.length} Kalem`);
+
+                let totalQty = 0;
+                let totalWeight = 0;
+                const distinctLocations = new Set();
+
+                $.each(lines, function (i, item) {
+                    totalQty += item.quantity;
+                    totalWeight += (item.quantity * item.weight);
+                    if (item.location) {
+                        distinctLocations.add(item.location);
+                    }
+                });
+
+                $('#summaryTotalQuantity').text(`${totalQty} Adet`);
+                $('#summaryTotalWeight').text(`${totalWeight.toFixed(2)} kg`);
+                $('#summaryDistinctLocations').text(`${distinctLocations.size} Durak`);
+
+                // Form postundaki hidden input değerlerini senkronize et
+                $('.line-qty-input').each(function () {
+                    const idx = $(this).data('index');
+                    const qty = parseInt($(this).val()) || 1;
+                    $(`input[name="Lines[${idx}].Quantity"]`).val(qty);
+                    const item = lines[idx];
+                    if (item) {
+                        $(this).closest('tr').find('.item-weight-cell').text(`${(qty * item.weight).toFixed(2)} kg`);
+                    }
+                });
+            }
+
+            // Form submit öncesi kontrol
+            $('#orderForm').on('submit', function (e) {
+                if (lines.length === 0) {
+                    e.preventDefault();
+                    $('#productAlertArea').html('<div class="alert alert-danger py-2">Siparişi kaydetmek için en az 1 adet ürün kalemi eklemelisiniz.</div>');
+                    return false;
+                }
+            });
+        });
+    </script>
+}

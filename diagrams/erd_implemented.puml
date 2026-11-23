@@ -1,0 +1,115 @@
+@startuml
+skinparam dpi 220
+skinparam defaultFontName Arial
+skinparam defaultFontSize 10
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+
+entity "WarehouseTemplates" as WT {
+    * Id : uniqueidentifier <<PK>>
+    --
+    * Code : nvarchar(50) <<UQ>>
+    * Name : nvarchar(150)
+    Description : nvarchar(500)
+    * RowCount : int
+    * ColumnCount : int
+    * AisleWidth : float
+    * CellWidth : float
+    * CellLength : float
+    LayoutConfigJson : nvarchar(max)
+    * IsActive : bit
+    * CreatedAt : datetime2
+}
+
+entity "Warehouses" as WH {
+    * Id : uniqueidentifier <<PK>>
+    --
+    WarehouseTemplateId : uniqueidentifier <<FK>>
+    * Code : nvarchar(50) <<UQ>>
+    * Name : nvarchar(150)
+    Description : nvarchar(500)
+    * RowCount : int
+    * ColumnCount : int
+    * Width : float
+    * Length : float
+    * IsActive : bit
+    * CreatedAt : datetime2
+}
+
+entity "WarehouseCells" as WC {
+    * Id : uniqueidentifier <<PK>>
+    --
+    * WarehouseId : uniqueidentifier <<FK>>
+    * Row : int
+    * Column : int
+    * CellType : int
+    * XCoordinate : float
+    * YCoordinate : float
+    * IsAccessible : bit
+    AisleNumber : int
+    * CreatedAt : datetime2
+}
+
+entity "PickingLocations" as PL {
+    * Id : uniqueidentifier <<PK>>
+    --
+    * WarehouseId : uniqueidentifier <<FK>>
+    * WarehouseCellId : uniqueidentifier <<FK>>
+    * LocationCode : nvarchar(50) <<UQ>>
+    Aisle : nvarchar(20)
+    Rack : nvarchar(20)
+    Shelf : nvarchar(20)
+    Position : nvarchar(20)
+    * Side : int
+    * IsActive : bit
+    * CreatedAt : datetime2
+}
+
+entity "Products" as PR {
+    * Id : uniqueidentifier <<PK>>
+    --
+    * WarehouseId : uniqueidentifier <<FK>>
+    * PickingLocationId : uniqueidentifier <<FK>>
+    * Sku : nvarchar(50) <<UQ>>
+    * Name : nvarchar(150)
+    Barcode : nvarchar(50)
+    Description : nvarchar(500)
+    Category : nvarchar(100)
+    * Weight : float
+    * Volume : float
+    * IsActive : bit
+    * CreatedAt : datetime2
+}
+
+entity "AspNetUsers" as USR {
+    * Id : uniqueidentifier <<PK>>
+    --
+    * UserName : nvarchar(256)
+    * Email : nvarchar(256)
+    FirstName : nvarchar(100)
+    LastName : nvarchar(100)
+    * IsActive : bit
+}
+
+entity "AspNetRoles" as ROL {
+    * Id : uniqueidentifier <<PK>>
+    --
+    * Name : nvarchar(256)
+    Description : nvarchar(250)
+}
+
+entity "AspNetUserRoles" as UR {
+    * UserId : uniqueidentifier <<PK,FK>>
+    * RoleId : uniqueidentifier <<PK,FK>>
+}
+
+WT |o..o{ WH : "TemplateId [SetNull]"
+WH ||--|{ WC : "WarehouseId [Cascade]"
+WH ||--o{ PL : "WarehouseId [Restrict]"
+WC ||--o{ PL : "WarehouseCellId [Restrict]"
+WH ||--o{ PR : "WarehouseId [Restrict]"
+PL ||--o{ PR : "PickingLocationId [Restrict]"
+USR ||--o{ UR : ""
+ROL ||--o{ UR : ""
+
+@enduml

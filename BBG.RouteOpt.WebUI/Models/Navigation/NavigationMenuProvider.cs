@@ -92,9 +92,8 @@ public static class NavigationMenuProvider
                             new MenuItemViewModel
                             {
                                 Title = "Siparişler",
-                                Controller = "Home",
-                                Action = "ComingSoon",
-                                RouteValues = new { page = "Siparişler", module = "Sipariş Yönetimi" },
+                                Controller = "Orders",
+                                Action = "Index",
                                 RequiredPermission = Permissions.Orders.View
                             }
                         }

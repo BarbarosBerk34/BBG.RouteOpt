@@ -10,6 +10,7 @@ public static class SystemRoles
     public const string WarehouseManager = "WarehouseManager";
     public const string Researcher = "Researcher";
     public const string Picker = "Picker";
+    public const string Viewer = "Viewer";
 
     /// <summary>
     /// Sistemde tanımlı tüm temel sistem rollerinin listesi.
@@ -19,7 +20,8 @@ public static class SystemRoles
         Admin,
         WarehouseManager,
         Researcher,
-        Picker
+        Picker,
+        Viewer
     };
 
     /// <summary>

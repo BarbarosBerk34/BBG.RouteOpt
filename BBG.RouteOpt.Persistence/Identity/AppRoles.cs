@@ -12,6 +12,7 @@ public static class AppRoles
     public const string WarehouseManager = SystemRoles.WarehouseManager;
     public const string Researcher = SystemRoles.Researcher;
     public const string Picker = SystemRoles.Picker;
+    public const string Viewer = SystemRoles.Viewer;
 
     public static readonly IReadOnlyList<string> All = SystemRoles.All;
 }

@@ -1,0 +1,717 @@
+@model BBG.RouteOpt.WebUI.Models.WarehouseLayouts.WarehouseLayoutGraphViewModel
+@using BBG.RouteOpt.Domain.Enums
+@{
+    var dto = Model.GraphDto;
+    var stats = dto.Statistics;
+    var val = dto.Validation;
+    ViewData["Title"] = $"Graf Analizi - {dto.WarehouseCode}";
+}
+
+@section Styles {
+    <style>
+        .graph-kpi-card {
+            border-left: 4px solid #6777ef;
+            transition: transform 0.2s;
+        }
+        .graph-kpi-card:hover {
+            transform: translateY(-2px);
+        }
+        .graph-kpi-card.kpi-success { border-left-color: #47c363; }
+        .graph-kpi-card.kpi-warning { border-left-color: #ffa426; }
+        .graph-kpi-card.kpi-danger { border-left-color: #fc544b; }
+        .graph-kpi-card.kpi-info { border-left-color: #3abaf4; }
+
+        .graph-canvas-container {
+            position: relative;
+            overflow: auto;
+            max-height: 72vh;
+            background: #ffffff;
+            border: 1px solid #e4e6fc;
+            border-radius: 6px;
+            padding: 20px;
+            box-shadow: inset 0 0 10px rgba(0,0,0,0.02);
+        }
+
+        .graph-grid-wrapper {
+            position: relative;
+            display: inline-block;
+            margin: 0 auto;
+        }
+
+        .graph-table {
+            border-collapse: separate;
+            border-spacing: 2px;
+        }
+
+        .g-cell {
+            width: 48px;
+            height: 48px;
+            min-width: 48px;
+            min-height: 48px;
+            text-align: center;
+            vertical-align: middle;
+            font-size: 10px;
+            font-weight: 600;
+            border-radius: 3px;
+            position: relative;
+            user-select: none;
+            transition: all 0.15s;
+        }
+
+        .g-cell.c-walkway { background: #fdfdff; border: 1px solid #dcdfe8; color: #495057; }
+        .g-cell.c-rack { background: #e8ecfd; border: 1px solid #b8c4f9; color: #394eea; font-weight: bold; }
+        .g-cell.c-obstacle { background: #ffe9e8; border: 1px solid #f9b4b0; color: #fc544b; }
+        .g-cell.c-depot { background: #d4edda; border: 2px solid #28a745; color: #155724; font-weight: bold; }
+        .g-cell.c-packing { background: #fff3cd; border: 1px solid #ffeeba; color: #856404; }
+
+        .g-cell.unreachable-node {
+            background: repeating-linear-gradient(45deg, #fff3cd, #fff3cd 5px, #ffeeba 5px, #ffeeba 10px) !important;
+            border: 2px dashed #ffa426 !important;
+        }
+
+        .graph-svg-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 5;
+        }
+
+        .svg-edge {
+            stroke: #6777ef;
+            stroke-width: 2.5;
+            stroke-linecap: round;
+            opacity: 0.65;
+            transition: all 0.2s;
+        }
+        .svg-edge:hover {
+            stroke: #fc544b;
+            stroke-width: 4;
+            opacity: 1;
+        }
+
+        .svg-picking-conn {
+            stroke: #ffa426;
+            stroke-width: 2;
+            stroke-dasharray: 4, 3;
+            opacity: 0.8;
+        }
+
+        .svg-node-dot {
+            fill: #6777ef;
+            stroke: #ffffff;
+            stroke-width: 2;
+            cursor: pointer;
+            pointer-events: auto;
+            transition: r 0.2s, fill 0.2s;
+        }
+        .svg-node-dot:hover {
+            r: 7;
+            fill: #fc544b;
+        }
+
+        .svg-depot-dot {
+            fill: #28a745;
+            stroke: #ffffff;
+            stroke-width: 2.5;
+            pointer-events: auto;
+        }
+
+        .svg-unreachable-dot {
+            fill: #ffa426;
+            stroke: #d39e00;
+        }
+
+        .legend-pill {
+            display: inline-flex;
+            align-items: center;
+            font-size: 12px;
+            font-weight: 600;
+            margin-right: 15px;
+            margin-bottom: 5px;
+        }
+        .legend-indicator {
+            width: 14px;
+            height: 14px;
+            border-radius: 3px;
+            margin-right: 6px;
+            display: inline-block;
+        }
+
+        .toolbar-control-card {
+            background: #fdfdff;
+            border: 1px solid #e4e6fc;
+            border-radius: 6px;
+            padding: 10px 15px;
+        }
+    </style>
+}
+
+<section class="section">
+    <div class="section-header d-flex justify-content-between align-items-center">
+        <div>
+            <h1>Depo Graf Modeli ve Topoloji Analizi</h1>
+            <div class="section-header-breadcrumb">
+                <div class="breadcrumb-item"><a asp-controller="Home" asp-action="Index">Dashboard</a></div>
+                <div class="breadcrumb-item"><a asp-action="Index">Depo Yerleşimleri</a></div>
+                <div class="breadcrumb-item active">@dto.WarehouseCode Grafı</div>
+            </div>
+        </div>
+        <div>
+            @if (Model.CanManage)
+            {
+                <a asp-action="Design" asp-route-id="@dto.WarehouseId" class="btn btn-outline-primary mr-1">
+                    <i class="fas fa-pencil-ruler mr-1"></i> Yerleşimi Düzenle
+                </a>
+            }
+            <a asp-controller="Warehouses" asp-action="Details" asp-route-id="@dto.WarehouseId" class="btn btn-outline-secondary mr-1">
+                <i class="fas fa-warehouse mr-1"></i> Depo Detayı
+            </a>
+            <a asp-action="GraphData" asp-route-id="@dto.WarehouseId" target="_blank" class="btn btn-outline-info" title="Graf JSON Verisi">
+                <i class="fas fa-code mr-1"></i> JSON
+            </a>
+        </div>
+    </div>
+
+    <div class="section-body">
+        <!-- 1. Topoloji Doğrulama Durum Bildirimi -->
+        @if (val.IsValid)
+        {
+            <div class="alert alert-success alert-has-icon shadow-sm mb-4">
+                <div class="alert-icon"><i class="fas fa-check-double"></i></div>
+                <div class="alert-body">
+                    <div class="alert-title font-weight-bold">Topoloji Geçerli — Rota Hesaplamasına Hazır</div>
+                    Bu depoda tam olarak 1 adet Depot bulunmakta ve tüm aktif toplama noktaları koridorlar üzerinden erişilebilmektedir.
+                    @if (val.Warnings.Count > 0)
+                    {
+                        <div class="mt-2 text-small">
+                            <strong>Bilgilendirme Notları (@val.Warnings.Count):</strong>
+                            <ul class="mb-0 pl-3">
+                                @foreach (var w in val.Warnings)
+                                {
+                                    <li>@w</li>
+                                }
+                            </ul>
+                        </div>
+                    }
+                </div>
+            </div>
+        }
+        else
+        {
+            <div class="alert alert-danger alert-has-icon shadow-sm mb-4">
+                <div class="alert-icon"><i class="fas fa-exclamation-triangle"></i></div>
+                <div class="alert-body">
+                    <div class="alert-title font-weight-bold">Topoloji Geçersiz — Rota Hesaplaması Engellendi (@val.Errors.Count Hata)</div>
+                    Graf modelinde giderilmesi gereken kritik topolojik hatalar tespit edildi:
+                    <ul class="mb-1 mt-1 pl-3">
+                        @foreach (var err in val.Errors)
+                        {
+                            <li><strong>@err</strong></li>
+                        }
+                    </ul>
+                    @if (val.Warnings.Count > 0)
+                    {
+                        <div class="mt-2 text-small">
+                            <strong>Ek Uyarılar:</strong>
+                            <ul class="mb-0 pl-3">
+                                @foreach (var w in val.Warnings)
+                                {
+                                    <li>@w</li>
+                                }
+                            </ul>
+                        </div>
+                    }
+                </div>
+            </div>
+        }
+
+        <!-- 2. Graf Metrik ve KPI Kartları -->
+        <div class="row">
+            <div class="col-lg-3 col-md-6 col-sm-6 col-12">
+                <div class="card card-statistic-1 graph-kpi-card kpi-info shadow-sm">
+                    <div class="card-icon bg-info">
+                        <i class="fas fa-circle-nodes"></i>
+                    </div>
+                    <div class="card-wrap">
+                        <div class="card-header">
+                            <h4>Yürünebilir Düğüm (Nodes)</h4>
+                        </div>
+                        <div class="card-body">
+                            @stats.ReachableNodeCount <small class="text-muted font-weight-normal">/ @stats.WalkableNodeCount</small>
+                        </div>
+                        <div class="text-muted text-small px-3 pb-2">
+                            Erişilebilirlik: <strong>%@stats.NodeReachabilityPercentage</strong> (@stats.TotalCellCount hücreden)
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-3 col-md-6 col-sm-6 col-12">
+                <div class="card card-statistic-1 graph-kpi-card kpi-success shadow-sm">
+                    <div class="card-icon bg-success">
+                        <i class="fas fa-project-diagram"></i>
+                    </div>
+                    <div class="card-wrap">
+                        <div class="card-header">
+                            <h4>Yönsüz Kenar (Edges)</h4>
+                        </div>
+                        <div class="card-body">
+                            @stats.UndirectedEdgeCount <small class="text-muted font-weight-normal">Bağlantı</small>
+                        </div>
+                        <div class="text-muted text-small px-3 pb-2">
+                            Toplam Uzunluk: <strong>@stats.TotalEdgeLength m</strong> (Ort. Derece: @stats.AverageDegree)
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-3 col-md-6 col-sm-6 col-12">
+                <div class="card card-statistic-1 graph-kpi-card @(stats.UnreachablePickingLocationCount > 0 ? "kpi-danger" : "kpi-success") shadow-sm">
+                    <div class="card-icon @(stats.UnreachablePickingLocationCount > 0 ? "bg-danger" : "bg-primary")">
+                        <i class="fas fa-map-pin"></i>
+                    </div>
+                    <div class="card-wrap">
+                        <div class="card-header">
+                            <h4>Toplama Noktaları</h4>
+                        </div>
+                        <div class="card-body">
+                            @stats.ReachablePickingLocationCount <small class="text-muted font-weight-normal">/ @stats.ActivePickingLocationCount</small>
+                        </div>
+                        <div class="text-muted text-small px-3 pb-2">
+                            Erişilebilir: <strong>%@stats.PickingLocationReachabilityPercentage</strong> (Depot bağlantılı)
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-3 col-md-6 col-sm-6 col-12">
+                <div class="card card-statistic-1 graph-kpi-card @(stats.ConnectedComponentCount > 1 ? "kpi-warning" : "kpi-success") shadow-sm">
+                    <div class="card-icon @(stats.ConnectedComponentCount > 1 ? "bg-warning" : "bg-dark")">
+                        <i class="fas fa-sitemap"></i>
+                    </div>
+                    <div class="card-wrap">
+                        <div class="card-header">
+                            <h4>Bağlantılı Bileşen</h4>
+                        </div>
+                        <div class="card-body">
+                            @stats.ConnectedComponentCount <small class="text-muted font-weight-normal">Adet</small>
+                        </div>
+                        <div class="text-muted text-small px-3 pb-2">
+                            Hücre Ebadı: <strong>@dto.CellWidth m x @dto.CellHeight m</strong>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3. Görselleştirme Kontrol Paneli ve Lejant -->
+        <div class="card shadow-sm mb-3">
+            <div class="card-body py-2">
+                <div class="row align-items-center">
+                    <div class="col-12 col-md-7">
+                        <span class="legend-pill"><span class="legend-indicator" style="background:#47c363;"></span> Depot Düğümü</span>
+                        <span class="legend-pill"><span class="legend-indicator" style="background:#6777ef;"></span> Koridor Kenarı (@dto.CellWidth m / @dto.CellHeight m)</span>
+                        <span class="legend-pill"><span class="legend-indicator" style="background:#394eea;"></span> Raf Hücresi (StorageRack)</span>
+                        <span class="legend-pill"><span class="legend-indicator" style="background:#ffa426;"></span> Raf-Koridor Yaklaşım Yolu</span>
+                        <span class="legend-pill"><span class="legend-indicator" style="background:#fc544b;"></span> Engel (Obstacle)</span>
+                    </div>
+                    <div class="col-12 col-md-5 text-md-right mt-2 mt-md-0">
+                        <div class="btn-group btn-group-toggle" data-toggle="buttons">
+                            <label class="btn btn-sm btn-outline-primary active">
+                                <input type="checkbox" id="chkEdges" checked autocomplete="off"> Kenarlar
+                            </label>
+                            <label class="btn btn-sm btn-outline-primary active">
+                                <input type="checkbox" id="chkNodes" checked autocomplete="off"> Düğümler
+                            </label>
+                            <label class="btn btn-sm btn-outline-primary active">
+                                <input type="checkbox" id="chkPicking" checked autocomplete="off"> Raf Bağlantıları
+                            </label>
+                            <label class="btn btn-sm btn-outline-primary">
+                                <input type="checkbox" id="chkWeights" autocomplete="off"> Kenar Boyları
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 4. İnteraktif 2D Graf & Izgara Haritası -->
+        <div class="card shadow-sm">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h4>
+                    <i class="fas fa-layer-group text-primary mr-2"></i>2D Topolojik Graf Görünümü
+                    <span class="badge badge-light border ml-2">@dto.RowCount Satır x @dto.ColumnCount Sütun</span>
+                    <span class="badge badge-light border ml-1">@dto.Width m x @dto.Length m</span>
+                </h4>
+                <div class="text-small text-muted" id="hoverInfoText">
+                    <i class="fas fa-info-circle mr-1"></i>Detay için fareyi düğüm veya rafların üzerine getiriniz.
+                </div>
+            </div>
+            <div class="card-body p-0">
+                <div class="graph-canvas-container text-center">
+                    <div class="graph-grid-wrapper" id="graphWrapper">
+                        <!-- Izgara Tablosu -->
+                        <table class="graph-table" id="graphTable">
+                            <tbody>
+                                @for (int r = 0; r < dto.RowCount; r++)
+                                {
+                                    <tr>
+                                        @for (int c = 0; c < dto.ColumnCount; c++)
+                                        {
+                                            var cell = dto.GridCells.FirstOrDefault(x => x.Row == r && x.Column == c);
+                                            var node = dto.Nodes.FirstOrDefault(n => n.Row == r && n.Column == c);
+                                            var cellClass = "c-walkway";
+                                            if (cell != null)
+                                            {
+                                                cellClass = cell.CellType switch
+                                                {
+                                                    WarehouseCellType.StorageRack => "c-rack",
+                                                    WarehouseCellType.Obstacle => "c-obstacle",
+                                                    WarehouseCellType.Depot => "c-depot",
+                                                    WarehouseCellType.PackingStation => "c-packing",
+                                                    _ => "c-walkway"
+                                                };
+                                            }
+
+                                            var isUnreachable = node != null && !node.IsReachable;
+                                            var pLocations = dto.PickingLocations.Where(l => l.CellRow == r && l.CellColumn == c).ToList();
+
+                                            <td class="g-cell @cellClass @(isUnreachable ? "unreachable-node" : "")"
+                                                id="cell_@(r)_@(c)"
+                                                data-row="@r"
+                                                data-col="@c"
+                                                data-type="@(cell?.CellType.ToString() ?? "Walkway")"
+                                                data-node-id="@(node?.Id ?? "")"
+                                                data-locations="@string.Join(", ", pLocations.Select(l => l.LocationCode))"
+                                                title="[@r, @c] - @(cell?.CellType.ToString()) @(node != null ? $"| Düğüm: {node.Id} ({(node.IsReachable ? "Erişilebilir" : "Erişilemez")})" : "") @(pLocations.Any() ? $"| Toplama Noktası: {string.Join(", ", pLocations.Select(l => l.LocationCode))}" : "")">
+                                                
+                                                @if (cell?.CellType == WarehouseCellType.Depot)
+                                                {
+                                                    <i class="fas fa-home text-success" style="font-size:14px;"></i>
+                                                    <div style="font-size:9px; font-weight:bold;">DEPOT</div>
+                                                }
+                                                else if (pLocations.Any())
+                                                {
+                                                    <i class="fas fa-box" style="font-size:11px;"></i>
+                                                    <div style="font-size:8px;">@pLocations.First().LocationCode.Split('-').Last()</div>
+                                                }
+                                                else if (node != null)
+                                                {
+                                                    <span class="text-muted" style="font-size:8px;">@r,@c</span>
+                                                }
+                                            </td>
+                                        }
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+
+                        <!-- SVG Çizim Katmanı (Kenarlar, Düğümler, Yaklaşım Bağlantıları) -->
+                        <svg class="graph-svg-overlay" id="graphSvg"></svg>
+                    </div>
+                </div>
+            </div>
+            <div class="card-footer bg-whitesmoke text-small text-muted d-flex justify-content-between align-items-center">
+                <span>
+                    <i class="fas fa-draw-polygon mr-1"></i>
+                    Yönsüz Kenarlar: <strong>@dto.Edges.Count</strong> | Yürünebilir Düğümler: <strong>@dto.Nodes.Count</strong> | Toplama Noktası Bağlantıları: <strong>@dto.PickingLocations.Count(l => l.AccessibleNodeIds.Any())</strong>
+                </span>
+                <span>
+                    <i class="fas fa-calculator mr-1"></i>
+                    Fiziksel Hücre Ağırlığı: Yatay = <strong>@dto.CellWidth m</strong>, Dikey = <strong>@dto.CellHeight m</strong>
+                </span>
+            </div>
+        </div>
+
+        <!-- 5. Toplama Noktaları ve Koridor Yaklaşım Detayları Tablosu -->
+        <div class="row mt-4">
+            <div class="col-12 col-lg-7">
+                <div class="card shadow-sm">
+                    <div class="card-header">
+                        <h4><i class="fas fa-map-marker-alt text-primary mr-2"></i>Toplama Noktaları Yaklaşım Tablosu (@dto.PickingLocations.Count)</h4>
+                    </div>
+                    <div class="card-body p-0">
+                        <div class="table-responsive" style="max-height: 380px;">
+                            <table class="table table-striped table-hover mb-0 text-small">
+                                <thead class="thead-light">
+                                    <tr>
+                                        <th>Lokasyon Kodu</th>
+                                        <th class="text-center">Raf Hücresi</th>
+                                        <th>Bağlı Koridor Düğümleri</th>
+                                        <th class="text-center">Durum</th>
+                                        <th class="text-center">Depot Erişimi</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var loc in dto.PickingLocations)
+                                    {
+                                        <tr>
+                                            <td class="font-weight-600">
+                                                <code>@loc.LocationCode</code>
+                                            </td>
+                                            <td class="text-center">
+                                                <span class="badge badge-light border">
+                                                    [@loc.CellRow, @loc.CellColumn]
+                                                </span>
+                                            </td>
+                                            <td>
+                                                @if (loc.AccessibleNodeIds.Any())
+                                                {
+                                                    @foreach (var nid in loc.AccessibleNodeIds)
+                                                    {
+                                                        <span class="badge badge-info mr-1" style="font-size:10px;">@nid</span>
+                                                    }
+                                                }
+                                                else
+                                                {
+                                                    <span class="badge badge-danger">Bağlantısız</span>
+                                                }
+                                            </td>
+                                            <td class="text-center">
+                                                @if (loc.IsActive)
+                                                {
+                                                    <span class="badge badge-success">Aktif</span>
+                                                }
+                                                else
+                                                {
+                                                    <span class="badge badge-secondary">Pasif</span>
+                                                }
+                                            </td>
+                                            <td class="text-center">
+                                                @if (loc.IsReachable)
+                                                {
+                                                    <span class="badge badge-success"><i class="fas fa-check mr-1"></i>Erişilebilir</span>
+                                                }
+                                                else
+                                                {
+                                                    <span class="badge badge-danger"><i class="fas fa-times mr-1"></i>Erişilemez</span>
+                                                }
+                                            </td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sağ: Düğüm Listesi ve İstatistik Özeti -->
+            <div class="col-12 col-lg-5">
+                <div class="card shadow-sm">
+                    <div class="card-header">
+                        <h4><i class="fas fa-info-circle text-primary mr-2"></i>Düğüm ve Topoloji Özeti</h4>
+                    </div>
+                    <div class="card-body">
+                        <ul class="list-group list-group-flush text-small mb-3">
+                            <li class="list-group-item d-flex justify-content-between align-items-center px-0">
+                                <span>Depot Düğümü</span>
+                                <code>@(dto.DepotNodeId ?? "Tanımsız")</code>
+                            </li>
+                            <li class="list-group-item d-flex justify-content-between align-items-center px-0">
+                                <span>Toplam Izgara Hücre Sayısı</span>
+                                <strong>@stats.TotalCellCount</strong>
+                            </li>
+                            <li class="list-group-item d-flex justify-content-between align-items-center px-0">
+                                <span>Yürünebilir Koridor Düğümü</span>
+                                <strong>@stats.WalkableNodeCount (%@Math.Round((double)stats.WalkableNodeCount / stats.TotalCellCount * 100, 1))</strong>
+                            </li>
+                            <li class="list-group-item d-flex justify-content-between align-items-center px-0">
+                                <span>Toplam Yönsüz Kenar</span>
+                                <strong>@stats.UndirectedEdgeCount</strong>
+                            </li>
+                            <li class="list-group-item d-flex justify-content-between align-items-center px-0">
+                                <span>Toplam Kenar Mesafesi</span>
+                                <strong>@stats.TotalEdgeLength m</strong>
+                            </li>
+                            <li class="list-group-item d-flex justify-content-between align-items-center px-0">
+                                <span>Ortalama Düğüm Derecesi</span>
+                                <strong>@stats.AverageDegree</strong>
+                            </li>
+                            <li class="list-group-item d-flex justify-content-between align-items-center px-0">
+                                <span>Ayrık Bağlantılı Bileşen</span>
+                                <strong>@stats.ConnectedComponentCount Adet</strong>
+                            </li>
+                            <li class="list-group-item d-flex justify-content-between align-items-center px-0">
+                                <span>Erişilemeyen Koridor Düğümü</span>
+                                @if (stats.UnreachableNodeCount == 0)
+                                {
+                                    <span class="badge badge-success">0 Adet</span>
+                                }
+                                else
+                                {
+                                    <span class="badge badge-warning">@stats.UnreachableNodeCount Adet</span>
+                                }
+                            </li>
+                            <li class="list-group-item d-flex justify-content-between align-items-center px-0">
+                                <span>Erişilemeyen Aktif Lokasyon</span>
+                                @if (stats.UnreachablePickingLocationCount == 0)
+                                {
+                                    <span class="badge badge-success">0 Adet</span>
+                                }
+                                else
+                                {
+                                    <span class="badge badge-danger">@stats.UnreachablePickingLocationCount Adet</span>
+                                }
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <script>
+        $(document).ready(function () {
+            const graphData = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(dto));
+
+            function drawGraphOverlay() {
+                const svg = document.getElementById('graphSvg');
+                const table = document.getElementById('graphTable');
+                if (!svg || !table) return;
+
+                svg.innerHTML = '';
+                const wrapperRect = document.getElementById('graphWrapper').getBoundingClientRect();
+
+                // Hücre merkez koordinatlarını haritala
+                const nodeCenters = {};
+                const rackCenters = {};
+
+                // Düğümler
+                graphData.nodes.forEach(n => {
+                    const el = document.getElementById(`cell_${n.row}_${n.column}`);
+                    if (el) {
+                        const rect = el.getBoundingClientRect();
+                        nodeCenters[n.id] = {
+                            x: (rect.left - wrapperRect.left) + rect.width / 2,
+                            y: (rect.top - wrapperRect.top) + rect.height / 2,
+                            isDepot: n.isDepot,
+                            isReachable: n.isReachable,
+                            id: n.id,
+                            row: n.row,
+                            col: n.column
+                        };
+                    }
+                });
+
+                // Raflar
+                graphData.pickingLocations.forEach(l => {
+                    const el = document.getElementById(`cell_${l.cellRow}_${l.cellColumn}`);
+                    if (el) {
+                        const rect = el.getBoundingClientRect();
+                        rackCenters[l.pickingLocationId] = {
+                            x: (rect.left - wrapperRect.left) + rect.width / 2,
+                            y: (rect.top - wrapperRect.top) + rect.height / 2
+                        };
+                    }
+                });
+
+                // 1. Kenarları Çiz
+                if ($('#chkEdges').is(':checked')) {
+                    const showWeights = $('#chkWeights').is(':checked');
+                    graphData.edges.forEach(e => {
+                        const p1 = nodeCenters[e.fromNodeId];
+                        const p2 = nodeCenters[e.toNodeId];
+                        if (p1 && p2) {
+                            const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+                            line.setAttribute('x1', p1.x);
+                            line.setAttribute('y1', p1.y);
+                            line.setAttribute('x2', p2.x);
+                            line.setAttribute('y2', p2.y);
+                            line.setAttribute('class', 'svg-edge');
+                            line.setAttribute('data-weight', `${e.weight.toFixed(2)} m`);
+                            svg.appendChild(line);
+
+                            if (showWeights) {
+                                const text = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+                                text.setAttribute('x', (p1.x + p2.x) / 2);
+                                text.setAttribute('y', (p1.y + p2.y) / 2 - 2);
+                                text.setAttribute('fill', '#495057');
+                                text.setAttribute('font-size', '9');
+                                text.setAttribute('text-anchor', 'middle');
+                                text.textContent = `${e.weight.toFixed(1)}m`;
+                                svg.appendChild(text);
+                            }
+                        }
+                    });
+                }
+
+                // 2. Toplama Noktası Yaklaşım Bağlantılarını Çiz
+                if ($('#chkPicking').is(':checked')) {
+                    graphData.pickingLocations.forEach(l => {
+                        const rackPt = rackCenters[l.pickingLocationId];
+                        if (rackPt && l.accessibleNodeIds) {
+                            l.accessibleNodeIds.forEach(nid => {
+                                const nodePt = nodeCenters[nid];
+                                if (nodePt) {
+                                    const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+                                    line.setAttribute('x1', rackPt.x);
+                                    line.setAttribute('y1', rackPt.y);
+                                    line.setAttribute('x2', nodePt.x);
+                                    line.setAttribute('y2', nodePt.y);
+                                    line.setAttribute('class', 'svg-picking-conn');
+                                    svg.appendChild(line);
+                                }
+                            });
+                        }
+                    });
+                }
+
+                // 3. Düğüm Noktalarını Çiz
+                if ($('#chkNodes').is(':checked')) {
+                    Object.values(nodeCenters).forEach(pt => {
+                        const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+                        circle.setAttribute('cx', pt.x);
+                        circle.setAttribute('cy', pt.y);
+                        circle.setAttribute('r', pt.isDepot ? '7' : '4');
+
+                        let cls = 'svg-node-dot';
+                        if (pt.isDepot) cls = 'svg-depot-dot';
+                        else if (!pt.isReachable) cls = 'svg-unreachable-dot';
+
+                        circle.setAttribute('class', cls);
+                        circle.setAttribute('data-id', pt.id);
+                        circle.setAttribute('title', `Düğüm: ${pt.id} [${pt.row}, ${pt.col}]`);
+                        svg.appendChild(circle);
+                    });
+                }
+            }
+
+            // Katman açma/kapatma tetikleyicileri
+            $('#chkEdges, #chkNodes, #chkPicking, #chkWeights').on('change', function () {
+                drawGraphOverlay();
+            });
+
+            // İlk çizim ve pencere yeniden boyutlandığında güncelleme
+            setTimeout(drawGraphOverlay, 150);
+            $(window).on('resize', function () {
+                drawGraphOverlay();
+            });
+
+            // Hücre üzerine gelindiğinde bilgi metnini güncelle
+            $('.g-cell').on('mouseenter', function () {
+                const row = $(this).data('row');
+                const col = $(this).data('col');
+                const type = $(this).data('type');
+                const nodeId = $(this).data('node-id');
+                const locs = $(this).data('locations');
+
+                let info = `<strong>Hücre [${row}, ${col}]</strong> | Tip: <strong>${type}</strong>`;
+                if (nodeId) {
+                    info += ` | Düğüm: <code>${nodeId}</code>`;
+                }
+                if (locs) {
+                    info += ` | Toplama Noktaları: <span class="badge badge-info">${locs}</span>`;
+                }
+                $('#hoverInfoText').html(info);
+            }).on('mouseleave', function () {
+                $('#hoverInfoText').html('<i class="fas fa-info-circle mr-1"></i>Detay için fareyi düğüm veya rafların üzerine getiriniz.');
+            });
+        });
+    </script>
+}

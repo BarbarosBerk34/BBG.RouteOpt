@@ -132,3 +132,13 @@ Depo yerleşim ekranında (`WarehouseLayouts/Design.cshtml`):
   - Hücre `StorageRack` ise: Bağlı toplama noktalarını, koridor/raf/kat/göz adreslerini, aktiflik durumunu, bağlı ürün sayısını ve detay/düzenleme butonlarını AJAX ile yükler.
   - Hücre `Walkway`, `Obstacle`, `Depot` veya `PackingStation` ise: `PL-02` kuralı uyarınca toplama noktası bağlanamayacağı açık sarı uyarı kartıyla bildirilir.
   - Hücreye doğrudan yeni toplama noktası tanımlamak için `/PickingLocations/Create?warehouseId=...&cellId=...` kısayol butonu sunar.
+
+---
+
+## 6. Graf Modeli ve Çoklu Koridor Yaklaşım Bağlantıları
+
+Task 04 kapsamında geliştirilen depo graf modelinde, toplama noktaları sabit tek bir düğüm olarak tutulmaz:
+- **Çoklu Koridor Bağlantısı:** Bir raf hücresinin 4 yönündeki tüm yürünebilir komşu koridor düğümleri (`PickingLocationConnections[loc.Id]`) tespit edilir.
+- **Dinamik Yaklaşım:** Toplayıcı rafın hangi koridorundan geliyorsa o koridor düğümünden ürünü toplayabilir.
+- **Topoloji Güvencesi:** Aktif bir toplama noktasının hiçbir koridor komşusuna Depot'tan ulaşılamıyorsa sistem bloklayıcı hata üretir ve graf rota motoruna sunulmaz.
+- Ayrıntılı bilgi için: [Depo Graf Modeli (Warehouse Graph Model)](file:///C:/Users/berkg/Projects/Dotnet/BBG.RouteOpt/Docs/WarehouseGraphModel.md).

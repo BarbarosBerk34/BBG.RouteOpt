@@ -1,9 +1,13 @@
+using BBG.RouteOpt.Application.Common;
+using BBG.RouteOpt.Application.Graph;
+using BBG.RouteOpt.Application.Orders;
 using BBG.RouteOpt.Application.PickingLocations;
 using BBG.RouteOpt.Application.Products;
 using BBG.RouteOpt.Application.Warehouses;
 using BBG.RouteOpt.Application.WarehouseLayouts;
 using BBG.RouteOpt.Persistence.Context;
 using BBG.RouteOpt.Persistence.Identity;
+using BBG.RouteOpt.Persistence.Seeding;
 using BBG.RouteOpt.Persistence.Services;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
@@ -47,6 +51,9 @@ public static class DependencyInjection
         services.AddScoped<IWarehouseLayoutService, WarehouseLayoutService>();
         services.AddScoped<IPickingLocationService, PickingLocationService>();
         services.AddScoped<IProductService, ProductService>();
+        services.AddScoped<IOrderService, OrderService>();
+        services.AddScoped<IWarehouseGraphService, WarehouseGraphService>();
+        services.AddScoped<IDemoDataSeeder, DemoDataSeeder>();
 
         return services;
     }

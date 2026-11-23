@@ -1,0 +1,85 @@
+@startuml
+skinparam dpi 220
+skinparam defaultFontName Arial
+skinparam defaultFontSize 10
+skinparam shadowing false
+
+actor "Sipariş Toplayıcı /\nAraştırmacı" as Client
+participant "RouteOptimizationController\n(WebUI)" as Ctrl
+participant "RoutingOptimizationService\n(Infrastructure - Tasarım)" as OptSvc
+participant "WarehouseGraphBuilder\n(Infrastructure - Tasarım)" as GraphBld
+participant "DijkstraRoutingEngine\n(Infrastructure - Tasarım)" as Dijkstra
+participant "NearestNeighborEngine\n(Infrastructure - Tasarım)" as NNEng
+participant "TwoOptImprovementEngine\n(Infrastructure - Tasarım)" as TwoOpt
+participant "RouteOptDbContext\n(Persistence)" as Db
+database "SQL Server DB" as SQL
+
+Client -> Ctrl : POST /RouteOptimization/Calculate (OrderId)
+activate Ctrl
+
+Ctrl -> OptSvc : OptimizeOrderRouteAsync(orderId)
+activate OptSvc
+
+OptSvc -> Db : Sipariş, Kalemler ve PickingLocation verilerini getir
+activate Db
+Db --> OptSvc : order, orderLines, pickingLocations
+deactivate Db
+
+OptSvc -> Db : İlgili Depo Izgara Hücrelerini getir (WarehouseCells)
+activate Db
+Db --> OptSvc : warehouseCells
+deactivate Db
+
+OptSvc -> GraphBld : BuildTraversableGraph(warehouseCells)
+activate GraphBld
+note right of GraphBld
+  Yürünebilir hücrelerden (Walkway, Depot)
+  G = (V, E) ağırlıklı grafı oluşturulur.
+  Raf komşuluğu erişim noktalarına bağlanır.
+end note
+GraphBld --> OptSvc : warehouseGraph G=(V,E)
+deactivate GraphBld
+
+OptSvc -> Dijkstra : ComputeDistanceMatrix(graph, depotNode, pickingNodes)
+activate Dijkstra
+note right of Dijkstra
+  Depot ve siparişteki tüm toplama noktaları
+  arasındaki çiftler arası en kısa yollar ve
+  mesafe matrisi hesaplanır.
+end note
+Dijkstra --> OptSvc : distanceMatrix, shortestPathsMap
+deactivate Dijkstra
+
+OptSvc -> OptSvc : Hesapla: Referans Rota (Initial Order Sequence - BR-015)
+
+OptSvc -> NNEng : GenerateTour(distanceMatrix, depotNode, pickingNodes)
+activate NNEng
+NNEng --> OptSvc : nnTour, nnDistance, nnRuntimeMs
+deactivate NNEng
+
+OptSvc -> TwoOpt : OptimizeTour(nnTour, distanceMatrix)
+activate TwoOpt
+note right of TwoOpt
+  Ters çevirme (edge exchange) adımlarıyla
+  çapraz geçişler çözülür; NN rotasından daha
+  uzun olmayan iyileştirilmiş tur bulunur.
+end note
+TwoOpt --> OptSvc : twoOptTour, twoOptDistance, twoOptRuntimeMs
+deactivate TwoOpt
+
+OptSvc -> OptSvc : İyileşme Oranını Hesapla: ((D_ref - D_algo) / D_ref) * 100
+
+OptSvc -> OptSvc : Dijkstra yollarıyla koordinat tabanlı tam rota rotasını (RoutePathJson) birleştir
+
+OptSvc -> Db : OptimizationRun ve OptimizationResult kayıtlarını ekle
+activate Db
+Db -> SQL : INSERT OptimizationRun ve Results
+deactivate Db
+
+OptSvc --> Ctrl : OptimizationSummaryViewModel
+deactivate OptSvc
+
+Ctrl --> Client : 2D Harita ve Karşılaştırma Sonuç Görünümü (HTML / SVG)
+deactivate Ctrl
+
+@enduml

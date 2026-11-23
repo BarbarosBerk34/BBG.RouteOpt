@@ -1,0 +1,176 @@
+@startuml
+skinparam dpi 220
+skinparam defaultFontName Arial
+skinparam defaultFontSize 10
+skinparam classFontSize 10
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+
+skinparam class {
+    BackgroundColor #FFFFFF
+    BorderColor #2B4C7E
+    ArrowColor #2B4C7E
+}
+
+abstract class BaseEntity {
+    +Guid Id
+    +DateTime CreatedAt
+    +string CreatedBy
+    +DateTime? UpdatedAt
+    +string? UpdatedBy
+}
+
+package "Gerçekleştirilmiş Varlıklar (Implemented)" #F8FAFC {
+    class Warehouse {
+        +string Code
+        +string Name
+        +int RowCount
+        +int ColumnCount
+        +double Width
+        +double Length
+        +bool IsActive
+    }
+
+    class WarehouseCell {
+        +int Row
+        +int Column
+        +WarehouseCellType CellType
+        +double XCoordinate
+        +double YCoordinate
+        +bool IsAccessible
+        +int? AisleNumber
+    }
+
+    class WarehouseTemplate {
+        +string Code
+        +string Name
+        +int RowCount
+        +int ColumnCount
+        +double AisleWidth
+        +double CellWidth
+        +double CellLength
+        +bool IsActive
+    }
+
+    class PickingLocation {
+        +string LocationCode
+        +string? Aisle
+        +string? Rack
+        +string? Shelf
+        +string? Position
+        +LocationSide Side
+        +bool IsActive
+    }
+
+    class Product {
+        +string Sku
+        +string Name
+        +string? Barcode
+        +double Weight
+        +double Volume
+        +bool IsActive
+    }
+}
+
+package "Tasarlanan ve Planlanan Varlıklar (Designed / Planned)" #FFFBEB {
+    class Order <<Tasarım>> {
+        +string OrderNumber
+        +OrderStatus Status
+        +int Priority
+        +DateTime OrderDate
+        +DateTime? PickingStartedAt
+        +DateTime? PickingCompletedAt
+        +string? Notes
+    }
+
+    class OrderLine <<Tasarım>> {
+        +int Quantity
+        +int InitialSequence
+        +bool IsPicked
+        +DateTime? PickedAt
+    }
+
+    class OptimizationRun <<Tasarım>> {
+        +int RunNumber
+        +DateTime ExecutedAt
+        +OptimizationStatus Status
+        +string AlgorithmVersion
+        +string InputSnapshotJson
+        +string? ParametersJson
+    }
+
+    class OptimizationResult <<Tasarım>> {
+        +RoutingAlgorithmType AlgorithmType
+        +double TotalDistance
+        +double ExecutionTimeMs
+        +string VisitSequenceJson
+        +string RoutePathJson
+        +bool IsFeasible
+        +bool IsBestResult
+        +double? ImprovementOverInitialPercentage
+    }
+
+    class ExperimentScenario <<Tasarım>> {
+        +string Name
+        +string? Description
+        +int OrderCount
+        +int ItemsPerOrder
+        +int? Seed
+        +string ParametersJson
+        +bool IsActive
+    }
+
+    class ExperimentRun <<Tasarım>> {
+        +int RunNumber
+        +DateTime ExecutedAt
+        +ExperimentRunStatus Status
+        +double ExecutionDurationMs
+        +string AlgorithmVersion
+        +string InputSnapshotJson
+    }
+
+    class ExperimentResult <<Tasarım>> {
+        +RoutingAlgorithmType AlgorithmType
+        +double TotalDistance
+        +double ExecutionTimeMs
+        +double? ImprovementPercentage
+        +string VisitSequenceJson
+        +string RoutePathJson
+    }
+}
+
+BaseEntity <|-- Warehouse
+BaseEntity <|-- WarehouseCell
+BaseEntity <|-- WarehouseTemplate
+BaseEntity <|-- PickingLocation
+BaseEntity <|-- Product
+BaseEntity <|-- Order
+BaseEntity <|-- OrderLine
+BaseEntity <|-- OptimizationRun
+BaseEntity <|-- OptimizationResult
+BaseEntity <|-- ExperimentScenario
+BaseEntity <|-- ExperimentRun
+BaseEntity <|-- ExperimentResult
+
+WarehouseTemplate "0..1" o-- "0..*" Warehouse : şablonundan üretir >
+Warehouse "1" *-- "1..*" WarehouseCell : ızgara hücreleri >
+Warehouse "1" o-- "0..*" PickingLocation : barındırır >
+WarehouseCell "1" o-- "0..*" PickingLocation : fiziksel konumu >
+Warehouse "1" o-- "0..*" Product : stok kalemleri >
+PickingLocation "1" o-- "0..*" Product : sabit toplama adresi (1:N) >
+
+Warehouse "1" o-- "0..*" Order : siparişleri >
+Order "1" *-- "1..*" OrderLine : kalemleri >
+Product "1" o-- "0..*" OrderLine : ürünü >
+PickingLocation "1" o-- "0..*" OrderLine : toplama durağı >
+
+Order "0..1" o-- "0..*" OptimizationRun : optimizasyon çalıştırması >
+Warehouse "1" o-- "0..*" OptimizationRun : gerçekleştiği depo >
+OptimizationRun "1" *-- "1..*" OptimizationResult : algoritma çıktıları >
+
+Warehouse "0..1" o-- "0..*" ExperimentScenario : deney sahası >
+WarehouseTemplate "0..1" o-- "0..*" ExperimentScenario : baz şablon >
+ExperimentScenario "1" *-- "0..*" ExperimentRun : iterasyonları >
+ExperimentRun "1" *-- "1..*" ExperimentResult : performans ölçümleri >
+
+@enduml

@@ -73,17 +73,43 @@ Tüm durum geçişleri `Order` entity'si üzerindeki kapsüllenmiş metotlar üz
 
 ## 4. Eş Zamanlılık Güvenliği (Concurrency Control)
 
-Bellek içi entity invariant'ları tek bir işlem içerisinde doğrulamayı garanti eder; ancak iki farklı toplayıcının veya istemcinin aynı anda aynı siparişi toplamaya başlaması (race condition) veritabanı seviyesinde ek önlem gerektirir.
+Bellek içi entity invariant'ları tek bir işlem içerisinde doğrulamayı garanti eder; ancak iki farklı toplayıcının veya istemcinin aynı anda aynı siparişi toplamaya başlaması (race condition) veya bir sipariş düzenlenirken başkasının sipariş durumunu değiştirmesi veritabanı seviyesinde ek önlem gerektirir.
 
 - **`RowVersion` (Satır Sürümü Damgası):**
   - `Order` entity'sine `byte[]? RowVersion` alanı eklenmiştir.
   - EF Core Fluent API yapılandırmasında `builder.Property(o => o.RowVersion).IsRowVersion();` olarak işaretlenmiştir.
   - SQL Server üzerinde `rowversion` / `timestamp` sütunu olarak oluşturulur.
-  - Aynı sipariş üzerinde eş zamanlı iki güncelleme çakıştığında EF Core otomatik olarak `DbUpdateConcurrencyException` fırlatır ve BR-019'un veritabanı seviyesinde ihlal edilmesi engellenir.
+  - Aynı sipariş üzerinde eş zamanlı iki güncelleme çakıştığında EF Core otomatik olarak `DbUpdateConcurrencyException` fırlatır.
+- **Service ve Controller Düzeyinde Concurrency Yönetimi (OR-12):**
+  - Düzenleme formuna (`EditOrderViewModel`) siparişin o anki `RowVersion` değeri Base64 formatında gizli girdi (`RowVersionBase64`) olarak gömülür.
+  - `OrderService.UpdateAsync` metodu, gelen `RowVersion` baytlarını `_dbContext.Entry(order).Property(o => o.RowVersion).OriginalValue` alanına bağlar.
+  - Eğer kullanıcı formu açtıktan sonra başka bir kullanıcı siparişi güncellediyse veya sipariş toplama işlemine alındıysa (`DbUpdateConcurrencyException` fırlatıldığında), işlem geri alınır (rollback) ve kullanıcıya:
+    *"Sipariş bilgileri başka bir kullanıcı veya işlem tarafından güncellendi. Lütfen sayfayı yenileyip tekrar deneyiniz."*
+    şeklinde anlaşılır bir hata iletilir.
 
 ---
 
-## 5. Rota Geçmişi ve Tekrar Optimizasyon
+## 5. Sipariş Kalemi (OrderLine) Yaşam Döngüsü ve Değişmezleri
+
+Sipariş kalemleri (`OrderLine`), siparişin yaşam döngüsüne sıkı sıkıya bağlıdır ve aşağıdaki kurallarla yönetilir:
+
+### 5.1. Yaşam Döngüsü Durum Kısıtları (OR-08, OR-09)
+- **`Ready` (Hazır) Durumu:** Sipariş kalemleri üzerinde ekleme, silme ve miktar güncellemesi yalnızca bu durumda yapılabilir.
+- **`InProgress`, `Completed`, `Cancelled` Durumları:** Kalemler kilitlenir; hiçbir kalem eklenemez, silinemez veya miktarı değiştirilemez.
+
+### 5.2. Başlangıç Sırası / Baseline Referansı (OR-05)
+- Siparişe eklenen kalemler `InitialSequence` alanına sahiptir.
+- Kalemler 1'den başlayan kesintisiz sıralı (`1, 2, ..., N`) birincil diziye sahiptir.
+- Bu sıra, ileride Task 04/05 kapsamında rota optimizasyon algoritmalarının başarısını kıyaslamak için "Orijinal Sipariş Sırası" (Initial Order Baseline) olarak kullanılacaktır.
+
+### 5.3. Lokasyon Snapshot / Dondurma Prensibi (OR-06)
+- Kalem siparişe kaydedildiği anda `OrderLine.PickingLocationId`, ilgili ürünün o an bağlı olduğu toplama noktası olarak mühürlenir.
+- Eğer ürün daha sonra depo içerisinde başka bir rafa taşınırsa (`Product.PickingLocationId` değişirse), geçmiş sipariş kaleminin `PickingLocationId` değeri değişmez (frozen snapshot).
+- Böylece geçmiş rotalar ve sipariş geçmişi fiziksel olarak doğru lokasyonu yansıtmaya devam eder.
+
+---
+
+## 6. Rota Geçmişi ve Tekrar Optimizasyon
 
 1. **Geçmiş Rotaların Korunması (BR-021):**
    - `Order` ile `OptimizationRun` arasındaki foreign key ilişkisinde `DeleteBehavior.Restrict` kullanılmıştır.
