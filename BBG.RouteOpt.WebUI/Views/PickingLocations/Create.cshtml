@@ -41,7 +41,7 @@
                                 <label asp-for="WarehouseCellId" class="font-weight-bold">
                                     Depo Yerleşim Hücresi (StorageRack) <span class="text-danger">*</span>
                                 </label>
-                                <select asp-for="WarehouseCellId" asp-items="Model.AvailableCells" class="form-control select2" id="cellSelect">
+                                <select asp-for="WarehouseCellId" asp-items="Model.AvailableCells" class="form-control picking-cell-select" id="cellSelect">
                                     <option value="">-- Önce Depo Seçiniz veya Hücre Belirleyiniz --</option>
                                 </select>
                                 <span asp-validation-for="WarehouseCellId" class="text-danger"></span>
@@ -137,15 +137,19 @@
 
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />
+    <script src="~/assets/otika/bundles/select2/dist/js/select2.full.min.js" asp-append-version="true"></script>
+    <script src="~/js/picking-location-cell-select.js" asp-append-version="true"></script>
     <script>
         $(document).ready(function() {
+            window.RouteOptPickingCellSelect.init('#cellSelect');
+
             $('#warehouseSelect').on('change', function() {
                 var warehouseId = $(this).val();
                 var cellSelect = $('#cellSelect');
-                cellSelect.empty().append('<option value="">Hücreler yükleniyor...</option>');
+                cellSelect.empty().append('<option value="">Hücreler yükleniyor...</option>').val('').trigger('change.select2');
 
                 if (!warehouseId) {
-                    cellSelect.empty().append('<option value="">-- Önce Depo Seçiniz --</option>');
+                    cellSelect.empty().append('<option value="">-- Önce Depo Seçiniz --</option>').val('').trigger('change.select2');
                     return;
                 }
 
@@ -159,13 +163,16 @@
                             $.each(data, function(index, item) {
                                 cellSelect.append($('<option>', {
                                     value: item.cellId,
-                                    text: item.displayText
+                                    text: item.displayText,
+                                    'data-row': item.row,
+                                    'data-col': item.column
                                 }));
                             });
                         }
+                        cellSelect.val('').trigger('change.select2');
                     })
                     .fail(function() {
-                        cellSelect.empty().append('<option value="">Hücreler yüklenirken hata oluştu</option>');
+                        cellSelect.empty().append('<option value="">Hücreler yüklenirken hata oluştu</option>').val('').trigger('change.select2');
                     });
             });
         });

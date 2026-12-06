@@ -68,3 +68,228 @@ body.light .table th {
     align-items: center;
     justify-content: center;
 }
+
+/* PickingLocations - Adres Kodu Görünürlüğü (Light & Dark Tema Uyumlu) */
+.picking-location-code-link {
+    color: #4f5ece;
+    text-decoration: none;
+}
+
+.picking-location-code-link:hover,
+.picking-location-code-link:focus {
+    color: #394eea;
+    text-decoration: underline;
+}
+
+.picking-location-code-link > code {
+    color: inherit;
+    background-color: rgba(103, 119, 239, 0.10);
+    padding: 0.2rem 0.45rem;
+    border-radius: 0.25rem;
+    font-weight: 600;
+}
+
+body.dark .picking-location-code-link,
+[data-bs-theme="dark"] .picking-location-code-link {
+    color: #9aa7ff;
+}
+
+body.dark .picking-location-code-link:hover,
+body.dark .picking-location-code-link:focus,
+[data-bs-theme="dark"] .picking-location-code-link:hover,
+[data-bs-theme="dark"] .picking-location-code-link:focus {
+    color: #c2cbff;
+}
+
+body.dark .picking-location-code-link > code,
+[data-bs-theme="dark"] .picking-location-code-link > code {
+    color: inherit;
+    background-color: rgba(154, 167, 255, 0.16);
+}
+
+/* Products/Index - Filtre Barı ve Tablo Görünürlüğü (Light & Dark Tema Uyumlu) */
+.products-filter-bar .select2-container {
+    width: 100% !important;
+}
+
+.products-filter-bar .select2-container--default .select2-selection--single {
+    height: 42px;
+    min-height: 42px;
+    display: flex;
+    align-items: center;
+}
+
+.products-filter-bar .select2-container--default .select2-selection--single .select2-selection__rendered {
+    line-height: 40px;
+    padding-left: 14px;
+    padding-right: 32px;
+}
+
+.products-filter-bar .select2-container--default .select2-selection--single .select2-selection__arrow {
+    height: 40px;
+    min-height: 40px;
+}
+
+.products-filter-bar .form-control,
+.products-filter-bar .btn {
+    height: 42px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    white-space: nowrap;
+}
+
+.products-filter-bar .input-group .form-control {
+    display: block;
+}
+
+.products-table th,
+.products-table td {
+    vertical-align: middle;
+}
+
+.products-table .product-name-text {
+    color: #212529;
+}
+
+body.dark .products-table .product-name-text,
+[data-bs-theme="dark"] .products-table .product-name-text {
+    color: #e2e8f0;
+}
+
+/* Standardized Table Action Dropdown (Products & PickingLocations - Light & Dark Theme) */
+.action-dropdown {
+    position: relative;
+}
+
+.action-dropdown-toggle {
+    min-width: 92px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem;
+    font-weight: 500;
+}
+
+.action-dropdown-menu {
+    min-width: 11.5rem;
+    padding: 0.4rem 0;
+    border-radius: 0.5rem;
+    border: 1px solid rgba(15, 23, 42, 0.10);
+    z-index: 1060;
+}
+
+.action-dropdown-menu .dropdown-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.45rem 0.9rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.action-dropdown-menu .dropdown-item i {
+    width: 1rem;
+    text-align: center;
+    flex-shrink: 0;
+}
+
+.action-dropdown-menu .dropdown-item:hover,
+.action-dropdown-menu .dropdown-item:focus {
+    background-color: rgba(103, 119, 239, 0.08);
+}
+
+.action-dropdown-menu .dropdown-item.text-danger:hover,
+.action-dropdown-menu .dropdown-item.text-danger:focus {
+    background-color: rgba(220, 53, 69, 0.10);
+    color: #dc3545 !important;
+}
+
+.action-dropdown-menu form {
+    display: block;
+    margin: 0;
+}
+
+body.dark .action-dropdown-toggle,
+[data-bs-theme="dark"] .action-dropdown-toggle {
+    color: #e2e8f0;
+    border-color: rgba(226, 232, 240, 0.25);
+    background-color: rgba(255, 255, 255, 0.04);
+}
+
+body.dark .action-dropdown-toggle:hover,
+body.dark .action-dropdown-toggle:focus,
+[data-bs-theme="dark"] .action-dropdown-toggle:hover,
+[data-bs-theme="dark"] .action-dropdown-toggle:focus {
+    color: #ffffff;
+    background-color: rgba(255, 255, 255, 0.12);
+    border-color: rgba(226, 232, 240, 0.40);
+}
+
+body.dark .action-dropdown-menu,
+[data-bs-theme="dark"] .action-dropdown-menu {
+    background-color: #262b3d;
+    border-color: rgba(255, 255, 255, 0.12);
+    box-shadow: 0 0.5rem 1.25rem rgba(0, 0, 0, 0.45) !important;
+}
+
+body.dark .action-dropdown-menu .dropdown-item,
+[data-bs-theme="dark"] .action-dropdown-menu .dropdown-item {
+    color: #e2e8f0;
+}
+
+body.dark .action-dropdown-menu .dropdown-item:hover,
+body.dark .action-dropdown-menu .dropdown-item:focus,
+[data-bs-theme="dark"] .action-dropdown-menu .dropdown-item:hover,
+[data-bs-theme="dark"] .action-dropdown-menu .dropdown-item:focus {
+    background-color: rgba(255, 255, 255, 0.08);
+    color: #ffffff;
+}
+
+body.dark .action-dropdown-menu .dropdown-item.text-danger,
+[data-bs-theme="dark"] .action-dropdown-menu .dropdown-item.text-danger {
+    color: #f87171 !important;
+}
+
+body.dark .action-dropdown-menu .dropdown-item.text-danger:hover,
+body.dark .action-dropdown-menu .dropdown-item.text-danger:focus,
+[data-bs-theme="dark"] .action-dropdown-menu .dropdown-item.text-danger:hover,
+[data-bs-theme="dark"] .action-dropdown-menu .dropdown-item.text-danger:focus {
+    background-color: rgba(248, 113, 113, 0.14);
+    color: #fca5a5 !important;
+}
+
+body.dark .action-dropdown-menu .dropdown-divider,
+[data-bs-theme="dark"] .action-dropdown-menu .dropdown-divider {
+    border-top-color: rgba(255, 255, 255, 0.12);
+}
+
+/* SweetAlert Dark Theme Compatibility */
+body.dark .swal-modal,
+[data-bs-theme="dark"] .swal-modal {
+    background-color: #262b3d;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+body.dark .swal-title,
+[data-bs-theme="dark"] .swal-title {
+    color: #f1f5f9;
+}
+
+body.dark .swal-text,
+[data-bs-theme="dark"] .swal-text {
+    color: #cbd5e1;
+}
+
+body.dark .swal-button--cancel,
+[data-bs-theme="dark"] .swal-button--cancel {
+    background-color: #3b4259;
+    color: #e2e8f0;
+}
+
+body.dark .swal-button--cancel:not([disabled]):hover,
+[data-bs-theme="dark"] .swal-button--cancel:not([disabled]):hover {
+    background-color: #4a526e;
+}

@@ -18,7 +18,7 @@
         {
             <div class="alert alert-success alert-dismissible show fade">
                 <div class="alert-body">
-                    <button class="close" data-dismiss="alert"><span>&times;</span></button>
+                    <button class="close" type="button" data-bs-dismiss="alert"><span>&times;</span></button>
                     <i class="fas fa-check-circle mr-2"></i>@TempData["SuccessMessage"]
                 </div>
             </div>
@@ -28,7 +28,7 @@
         {
             <div class="alert alert-danger alert-dismissible show fade">
                 <div class="alert-body">
-                    <button class="close" data-dismiss="alert"><span>&times;</span></button>
+                    <button class="close" type="button" data-bs-dismiss="alert"><span>&times;</span></button>
                     <i class="fas fa-exclamation-triangle mr-2"></i>@TempData["ErrorMessage"]
                 </div>
             </div>
@@ -176,7 +176,7 @@
                             {
                                 <tr>
                                     <td class="font-weight-600">
-                                        <a asp-action="Details" asp-route-id="@loc.Id" class="text-primary font-weight-bold">
+                                        <a asp-action="Details" asp-route-id="@loc.Id" class="picking-location-code-link font-weight-bold">
                                             <code>@loc.LocationCode</code>
                                         </a>
                                     </td>
@@ -234,41 +234,57 @@
                                             <span class="badge badge-danger"><i class="fas fa-times-circle mr-1"></i>Pasif</span>
                                         }
                                     </td>
-                                    <td class="text-right">
-                                        <div class="dropdown d-inline">
-                                            <button class="btn btn-outline-secondary btn-sm dropdown-toggle" type="button" data-toggle="dropdown">
+                                    <td class="text-right text-nowrap">
+                                        <div class="dropdown d-inline-block action-dropdown">
+                                            <button class="btn btn-outline-secondary btn-sm dropdown-toggle action-dropdown-toggle"
+                                                    type="button"
+                                                    data-bs-toggle="dropdown"
+                                                    data-bs-auto-close="true"
+                                                    aria-expanded="false">
                                                 İşlemler
                                             </button>
-                                            <div class="dropdown-menu dropdown-menu-right">
+                                            <div class="dropdown-menu dropdown-menu-end action-dropdown-menu shadow-sm">
                                                 <a class="dropdown-item" asp-action="Details" asp-route-id="@loc.Id">
-                                                    <i class="fas fa-eye text-primary mr-2"></i>Detaylar
+                                                    <i class="fas fa-eye text-primary"></i>
+                                                    <span>Detaylar</span>
                                                 </a>
                                                 @if (Model.CanManage)
                                                 {
                                                     <a class="dropdown-item" asp-action="Edit" asp-route-id="@loc.Id">
-                                                        <i class="fas fa-edit text-warning mr-2"></i>Düzenle
+                                                        <i class="fas fa-edit text-warning"></i>
+                                                        <span>Düzenle</span>
                                                     </a>
-                                                    <form asp-action="ToggleStatus" asp-route-id="@loc.Id" method="post" class="d-inline">
+                                                    <form asp-action="ToggleStatus" asp-route-id="@loc.Id" method="post">
                                                         @Html.AntiForgeryToken()
+                                                        @if (Model.SelectedWarehouseId.HasValue)
+                                                        {
+                                                            <input type="hidden" name="returnWarehouseId" value="@Model.SelectedWarehouseId.Value" />
+                                                        }
                                                         <button type="submit" class="dropdown-item">
                                                             @if (loc.IsActive)
                                                             {
-                                                                <i class="fas fa-ban text-secondary mr-2"></i><span>Pasifleştir</span>
+                                                                <i class="fas fa-ban text-secondary"></i>
+                                                                <span>Pasifleştir</span>
                                                             }
                                                             else
                                                             {
-                                                                <i class="fas fa-check text-success mr-2"></i><span>Aktifleştir</span>
+                                                                <i class="fas fa-check text-success"></i>
+                                                                <span>Aktifleştir</span>
                                                             }
                                                         </button>
                                                     </form>
                                                     <div class="dropdown-divider"></div>
-                                                    <button type="button" class="dropdown-item text-danger"
-                                                            data-toggle="modal"
-                                                            data-target="#deleteModal"
+                                                    <button type="button"
+                                                            class="dropdown-item text-danger btn-delete-location"
                                                             data-id="@loc.Id"
+                                                            data-delete-url="@Url.Action("Delete", "PickingLocations", new { id = loc.Id })"
                                                             data-code="@loc.LocationCode"
-                                                            data-productcount="@loc.ProductCount">
-                                                        <i class="fas fa-trash-alt mr-2"></i>Sil
+                                                            data-warehouse="@($"{loc.WarehouseCode} — {loc.WarehouseName}")"
+                                                            data-coord="@($"R:{loc.CellRow}, C:{loc.CellColumn}")"
+                                                            data-product-count="@loc.ProductCount"
+                                                            data-orderline-count="@loc.OrderLineCount">
+                                                        <i class="fas fa-trash-alt"></i>
+                                                        <span>Sil</span>
                                                     </button>
                                                 }
                                             </div>
@@ -284,62 +300,50 @@
     </div>
 </section>
 
-<!-- Silme Onay Modalı -->
-<div class="modal fade" id="deleteModal" tabindex="-1" role="dialog" aria-labelledby="deleteModalLabel" aria-hidden="true">
-    <div class="modal-dialog" role="document">
-        <div class="modal-content">
-            <div class="modal-header bg-danger text-white">
-                <h5 class="modal-title" id="deleteModalLabel"><i class="fas fa-exclamation-triangle mr-2"></i>Toplama Noktası Silme Onayı</h5>
-                <button type="button" class="close text-white" data-dismiss="modal" aria-label="Close">
-                    <span aria-hidden="true">&times;</span>
-                </button>
-            </div>
-            <form id="deleteForm" method="post" asp-action="Delete">
-                @Html.AntiForgeryToken()
-                <input type="hidden" name="id" id="deleteLocationId" />
-                <div class="modal-body">
-                    <p>
-                        <strong id="deleteLocationCode" class="text-danger"></strong> adres kodlu toplama noktasını silmek istediğinize emin misiniz?
-                    </p>
-                    <div id="productWarning" class="alert alert-warning d-none">
-                        <i class="fas fa-exclamation-circle mr-1"></i>
-                        Bu toplama noktasına bağlı <strong id="deleteProductCount">0</strong> ürün bulunmaktadır. Ürün bağlı olan toplama noktaları silinemez!
-                    </div>
-                    <p class="text-muted text-small mb-0">
-                        Bu işlem geri alınamaz. Geçmiş sipariş satırlarında veya aktif ürünlerde referans varsa silme işlemi engellenecektir.
-                    </p>
-                </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" data-dismiss="modal">İptal</button>
-                    <button type="submit" id="deleteSubmitBtn" class="btn btn-danger">
-                        <i class="fas fa-trash-alt mr-1"></i> Evet, Sil
-                    </button>
-                </div>
-            </form>
-        </div>
-    </div>
-</div>
+@if (Model.CanManage)
+{
+    <form id="deleteLocationAntiforgeryForm" class="d-none">
+        @Html.AntiForgeryToken()
+    </form>
+}
 
 @section Scripts {
+    <script src="~/assets/otika/bundles/sweetalert/sweetalert.min.js" asp-append-version="true"></script>
+    <script src="~/js/table-action-dropdown.js" asp-append-version="true"></script>
     <script>
-        $('#deleteModal').on('show.bs.modal', function (event) {
-            var button = $(event.relatedTarget);
-            var id = button.data('id');
-            var code = button.data('code');
-            var productCount = parseInt(button.data('productcount')) || 0;
+        $(function () {
+            window.RouteOptTableActions.bindDelete({
+                selector: ".btn-delete-location",
+                tokenSelector: "#deleteLocationAntiforgeryForm input[name='__RequestVerificationToken']",
+                defaultSuccessMessage: "Toplama noktası başarıyla silindi.",
+                defaultErrorMessage: "Toplama noktası silinemedi.",
+                buildConfirm: function ($btn) {
+                    var code = $btn.attr("data-code") || "";
+                    var warehouse = $btn.attr("data-warehouse") || "";
+                    var coord = $btn.attr("data-coord") || "";
+                    var productCount = parseInt($btn.attr("data-product-count"), 10) || 0;
+                    var orderLineCount = parseInt($btn.attr("data-orderline-count"), 10) || 0;
 
-            var modal = $(this);
-            modal.find('#deleteLocationId').val(id);
-            modal.find('#deleteLocationCode').text(code);
+                    var details = "Adres Kodu: " + code + "\nDepo: " + warehouse + "\nHücre Koordinatı: " + coord;
+                    if (productCount > 0 || orderLineCount > 0) {
+                        details += "\n\nUyarı:";
+                        if (productCount > 0) {
+                            details += " Bu toplama noktasına bağlı " + productCount + " adet ürün bulunmaktadır.";
+                        }
+                        if (orderLineCount > 0) {
+                            details += " Bu toplama noktası " + orderLineCount + " adet sipariş satırında kullanılmıştır.";
+                        }
+                        details += " İş kuralları gereği silme işlemi sunucu tarafından engellenecektir.";
+                    } else {
+                        details += "\n\nBu işlem geri alınamaz. Raf hücresi ve depo grafı korunacaktır. Toplama noktasını silmek istediğinize emin misiniz?";
+                    }
 
-            if (productCount > 0) {
-                modal.find('#productWarning').removeClass('d-none');
-                modal.find('#deleteProductCount').text(productCount);
-                modal.find('#deleteSubmitBtn').prop('disabled', true);
-            } else {
-                modal.find('#productWarning').addClass('d-none');
-                modal.find('#deleteSubmitBtn').prop('disabled', false);
-            }
+                    return {
+                        title: "Toplama Noktası Silme Onayı",
+                        text: details
+                    };
+                }
+            });
         });
     </script>
 }

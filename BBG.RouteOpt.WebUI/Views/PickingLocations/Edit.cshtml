@@ -47,7 +47,7 @@
                                 <label asp-for="WarehouseCellId" class="font-weight-bold">
                                     Depo Yerleşim Hücresi (StorageRack) <span class="text-danger">*</span>
                                 </label>
-                                <select asp-for="WarehouseCellId" asp-items="Model.AvailableCells" class="form-control select2">
+                                <select asp-for="WarehouseCellId" asp-items="Model.AvailableCells" class="form-control picking-cell-select" id="cellSelect">
                                 </select>
                                 <span asp-validation-for="WarehouseCellId" class="text-danger"></span>
                                 <small class="form-text text-muted">
@@ -148,4 +148,11 @@
 
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />
+    <script src="~/assets/otika/bundles/select2/dist/js/select2.full.min.js" asp-append-version="true"></script>
+    <script src="~/js/picking-location-cell-select.js" asp-append-version="true"></script>
+    <script>
+        $(document).ready(function() {
+            window.RouteOptPickingCellSelect.init('#cellSelect');
+        });
+    </script>
 }

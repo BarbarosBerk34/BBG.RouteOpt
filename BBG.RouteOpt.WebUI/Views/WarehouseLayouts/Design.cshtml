@@ -223,7 +223,7 @@
                             <button type="button" class="btn btn-primary mr-1" id="btnSaveLayout">
                                 <i class="fas fa-save mr-1"></i> Yerleşimi Kaydet
                             </button>
-                            <button type="button" class="btn btn-outline-warning mr-1" data-toggle="modal" data-target="#resetModal" title="Izgarayı Varsayılana Sıfırla">
+                            <button type="button" class="btn btn-outline-warning mr-1" id="btnResetLayout" title="Izgarayı Varsayılana Sıfırla">
                                 <i class="fas fa-undo mr-1"></i> Sıfırla
                             </button>
                         }
@@ -367,41 +367,6 @@
     </div>
 </section>
 
-@if (Model.CanManage)
-{
-    <!-- Sıfırlama Onay Modalı -->
-    <div class="modal fade" id="resetModal" tabindex="-1" role="dialog" aria-hidden="true">
-        <div class="modal-dialog modal-dialog-centered" role="document">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title text-warning">
-                        <i class="fas fa-undo mr-2"></i> Yerleşimi Varsayılana Sıfırla
-                    </h5>
-                    <button type="button" class="close" data-dismiss="modal" aria-label="Kapat">
-                        <span aria-hidden="true">&times;</span>
-                    </button>
-                </div>
-                <div class="modal-body">
-                    <p>Bu deponun ızgara yerleşimini varsayılana sıfırlamak istediğinize emin misiniz?</p>
-                    <div class="alert alert-info text-small mb-0">
-                        Bu işlem; (0,0) koordinatını tek <strong>Depot</strong>, diğer tüm hücreleri <strong>Koridor</strong> yapacaktır. Üzerinde aktif toplama noktası bulunan raflar korunur.
-                    </div>
-                </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" data-dismiss="modal">İptal</button>
-                    <form asp-action="ResetDefault" method="post">
-                        @Html.AntiForgeryToken()
-                        <input type="hidden" name="warehouseId" value="@layout.WarehouseId" />
-                        <button type="submit" class="btn btn-warning">
-                            <i class="fas fa-undo mr-1"></i> Evet, Sıfırla
-                        </button>
-                    </form>
-                </div>
-            </div>
-        </div>
-    </div>
-}
-
 <!-- Hücre Detay ve Toplama Noktaları Modalı (Stitch & Layout Entegrasyonu) -->
 <div class="modal fade" id="cellInspectorModal" tabindex="-1" role="dialog" aria-labelledby="cellInspectorModalLabel" aria-hidden="true">
     <div class="modal-dialog modal-lg modal-dialog-centered" role="document">
@@ -484,12 +449,31 @@
 </form>
 
 @section Scripts {
+    <script src="~/assets/otika/bundles/sweetalert/sweetalert.min.js" asp-append-version="true"></script>
     <script>
         $(function () {
             const canManage = @(Model.CanManage ? "true" : "false");
             const warehouseId = "@layout.WarehouseId";
             let activeBrushType = 1; // Varsayılan: Walkway (1)
             let isInspectMode = false;
+            let isDirty = false;
+            let isConfirmationOpen = false;
+            let isNavigatingConfirmed = false;
+
+            function captureLayoutSnapshot() {
+                const state = [];
+                $(".grid-cell").each(function () {
+                    state.push(`${$(this).data("row")},${$(this).data("col")}:${$(this).attr("data-celltype")}`);
+                });
+                return state.join("|");
+            }
+
+            let initialLayoutSnapshot = captureLayoutSnapshot();
+
+            function updateDirtyState() {
+                isDirty = captureLayoutSnapshot() !== initialLayoutSnapshot;
+                return isDirty;
+            }
 
             // Fırça Seçimi
             $(".palette-btn[data-celltype]").on("click", function () {
@@ -661,7 +645,8 @@
 
                             $oldDepot.removeClass("cell-walkway cell-storagerack cell-obstacle cell-depot cell-packingstation")
                                      .addClass(fallbackVisual.className)
-                                     .attr("data-celltype", fallbackType);
+                                     .attr("data-celltype", fallbackType)
+                                     .attr("data-celltypename", fallbackVisual.name);
                             $oldDepot.find(".cell-icon").attr("class", `fas ${fallbackVisual.icon} cell-icon`);
                         });
                     }
@@ -669,14 +654,179 @@
                     const visuals = getCellVisuals(activeBrushType);
                     $cell.removeClass("cell-walkway cell-storagerack cell-obstacle cell-depot cell-packingstation")
                          .addClass(visuals.className)
-                         .attr("data-celltype", activeBrushType);
+                         .attr("data-celltype", activeBrushType)
+                         .attr("data-celltypename", visuals.name);
                     $cell.find(".cell-icon").attr("class", `fas ${visuals.icon} cell-icon`);
 
                     const pickingCount = $cell.data("pickingcount");
                     $cell.attr("title", `(${row}, ${col}) - ${visuals.name} ${hasPicking ? `(${pickingCount} toplama noktası)` : ""}`);
 
                     updateLiveStats();
+                    updateDirtyState();
                 }
+
+                function resetGridToWalkway() {
+                    const walkwayVisuals = getCellVisuals(1);
+                    let preservedRackCount = 0;
+
+                    $(".grid-cell").each(function () {
+                        const $cell = $(this);
+                        const row = $cell.data("row");
+                        const col = $cell.data("col");
+                        const hasPicking = $cell.attr("data-haspicking") === "true";
+
+                        if (hasPicking) {
+                            preservedRackCount++;
+                            return;
+                        }
+
+                        $cell.removeClass("cell-walkway cell-storagerack cell-obstacle cell-depot cell-packingstation")
+                             .addClass(walkwayVisuals.className)
+                             .attr("data-celltype", 1)
+                             .attr("data-celltypename", walkwayVisuals.name)
+                             .attr("title", `(${row}, ${col}) - ${walkwayVisuals.name}`);
+                        $cell.find(".cell-icon").attr("class", `fas ${walkwayVisuals.icon} cell-icon`);
+                    });
+
+                    updateLiveStats();
+                    updateDirtyState();
+
+                    const preservedNote = preservedRackCount > 0
+                        ? ` Aktif toplama noktası bulunan ${preservedRackCount} raf hücresi korundu.`
+                        : "";
+                    showAlert("info", `Izgara hücreleri varsayılan Koridor (Walkway) tipine dönüştürüldü.${preservedNote} Değişiklikler siz 'Yerleşimi Kaydet' butonuna basana kadar veritabanına kaydedilmez.`);
+                }
+
+                $("#btnResetLayout").on("click", function () {
+                    if (isConfirmationOpen) {
+                        return;
+                    }
+
+                    isConfirmationOpen = true;
+
+                    swal({
+                        title: "Yerleşim sıfırlansın mı?",
+                        text: "Uygun tüm hücreler varsayılan Koridor (Walkway) tipine dönüştürülecektir. Üzerinde aktif toplama noktası bulunan raflar korunur ve değişiklikler siz kaydetmeden veritabanına yansımaz.",
+                        icon: "warning",
+                        buttons: {
+                            cancel: {
+                                text: "Vazgeç",
+                                value: false,
+                                visible: true,
+                                closeModal: true
+                            },
+                            confirm: {
+                                text: "Evet, sıfırla",
+                                value: true,
+                                visible: true,
+                                className: "btn-warning",
+                                closeModal: true
+                            }
+                        },
+                        dangerMode: true
+                    }).then(function (willReset) {
+                        isConfirmationOpen = false;
+                        if (willReset) {
+                            resetGridToWalkway();
+                        }
+                    }, function () {
+                        isConfirmationOpen = false;
+                    });
+                });
+
+                function confirmUnsavedNavigation(onConfirm) {
+                    if (isConfirmationOpen) {
+                        return;
+                    }
+
+                    isConfirmationOpen = true;
+
+                    swal({
+                        title: "Kaydedilmemiş değişiklikler var",
+                        text: "Depo yerleşiminde yaptığınız değişiklikler henüz kaydedilmedi. Sayfadan ayrılırsanız bu değişiklikler kaybolacaktır. Devam etmek istiyor musunuz?",
+                        icon: "warning",
+                        buttons: {
+                            cancel: {
+                                text: "Sayfada Kal",
+                                value: false,
+                                visible: true,
+                                closeModal: true
+                            },
+                            confirm: {
+                                text: "Kaydetmeden Ayrıl",
+                                value: true,
+                                visible: true,
+                                className: "btn-danger",
+                                closeModal: true
+                            }
+                        },
+                        dangerMode: true
+                    }).then(function (leavePage) {
+                        isConfirmationOpen = false;
+                        if (leavePage) {
+                            isNavigatingConfirmed = true;
+                            onConfirm();
+                        }
+                    }, function () {
+                        isConfirmationOpen = false;
+                    });
+                }
+
+                $(document).on("click", "a[href]", function (e) {
+                    if (e.isDefaultPrevented() || e.ctrlKey || e.metaKey || e.shiftKey || e.which === 2) {
+                        return;
+                    }
+
+                    if (!updateDirtyState() || isNavigatingConfirmed) {
+                        return;
+                    }
+
+                    const $link = $(this);
+                    const href = $link.attr("href");
+                    const target = $link.attr("target");
+
+                    if (!href ||
+                        href === "#" ||
+                        href.startsWith("#") ||
+                        href.startsWith("javascript:") ||
+                        $link.attr("data-bs-toggle") ||
+                        $link.attr("data-toggle") ||
+                        $link.hasClass("menu-toggle") ||
+                        $link.hasClass("collapse-btn") ||
+                        $link.hasClass("fullscreen-btn") ||
+                        (target && target.toLowerCase() === "_blank")) {
+                        return;
+                    }
+
+                    e.preventDefault();
+                    const destinationUrl = this.href;
+
+                    confirmUnsavedNavigation(function () {
+                        window.location.href = destinationUrl;
+                    });
+                });
+
+                $(document).on("submit", "#logoutForm", function (e) {
+                    if (!updateDirtyState() || isNavigatingConfirmed) {
+                        return;
+                    }
+
+                    e.preventDefault();
+                    const formElement = this;
+
+                    confirmUnsavedNavigation(function () {
+                        formElement.submit();
+                    });
+                });
+
+                window.addEventListener("beforeunload", function (e) {
+                    if (isNavigatingConfirmed || !updateDirtyState()) {
+                        return;
+                    }
+
+                    e.preventDefault();
+                    e.returnValue = "";
+                });
 
                 $(".grid-cell").on("click", function () {
                     if (isInspectMode) {
@@ -702,11 +852,14 @@
             });
 
             function showAlert(type, message) {
+                const iconClass = type === 'success'
+                    ? 'fa-check-circle'
+                    : (type === 'info' ? 'fa-info-circle' : 'fa-exclamation-triangle');
                 const html = `
                     <div class="alert alert-${type} alert-dismissible show fade">
                         <div class="alert-body">
-                            <button class="close" data-dismiss="alert"><span>&times;</span></button>
-                            <i class="fas ${type === 'success' ? 'fa-check-circle' : 'fa-exclamation-triangle'} mr-2"></i>
+                            <button type="button" class="close" data-bs-dismiss="alert" data-dismiss="alert"><span>&times;</span></button>
+                            <i class="fas ${iconClass} mr-2"></i>
                             ${message}
                         </div>
                     </div>`;
@@ -756,8 +909,11 @@
                     success: function (response) {
                         $btn.prop("disabled", false).html('<i class="fas fa-save mr-1"></i> Yerleşimi Kaydet');
                         if (response.success) {
+                            initialLayoutSnapshot = captureLayoutSnapshot();
+                            updateDirtyState();
                             showAlert("success", response.message);
                         } else {
+                            updateDirtyState();
                             let msg = response.message || "Kaydetme sırasında bir hata oluştu.";
                             if (response.errors && response.errors.length > 0) {
                                 msg += "<ul class='mb-0 mt-1 pl-3'>" + response.errors.map(e => `<li>${e}</li>`).join("") + "</ul>";
@@ -767,6 +923,7 @@
                     },
                     error: function (xhr) {
                         $btn.prop("disabled", false).html('<i class="fas fa-save mr-1"></i> Yerleşimi Kaydet');
+                        updateDirtyState();
                         showAlert("danger", "Sunucu ile iletişim kurulurken bir hata meydana geldi (" + xhr.status + ").");
                     }
                 });

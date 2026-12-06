@@ -242,20 +242,39 @@ public class PickingLocationsController : Controller
     [HttpPost]
     [ValidateAntiForgeryToken]
     [HasPermission(AppPermissions.PickingLocations.Manage)]
-    public async Task<IActionResult> Delete(Guid id, Guid? returnWarehouseId)
+    public async Task<IActionResult> Delete(Guid id, Guid? returnWarehouseId = null)
     {
+        var location = await _pickingLocationService.GetByIdAsync(id);
         var result = await _pickingLocationService.DeleteAsync(id);
+        var message = result.Succeeded
+            ? (location != null ? $"'{location.LocationCode}' toplama noktası başarıyla silindi." : "Toplama noktası başarıyla silindi.")
+            : (result.ErrorMessage ?? "Toplama noktası silinemedi.");
+
+        if (IsAjaxRequest())
+        {
+            return Json(new
+            {
+                success = result.Succeeded,
+                message
+            });
+        }
 
         if (!result.Succeeded)
         {
-            TempData["ErrorMessage"] = result.ErrorMessage ?? "Toplama noktası silinemedi.";
+            TempData["ErrorMessage"] = message;
         }
         else
         {
-            TempData["SuccessMessage"] = "Toplama noktası başarıyla silindi.";
+            TempData["SuccessMessage"] = message;
         }
 
         return RedirectToAction(nameof(Index), new { warehouseId = returnWarehouseId });
+    }
+
+    private bool IsAjaxRequest()
+    {
+        return string.Equals(Request.Headers["X-Requested-With"], "XMLHttpRequest", StringComparison.OrdinalIgnoreCase)
+            || Request.Headers.Accept.ToString().Contains("application/json", StringComparison.OrdinalIgnoreCase);
     }
 
     [HttpPost]

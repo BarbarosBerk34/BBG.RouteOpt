@@ -344,6 +344,22 @@ public class ProductService : IProductService
                 $"Bu ürün geçmiş {product.OrderLines.Count} adet sipariş kaleminde yer aldığından veri bütünlüğünü korumak adına fiziksel olarak silinemez. Bunun yerine ürünü pasife alabilirsiniz.");
         }
 
+        // Operasyon / optimizasyon geçmişi koruması
+        var productIdToken = product.Id.ToString();
+        var hasOptimizationHistory = await _dbContext.OptimizationRuns
+            .AsNoTracking()
+            .AnyAsync(r =>
+                r.WarehouseId == product.WarehouseId &&
+                (r.InputSnapshotJson.Contains(productIdToken) ||
+                 r.Results.Any(res => res.VisitSequenceJson.Contains(productIdToken))),
+                cancellationToken);
+
+        if (hasOptimizationHistory)
+        {
+            return ServiceResult.Failure(
+                "Bu ürün geçmiş rota optimizasyonu / operasyon kayıtlarında yer aldığından silinemez. Bunun yerine ürünü pasife alabilirsiniz.");
+        }
+
         try
         {
             _dbContext.Products.Remove(product);

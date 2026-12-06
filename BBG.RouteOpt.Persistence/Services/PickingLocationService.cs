@@ -334,17 +334,39 @@ public class PickingLocationService : IPickingLocationService
             return ServiceResult.Failure("Silinmek istenen toplama noktası bulunamadı.");
         }
 
-        // PL-06 — Silme koruması
+        // PL-06 — Silme koruması (aktif ve pasif tüm ilişkili ürünler dahil)
         if (location.Products.Any())
         {
+            var activeCount = location.Products.Count(p => p.IsActive);
+            var passiveCount = location.Products.Count - activeCount;
+            var breakdown = passiveCount > 0
+                ? $" ({activeCount} aktif, {passiveCount} pasif)"
+                : string.Empty;
+
             return ServiceResult.Failure(
-                $"Bu toplama noktasına bağlı {location.Products.Count} adet ürün bulunmaktadır. Ürün içeren toplama noktaları silinemez.");
+                $"Bu toplama noktasına bağlı {location.Products.Count} adet ürün{breakdown} bulunmaktadır. İlişkili ürün bulunan toplama noktaları silinemez.");
         }
 
         if (location.OrderLines.Any())
         {
             return ServiceResult.Failure(
                 $"Bu toplama noktası geçmiş {location.OrderLines.Count} adet sipariş kaleminde yer aldığından veri bütünlüğünü korumak adına silinemez.");
+        }
+
+        // Operasyon / optimizasyon geçmişi koruması
+        var locationIdToken = location.Id.ToString();
+        var hasOptimizationHistory = await _dbContext.OptimizationRuns
+            .AsNoTracking()
+            .AnyAsync(r =>
+                r.WarehouseId == location.WarehouseId &&
+                (r.InputSnapshotJson.Contains(locationIdToken) ||
+                 r.Results.Any(res => res.VisitSequenceJson.Contains(locationIdToken))),
+                cancellationToken);
+
+        if (hasOptimizationHistory)
+        {
+            return ServiceResult.Failure(
+                "Bu toplama noktası geçmiş rota optimizasyonu / operasyon kayıtlarında yer aldığından silinemez.");
         }
 
         try

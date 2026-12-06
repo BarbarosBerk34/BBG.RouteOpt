@@ -48,7 +48,7 @@
                                         <label asp-for="PickingLocationId" class="font-weight-bold">
                                             Toplama Noktası <span class="text-danger">*</span>
                                         </label>
-                                        <select asp-for="PickingLocationId" asp-items="Model.AvailableLocations" class="form-control select2">
+                                        <select asp-for="PickingLocationId" asp-items="Model.AvailableLocations" class="form-control picking-location-select" id="locationSelect">
                                         </select>
                                         <span asp-validation-for="PickingLocationId" class="text-danger"></span>
                                         <small class="form-text text-muted">
@@ -176,4 +176,11 @@
 
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />
+    <script src="~/assets/otika/bundles/select2/dist/js/select2.full.min.js" asp-append-version="true"></script>
+    <script src="~/js/picking-location-cell-select.js" asp-append-version="true"></script>
+    <script>
+        $(document).ready(function() {
+            window.RouteOptPickingCellSelect.init('#locationSelect');
+        });
+    </script>
 }

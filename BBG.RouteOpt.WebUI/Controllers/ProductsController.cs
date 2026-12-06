@@ -304,27 +304,54 @@ public class ProductsController : Controller
     [HttpPost]
     [ValidateAntiForgeryToken]
     [HasPermission(AppPermissions.Products.Delete)]
-    public async Task<IActionResult> Delete(Guid id)
+    public async Task<IActionResult> Delete(
+        Guid id,
+        Guid? returnWarehouseId = null,
+        Guid? returnLocationId = null,
+        string? returnSearchTerm = null,
+        string? returnCategory = null,
+        bool? returnIsActive = null)
     {
         var product = await _productService.GetByIdAsync(id);
-        var warehouseId = product?.WarehouseId;
+        var effectiveWarehouseId = returnWarehouseId ?? product?.WarehouseId;
 
         var result = await _productService.DeleteAsync(id);
+        var message = result.IsSuccess
+            ? (product != null ? $"'{product.Sku}' kodlu ürün başarıyla silindi." : "Ürün başarıyla silindi.")
+            : (result.ErrorMessage ?? "Ürün silinemedi.");
+
+        if (IsAjaxRequest())
+        {
+            return Json(new
+            {
+                success = result.IsSuccess,
+                message
+            });
+        }
+
         if (result.IsSuccess)
         {
-            TempData["SuccessMessage"] = "Ürün başarıyla silindi.";
+            TempData["SuccessMessage"] = message;
         }
         else
         {
-            TempData["ErrorMessage"] = result.ErrorMessage;
+            TempData["ErrorMessage"] = message;
         }
 
-        if (warehouseId.HasValue)
+        return RedirectToAction(nameof(Index), new
         {
-            return RedirectToAction(nameof(Index), new { warehouseId = warehouseId.Value });
-        }
+            warehouseId = effectiveWarehouseId,
+            locationId = returnLocationId,
+            searchTerm = returnSearchTerm,
+            category = returnCategory,
+            isActive = returnIsActive
+        });
+    }
 
-        return RedirectToAction(nameof(Index));
+    private bool IsAjaxRequest()
+    {
+        return string.Equals(Request.Headers["X-Requested-With"], "XMLHttpRequest", StringComparison.OrdinalIgnoreCase)
+            || Request.Headers.Accept.ToString().Contains("application/json", StringComparison.OrdinalIgnoreCase);
     }
 
     [HttpPost]

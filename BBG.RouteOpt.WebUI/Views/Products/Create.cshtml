@@ -43,7 +43,7 @@
                                         <label asp-for="PickingLocationId" class="font-weight-bold">
                                             Toplama Noktası <span class="text-danger">*</span>
                                         </label>
-                                        <select asp-for="PickingLocationId" asp-items="Model.AvailableLocations" class="form-control select2" id="locationSelect">
+                                        <select asp-for="PickingLocationId" asp-items="Model.AvailableLocations" class="form-control picking-location-select" id="locationSelect">
                                             <option value="">-- Önce Depo Seçiniz --</option>
                                         </select>
                                         <span asp-validation-for="PickingLocationId" class="text-danger"></span>
@@ -170,15 +170,19 @@
 
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />
+    <script src="~/assets/otika/bundles/select2/dist/js/select2.full.min.js" asp-append-version="true"></script>
+    <script src="~/js/picking-location-cell-select.js" asp-append-version="true"></script>
     <script>
         $(document).ready(function() {
+            window.RouteOptPickingCellSelect.init('#locationSelect');
+
             $('#warehouseSelect').on('change', function() {
                 var warehouseId = $(this).val();
                 var locationSelect = $('#locationSelect');
-                locationSelect.empty().append('<option value="">Yükleniyor...</option>');
+                locationSelect.empty().append('<option value="">Yükleniyor...</option>').val('').trigger('change.select2');
 
                 if (!warehouseId) {
-                    locationSelect.empty().append('<option value="">-- Önce Depo Seçiniz --</option>');
+                    locationSelect.empty().append('<option value="">-- Önce Depo Seçiniz --</option>').val('').trigger('change.select2');
                     return;
                 }
 
@@ -196,9 +200,10 @@
                                 }));
                             });
                         }
+                        locationSelect.val('').trigger('change.select2');
                     })
                     .fail(function() {
-                        locationSelect.empty().append('<option value="">Toplama noktaları yüklenirken hata oluştu</option>');
+                        locationSelect.empty().append('<option value="">Toplama noktaları yüklenirken hata oluştu</option>').val('').trigger('change.select2');
                     });
             });
         });
