@@ -36,7 +36,7 @@
 
         <div class="card shadow-sm">
             <div class="card-header d-flex justify-content-between align-items-center">
-                <h4>Tanımlı Depolar (@Model.Warehouses.Count)</h4>
+                <h4>Tanımlı Depolar (<span id="warehouseCount">@Model.Warehouses.Count</span>)</h4>
                 @if (Model.CanCreate)
                 {
                     <a asp-action="Create" class="btn btn-primary">
@@ -78,7 +78,7 @@
                             }
                             @foreach (var warehouse in Model.Warehouses)
                             {
-                                <tr>
+                                <tr data-warehouse-row="@warehouse.Id">
                                     <td class="font-weight-600">
                                         <code>@warehouse.Code</code>
                                     </td>
@@ -122,7 +122,7 @@
                                         else
                                         {
                                             <span class="badge badge-secondary" title="Hücreler henüz tanımlanmadı">
-                                                <i class="fas fa-border-none mr-1"></i> Tanımsız
+                                                <i class="fas fa-th-large mr-1"></i> Tanımsız
                                             </span>
                                         }
                                     </td>
@@ -163,55 +163,15 @@
                                             }
                                             @if (Model.CanDelete)
                                             {
-                                                @if (warehouse.CanDelete)
-                                                {
-                                                    <button type="button" class="btn btn-sm btn-outline-danger" data-toggle="modal"
-                                                            data-target="#deleteModal-@warehouse.Id" title="Sil">
-                                                        <i class="fas fa-trash-alt"></i>
-                                                    </button>
-                                                }
-                                                else
-                                                {
-                                                    <button type="button" class="btn btn-sm btn-outline-secondary" disabled
-                                                            title="İlişkili kayıtlar (ürün, adres, sipariş vb.) bulunduğundan silinemez.">
-                                                        <i class="fas fa-trash-alt"></i>
-                                                    </button>
-                                                }
+                                                <button type="button"
+                                                        class="btn btn-sm @(warehouse.CanDelete ? "btn-outline-danger" : "btn-outline-secondary") btn-delete-warehouse"
+                                                        data-warehouse-id="@warehouse.Id"
+                                                        data-delete-url="@Url.Action("Delete", "Warehouses", new { id = warehouse.Id })"
+                                                        title="@(warehouse.CanDelete ? "Sil" : "İlişkili kayıtlar (ürün, adres, sipariş vb.) bulunduğundan silinemez.")">
+                                                    <i class="fas fa-trash-alt"></i>
+                                                </button>
                                             }
                                         </div>
-
-                                        @if (Model.CanDelete && warehouse.CanDelete)
-                                        {
-                                            <div class="modal fade" id="deleteModal-@warehouse.Id" tabindex="-1" role="dialog" aria-hidden="true">
-                                                <div class="modal-dialog modal-dialog-centered" role="document">
-                                                    <div class="modal-content">
-                                                        <div class="modal-header">
-                                                            <h5 class="modal-title text-danger">
-                                                                <i class="fas fa-exclamation-triangle mr-2"></i> Depoyu Sil
-                                                            </h5>
-                                                            <button type="button" class="close" data-dismiss="modal" aria-label="Kapat">
-                                                                <span aria-hidden="true">&times;</span>
-                                                            </button>
-                                                        </div>
-                                                        <div class="modal-body text-left">
-                                                            <p><strong>@warehouse.Code - @warehouse.Name</strong> deposunu silmek istediğinizden emin misiniz?</p>
-                                                            <div class="alert alert-warning text-small mb-0">
-                                                                Bu işlem geri alınamaz. Depoya ait tüm ızgara hücreleri de silinecektir.
-                                                            </div>
-                                                        </div>
-                                                        <div class="modal-footer">
-                                                            <button type="button" class="btn btn-secondary" data-dismiss="modal">İptal</button>
-                                                            <form asp-action="Delete" asp-route-id="@warehouse.Id" method="post" class="d-inline">
-                                                                @Html.AntiForgeryToken()
-                                                                <button type="submit" class="btn btn-danger">
-                                                                    <i class="fas fa-trash-alt mr-1"></i> Evet, Sil
-                                                                </button>
-                                                            </form>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        }
                                     </td>
                                 </tr>
                             }
@@ -222,3 +182,117 @@
         </div>
     </div>
 </section>
+
+@if (Model.CanDelete)
+{
+    <form id="deleteWarehouseAntiforgeryForm" class="d-none">
+        @Html.AntiForgeryToken()
+    </form>
+}
+
+@section Scripts {
+    <script src="~/assets/otika/bundles/sweetalert/sweetalert.min.js" asp-append-version="true"></script>
+    <script>
+        $(function () {
+            $(document).on("click", ".btn-delete-warehouse", function () {
+                const $btn = $(this);
+                const warehouseId = $btn.data("warehouse-id");
+                const deleteUrl = $btn.data("delete-url");
+                const token = $("#deleteWarehouseAntiforgeryForm input[name='__RequestVerificationToken']").val();
+
+                if (!warehouseId || !deleteUrl) {
+                    return;
+                }
+
+                swal({
+                    title: "Depo silinsin mi?",
+                    text: "Bu işlem geri alınamaz. Depoyu silmek istediğinizden emin misiniz?",
+                    icon: "warning",
+                    buttons: {
+                        cancel: {
+                            text: "Vazgeç",
+                            value: false,
+                            visible: true,
+                            closeModal: true
+                        },
+                        confirm: {
+                            text: "Evet, sil",
+                            value: true,
+                            visible: true,
+                            className: "btn-danger",
+                            closeModal: true
+                        }
+                    },
+                    dangerMode: true
+                }).then(function (willDelete) {
+                    if (!willDelete) {
+                        return;
+                    }
+
+                    $btn.prop("disabled", true);
+
+                    $.ajax({
+                        url: deleteUrl,
+                        type: "POST",
+                        headers: {
+                            "RequestVerificationToken": token,
+                            "X-Requested-With": "XMLHttpRequest"
+                        },
+                        data: {
+                            __RequestVerificationToken: token
+                        },
+                        success: function (response) {
+                            if (response && response.success) {
+                                const $row = $(`tr[data-warehouse-row='${warehouseId}']`);
+                                $row.remove();
+
+                                const remainingCount = $("tr[data-warehouse-row]").length;
+                                $("#warehouseCount").text(remainingCount);
+
+                                swal({
+                                    title: "Başarılı",
+                                    text: response.message || "Depo başarıyla silindi.",
+                                    icon: "success",
+                                    button: "Tamam"
+                                }).then(function () {
+                                    if (remainingCount === 0) {
+                                        window.location.reload();
+                                    }
+                                });
+                            } else {
+                                $btn.prop("disabled", false);
+                                swal({
+                                    title: "Silme İşlemi Başarısız",
+                                    text: (response && response.message) || "Depo silinemedi.",
+                                    icon: "error",
+                                    button: "Tamam"
+                                });
+                            }
+                        },
+                        error: function (xhr) {
+                            $btn.prop("disabled", false);
+
+                            let errorMessage = "Depo silinirken sunucu ile iletişim kurulurken bir hata oluştu.";
+                            if (xhr.status === 403) {
+                                errorMessage = "Bu işlem için yetkiniz bulunmamaktadır.";
+                            } else if (xhr.status === 401) {
+                                errorMessage = "Oturumunuz sona ermiş olabilir. Lütfen tekrar giriş yapınız.";
+                            } else if (xhr.status === 400) {
+                                errorMessage = "Güvenlik doğrulaması başarısız oldu. Sayfayı yenileyip tekrar deneyiniz.";
+                            } else if (xhr.responseJSON && xhr.responseJSON.message) {
+                                errorMessage = xhr.responseJSON.message;
+                            }
+
+                            swal({
+                                title: "Hata",
+                                text: errorMessage,
+                                icon: "error",
+                                button: "Tamam"
+                            });
+                        }
+                    });
+                });
+            });
+        });
+    </script>
+}

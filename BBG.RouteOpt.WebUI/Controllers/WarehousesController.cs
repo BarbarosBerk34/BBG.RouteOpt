@@ -202,17 +202,35 @@ public class WarehousesController : Controller
     public async Task<IActionResult> Delete(Guid id)
     {
         var result = await _warehouseService.DeleteAsync(id);
+        var message = result.Succeeded
+            ? "Depo başarıyla silindi."
+            : (result.ErrorMessage ?? "Depo silinemedi.");
+
+        if (IsAjaxRequest())
+        {
+            return Json(new
+            {
+                success = result.Succeeded,
+                message
+            });
+        }
 
         if (!result.Succeeded)
         {
-            TempData["ErrorMessage"] = result.ErrorMessage ?? "Depo silinemedi.";
+            TempData["ErrorMessage"] = message;
         }
         else
         {
-            TempData["SuccessMessage"] = "Depo başarıyla silindi.";
+            TempData["SuccessMessage"] = message;
         }
 
         return RedirectToAction(nameof(Index));
+    }
+
+    private bool IsAjaxRequest()
+    {
+        return string.Equals(Request.Headers["X-Requested-With"], "XMLHttpRequest", StringComparison.OrdinalIgnoreCase)
+            || Request.Headers.Accept.ToString().Contains("application/json", StringComparison.OrdinalIgnoreCase);
     }
 
     private async Task<List<SelectListItem>> GetTemplatesSelectListAsync()
