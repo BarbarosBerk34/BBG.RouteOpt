@@ -568,12 +568,16 @@
 @section Scripts {
     <script>
         $(document).ready(function () {
-            const graphData = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(dto));
+            const graphData = @Json.Serialize(dto);
 
             function drawGraphOverlay() {
                 const svg = document.getElementById('graphSvg');
                 const table = document.getElementById('graphTable');
-                if (!svg || !table) return;
+                if (!svg || !table || !graphData) return;
+
+                const nodes = Array.isArray(graphData.nodes) ? graphData.nodes : [];
+                const edges = Array.isArray(graphData.edges) ? graphData.edges : [];
+                const pickingLocations = Array.isArray(graphData.pickingLocations) ? graphData.pickingLocations : [];
 
                 svg.innerHTML = '';
                 const wrapperRect = document.getElementById('graphWrapper').getBoundingClientRect();
@@ -583,7 +587,7 @@
                 const rackCenters = {};
 
                 // Düğümler
-                graphData.nodes.forEach(n => {
+                nodes.forEach(n => {
                     const el = document.getElementById(`cell_${n.row}_${n.column}`);
                     if (el) {
                         const rect = el.getBoundingClientRect();
@@ -600,7 +604,7 @@
                 });
 
                 // Raflar
-                graphData.pickingLocations.forEach(l => {
+                pickingLocations.forEach(l => {
                     const el = document.getElementById(`cell_${l.cellRow}_${l.cellColumn}`);
                     if (el) {
                         const rect = el.getBoundingClientRect();
@@ -614,7 +618,7 @@
                 // 1. Kenarları Çiz
                 if ($('#chkEdges').is(':checked')) {
                     const showWeights = $('#chkWeights').is(':checked');
-                    graphData.edges.forEach(e => {
+                    edges.forEach(e => {
                         const p1 = nodeCenters[e.fromNodeId];
                         const p2 = nodeCenters[e.toNodeId];
                         if (p1 && p2) {
@@ -643,7 +647,7 @@
 
                 // 2. Toplama Noktası Yaklaşım Bağlantılarını Çiz
                 if ($('#chkPicking').is(':checked')) {
-                    graphData.pickingLocations.forEach(l => {
+                    pickingLocations.forEach(l => {
                         const rackPt = rackCenters[l.pickingLocationId];
                         if (rackPt && l.accessibleNodeIds) {
                             l.accessibleNodeIds.forEach(nid => {

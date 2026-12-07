@@ -462,12 +462,9 @@ public class OrderService : IOrderService
             order.UpdatedAt = DateTime.UtcNow;
             order.UpdatedBy = currentUserName;
 
-            // Eski kalemleri temizle, yeni kalemleri ekle
+            // Eski kalemleri temizle, yeni kalemleri açıkça Added olarak ekle (BaseEntity client-side Guid nedeniyle)
             _dbContext.OrderLines.RemoveRange(order.OrderLines);
-            foreach (var newLine in newOrderLines)
-            {
-                order.OrderLines.Add(newLine);
-            }
+            _dbContext.OrderLines.AddRange(newOrderLines);
 
             await _dbContext.SaveChangesAsync(cancellationToken);
             await transaction.CommitAsync(cancellationToken);
