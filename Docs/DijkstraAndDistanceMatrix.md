@@ -295,7 +295,74 @@ Tüm yeni sınıflar EF Core bağımsız olarak `BBG.RouteOpt.Application/Routin
 
 ---
 
-## 7. Algoritmik Doğrulama ve Tekrarlanabilirlik Notu
+## 7. Mesafe Matrisi Bellek Karmaşıklığı, Gayrettepe Deney Sonuçları ve Performans Ölçümleri
+
+### 7.1. Mesafe Matrisi ve Saklanan Yol Ağaçlarının Bellek Karmaşıklığı
+
+`DistanceMatrix` nesnesi iki temel bellek bileşeni barındırır:
+
+1. **İki Boyutlu Mesafe Tablosu (`double[,] _distances`):**
+   - Depot ve tekilleştirilmiş benzersiz yaklaşım düğümlerinden oluşan $|K|$ adet kilit düğüm için her $(u, v) \in K \times K$ çiftinin en kısa mesafesi saklanır:
+     $$\text{Bellek}_{\text{tablo}} = O(|K|^2)$$
+2. **Tek Kaynaklı En Kısa Yol Ağaçları (`Dictionary<string, SingleSourceShortestPathTree>`):**
+   - `GetPath(u, v)` çağrılarında Dijkstra algoritmasını tekrar çalıştırmadan gerçek yürüyüş yolunu yeniden oluşturabilmek için her kaynak düğüm $u \in K$ adına bir `SingleSourceShortestPathTree` (`Distances` sözlüğü: $|V|$ kayıt; `PreviousNodes` sözlüğü: en fazla $|V| - 1$ kayıt) saklanır:
+     $$\text{Bellek}_{\text{ağaçlar}} = O(|K| \cdot |V|)$$
+
+Bu iki bileşenin birleşimiyle mesafe matrisinin toplam asimptotik bellek karmaşıklığı:
+
+$$O(|K|^2 + |K| \cdot |V|)$$
+
+olarak ifade edilir (burada $|K| \le |V|$ olduğundan en kötü üst sınır $O(|K| \cdot |V|)$ mertebesindedir).
+
+> [!IMPORTANT]
+> **Tahmini (Teorik) Bellek Tüketimi ile Ölçülmüş Bellek Tüketimi Ayrımı:**
+> - **Teorik / Tahmini Değerlendirme (Gayrettepe `WH-34-0002`, $|V| = 140$, $|K| = 36$):** Ham `double[36, 36]` dizisi $36 \times 36 \times 8\text{ byte} \approx 10{,}37\text{ KB}$ yer kaplar. 36 adet `SingleSourceShortestPathTree` içerisindeki iki sözlüğün ($36 \times 140 = 5.040$ düğüm kaydı + `Dictionary` kova ek yükü) toplam teorik tahmini bellek maliyeti `< 200 KB` düzeyindedir. Matris cache'siz (istek ömrüyle sınırlı) üretildiğinden işlem bitiminde çöp toplayıcı (GC) tarafından serbest bırakılır.
+> - **Ölçülmüş Bellek Tüketimi:** Bu fazda .NET bellek profilleyici (`GC.GetAllocatedBytesForCurrentThread()` veya dotMemory / BenchmarkDotNet MemoryDiagnoser) ile çalışma zamanı heap tahsis ölçümü **yapılmamıştır**. Yukarıdaki KB değerleri yalnızca teorik/tahmini alt-üst sınır hesaplamasıdır; doğrulanmış profil ölçümü olarak sunulmamaktadır.
+
+---
+
+### 7.2. Gayrettepe Deposu (`WH-34-0002`) Gerçek Veri Rota Değerlendirme Sonuçları (`S01–S06`)
+
+Referans Gayrettepe Deposu (`14 × 14`, `20 m × 30 m`, `140` yürünebilir düğüm, `208` yönsüz kenar, `20` aktif toplama noktası, `36` yaklaşım bağlantısı $\to$ **`35` benzersiz yaklaşım düğümü**, Depot `node_13_1` dahil tam depo matrisi **`36 × 36`**) üzerinde `S01–S06` siparişleri salt okunur olarak değerlendirilmiştir.
+
+> [!WARNING]
+> Aşağıdaki sonuçlar, her siparişin veritabanındaki mevcut `InitialSequence` sırası (aynı `PickingLocationId`'ler ilk görülme sırasıyla tekilleştirilerek) üzerinden katmanlı DP rota değerlendiricisi ile hesaplanan **sabit sıra değerlendirme sonuçlarıdır**. Bu değerler **Nearest Neighbor veya 2-opt optimizasyon sonucu değildir**; söz konusu optimizasyon algoritmaları Task 06 kapsamında geliştirilecektir.
+
+| Senaryo | Sipariş No | Ürün Çeşidi | Tekil Durak | Sipariş Matrisi | Toplam Rota Maliyeti | Yürüyüş Adımı | DP Süresi (Medyan) | Rota Geçerliliği & Doğrulama |
+| :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
+| **S01** | `SIP-2026-0001` | 1 | 1 | `3 × 3` | `37,1436 m` | 18 | `0,0072 ms` | Geçerli (sürekli, Brute-Force eşleşti) |
+| **S02** | `SIP-2026-0002` | 3 | 1 | `3 × 3` | `47,1438 m` | 22 | `0,0085 ms` | Geçerli (sürekli, Brute-Force eşleşti) |
+| **S03** | `SIP-2026-0003` | 5 | 3 | `6 × 6` | `82,8588 m` | 46 | `0,0242 ms` | Geçerli (sürekli, Brute-Force eşleşti) |
+| **S04** | `SIP-2026-0004` | 8 | 5 | `10 × 10` | `90,0018 m` | 48 | `0,0264 ms` | Geçerli (sürekli, Brute-Force eşleşti) |
+| **S05** | `SIP-2026-0007` | 15 | 10 | `18 × 18` | `122,8596 m` | 66 | `0,0376 ms` | Geçerli (sürekli, Brute-Force eşleşti) |
+| **S06** | `SIP-2026-0008` | 25 | 17 | `30 × 30` | `178,5750 m` | 92 | `0,0543 ms` | Geçerli (sürekli, `EvaluateCostOnly` eşit) |
+
+---
+
+### 7.3. Release Performans Ölçümleri ve Ölçüm Metodolojisi
+
+**Deney Ortamı ve Metodoloji:**
+- **İşletim Sistemi ve Donanım:** Microsoft Windows 10.0.26300 (`X64`), 22 mantıksal CPU çekirdeği
+- **Çalışma Zamanı ve Derleme:** `.NET 10.0.15`, `RELEASE` konfigürasyonu
+- **Zamanlayıcı:** `System.Diagnostics.Stopwatch` (yüksek çözünürlüklü)
+- **Isınma ve Tekrar:** JIT etkisini izole etmek için **20 ısınma (warm-up)** çalıştırması ölçümden hariç tutulmuş, ardından **200 bağımsız tekrar** üzerinden Minimum, Medyan ve Maksimum süreler hesaplanmıştır.
+- **Graf ve Matris Boyutu:** Gayrettepe `WH-34-0002` (`140` düğüm, `208` yönsüz kenar; tam depo matrisi `36 × 36`, `S06` sipariş matrisi `30 × 30`).
+- **Veritabanı / Algoritma Ayrımı:** Soğuk (cold) EF Core salt okunur veritabanı yükleme süresi (`Warehouses + Cells + PickingLocations + Products + Orders`) ayrı ölçülmüş olup **`1110,912 ms`**'dir; aşağıdaki tablo yalnızca saf bellek içi algoritma sürelerini içerir.
+
+| Ölçüm Kalemi (Saf Bellek İçi Algoritma) | Min (ms) | Medyan (ms) | Maks (ms) |
+| :--- | :---: | :---: | :---: |
+| 1. Graf Hazırlama (`WarehouseGraphBuilder.Build`, 140N / 208E) | `0,1907` | `0,2114` | `1,1988` |
+| 2. Tek Kaynaklı Dijkstra (`Depot -> tüm düğümler`) | `0,0988` | `0,1050` | `0,3737` |
+| 3a. Tam Depo Mesafe Matrisi (`36 × 36`, 36 Dijkstra) | `1,3817` | `2,3996` | `11,5781` |
+| 3b. Sipariş `S06` Mesafe Matrisi (`30 × 30`, 17 durak) | `1,1431` | `1,2298` | `7,5122` |
+| 4a. DP Maliyet Değerlendirme (`EvaluateCostOnly`, S06) | `0,0107` | `0,0116` | `0,0234` |
+| 4b. DP Rota Değerlendirme + Yol (`EvaluateRoute`, S06) | `0,0446` | `0,0488` | `0,2833` |
+| 5. Path Reconstruction (`Depot -> en uzak düğüm`) | `0,0012` | `0,0014` | `0,0028` |
+| 6. Toplam Saf Algoritma (`Build + S06 Matrix + DP`) | `1,4739` | `1,6231` | `20,9635` |
+
+---
+
+### 7.4. Algoritmik Doğrulama ve Tekrarlanabilirlik Notu
 
 Onaylanan **K2** kararı gereği çözüm yapısına (`BBG.RouteOpt.slnx`) kalıcı bir birim test projesi ve xUnit/NUnit/MSTest bağımlılığı eklenmemiştir. Tüm `D01–D18`, `DP01–DP12`, Gayrettepe (`WH-34-0002`) `S01–S06` ve performans ölçümleri, gerçek `BBG.RouteOpt.Application` ve `BBG.RouteOpt.Persistence` (salt okunur `.AsNoTracking()`) projelerini referans alan, repository dışında izole bir .NET 10 konsol uygulaması üzerinden çalıştırılmış ve **30 / 30 PASS** sonucu alınmıştır.
 

@@ -1,6 +1,6 @@
 # RouteOpt — Mevcut Uygulama Durumu (Current Implementation Status)
 
-Bu doküman, RouteOpt akademik rota optimizasyon sisteminde tamamlanan **Task 01 (Depo ve Yerleşim Yönetimi)**, **Task 02 (Ürün ve Toplama Noktası Yönetimi)**, **Task 03 (Sipariş Yönetimi, OrderLine CRUD ve Bütünleşik Demo Veri Hazırlığı)** ve **Task 04 (Depo Graf Modeli, Topoloji Doğrulama ve Görselleştirme)** sonrasındaki güncel mimari durumu, tamamlanan modülleri, yetkilendirme entegrasyonunu ve sonraki görevlere bırakılan kapsam sınırlarını açıklamaktadır.
+Bu doküman, RouteOpt akademik rota optimizasyon sisteminde tamamlanan **Task 01 (Depo ve Yerleşim Yönetimi)**, **Task 02 (Ürün ve Toplama Noktası Yönetimi)**, **Task 03 (Sipariş Yönetimi, OrderLine CRUD ve Bütünleşik Demo Veri Hazırlığı)**, **Task 04 (Depo Graf Modeli, Topoloji Doğrulama ve Görselleştirme)** ve **Task 05 (Dijkstra En Kısa Yol Algoritması, Mesafe Matrisi ve Katmanlı DP Sürekli Rota Değerlendiricisi)** sonrasındaki güncel mimari durumu, tamamlanan modülleri, yetkilendirme entegrasyonunu ve sonraki görevlere bırakılan kapsam sınırlarını açıklamaktadır.
 
 ---
 
@@ -9,13 +9,14 @@ Bu doküman, RouteOpt akademik rota optimizasyon sisteminde tamamlanan **Task 01
 | Katman / Bileşen | Durum | Açıklama |
 | :--- | :---: | :--- |
 | **Domain Katmanı** | ✅ Tamamlandı | 12 temel entity (`Warehouse`, `WarehouseCell`, `PickingLocation`, `Product`, `Order`, `OrderLine`, `OptimizationRun`, vb.) ve domain enum'ları eksiksiz mevcuttur. |
-| **Application Katmanı** | ✅ Genişletildi | `IWarehouseService`, `IWarehouseLayoutService`, `IPickingLocationService`, `IProductService`, `IOrderService`, `IWarehouseGraphBuilder`, `IWarehouseGraphService`, `WarehouseGraphBuilder`, `WarehouseAccessibilityValidator`, `WarehouseGraphOptions`, `SystemRoles` (5 rol), DTO'lar ve `ServiceResult` eklendi. |
+| **Application Katmanı** | ✅ Genişletildi | `IWarehouseService`, `IWarehouseLayoutService`, `IPickingLocationService`, `IProductService`, `IOrderService`, `IWarehouseGraphBuilder`, `IWarehouseGraphService`, `WarehouseGraphBuilder`, `WarehouseAccessibilityValidator`, `WarehouseGraphOptions`, `IDijkstraShortestPathService`, `DijkstraShortestPathService`, `IDistanceMatrixService`, `DistanceMatrixService`, `IRoutePathEvaluator`, `DynamicProgrammingRouteEvaluator`, `SystemRoles` (5 rol), DTO'lar ve `ServiceResult` eklendi. |
 | **Persistence Katmanı** | ✅ Genişletildi | `RouteOptDbContext`, Fluent API konfigürasyonları, `WarehouseService`, `WarehouseLayoutService`, `PickingLocationService`, `ProductService`, `OrderService`, `WarehouseGraphService` ve runtime idempotent `DemoDataSeeder` eklendi. |
 | **Infrastructure Katmanı** | ⏸️ Hazır | Temel proje yapısı mevcuttur; optimizasyon algoritmaları ve dosya/raporlama servisleri için sonraki görevlerde kullanılacaktır. |
 | **WebUI Katmanı (MVC)** | ✅ Genişletildi | ASP.NET Core MVC Otika Light Mode arayüzü; `WarehousesController`, `WarehouseLayoutsController` (`Design`, `Graph`, `GraphData`, `ValidateGraph`), `PickingLocationsController`, `ProductsController`, `OrdersController`, ViewModeller ve Razor View'lar entegre edildi. |
 | **Veritabanı & Migration** | ⏸️ Korundu | Mevcut `InitialCreate` migration'ı korunmuştur; şema değişikliği yapılmamıştır ve veritabanı bağlantı dizesi değiştirilmemiştir. |
 | **Demo Veri Tohumlama** | ✅ Tamamlandı | Development ve Test ortamları için 5 rol, 7 kullanıcı, 3 depo, 45 toplama noktası, 72 ürün ve 25 siparişlik (15 Ready, 5 InProgress, 3 Completed, 2 Cancelled) tam ilişkisel tohumlama sağlandı. |
 | **Topoloji & Graf Analizi**| ✅ Tamamlandı | 3 demo depo üzerinde toplam 792 hücre, 460 düğüm, 538 kenar ve 60 toplama noktası %100 BFS erişilebilirliği ve sıfır hata ile doğrulandı. |
+| **Dijkstra, Mesafe Matrisi & DP Değerlendirici (Task 05)** | ✅ Teknik Kabul Onaylandı | `Application/Routing` katmanı tamamlandı, 30/30 algoritmik doğrulama (`D01–D18`, `DP01–DP12`) ve `WEB-01–WEB-07` regresyonu geçti. Kullanıcı manuel kabulü Task 07 sonuna ertelendi; Task 06'ya geçiş onaylandı. |
 
 ---
 
@@ -43,6 +44,9 @@ Domain varlıkları hiçbir harici veritabanı veya web kütüphanesine bağıml
 - `Graph/WarehouseGraphDto.cs`: WebUI ve JSON görselleştirme DTO'ları.
 - `Graph/IWarehouseGraphBuilder.cs` & `WarehouseGraphBuilder.cs`: EF Core bağımsız deterministik graf oluşturucu.
 - `Graph/IWarehouseGraphService.cs`: Salt-okunur depo graf veri erişim sözleşmesi.
+- `Routing/ShortestPathResult.cs`, `IDijkstraShortestPathService.cs`, `DijkstraShortestPathService.cs`: `.NET 10 PriorityQueue` tabanlı deterministik Dijkstra en kısa yol motoru ve yol yeniden oluşturma (Task 05).
+- `Routing/DistanceMatrix.cs`, `IDistanceMatrixService.cs`, `DistanceMatrixService.cs`: Cache'siz, yaklaşım düğümü seviyesinde depo/sipariş mesafe matrisi üreticisi (Task 05).
+- `Routing/RouteEvaluationModels.cs`, `IRoutePathEvaluator.cs`, `DynamicProgrammingRouteEvaluator.cs`: Sabit ziyaret sırası için katmanlı DP sürekli yaklaşım seçici ve rota değerlendiricisi (Task 05).
 - `Common/ServiceResult.cs`: Standart sonuç ve hata sarmalayıcısı.
 - `Common/IDemoDataSeeder.cs`: İdempotent demo veri tohumlama servis sözleşmesi.
 - `Warehouses/IWarehouseService.cs` & `*Dto.cs`: Depo CRUD servis sözleşmesi ve DTO'ları.
@@ -96,7 +100,15 @@ Kullanıcı arayüzü ve yetki denetimli MVC controller yapısı:
 - [x] **WebUI 2D Graf Görselleştirme (`WarehouseLayouts/Graph.cshtml`):** SVG overlay, katman kontrolleri, KPI kartları, hover araç ipuçları ve Otika Light Mode uyumu.
 - [x] **Demo Depoların Doğrulanması:** WH-001, WH-002 ve WH-003 üzerinde 792 hücrelik graf testleri (%100 geçerli, 0 hata).
 
-### 3.2. Gelecek Görevlere Bırakılan Kapsam Sınırları (Task 04 Dışı)
-- [ ] **Dijkstra En Kısa Yol Algoritması & Mesafe Matrisi:** Tüm duraklar ve Depot arası en kısa yol ve mesafe matrisi hesabı (Task 05).
-- [ ] **Sezgisel Rota Optimizasyon Algoritmaları:** Nearest Neighbor (NN) ve 2-opt yerel arama (Task 06).
-- [ ] **Deney ve Kıyaslama Motoru:** Sentetik siparişler ve toplu simülasyon koşuları (Task 07).
+### 3.2. Task 05 Kabul ve Takip Durumu
+- **Implementasyon:** Tamamlandı (`BBG.RouteOpt.Application/Routing/`, `DependencyInjection.cs`).
+- **Teknik doğrulama:** Tamamlandı (`D01–D18`, `DP01–DP12` 30/30 PASS; `DEBUG-01–04` PASS; `WEB-01–07` PASS; Debug & Release build 0 hata).
+- **Teknik kabul:** Onaylandı.
+- **Kullanıcı manuel kabulü:** Task 07 sonundaki bütünleşik uygulama kabulüne ertelendi *(gerçekleştirilmemiştir)*.
+- **Akademik dokümantasyon:** Eksiklikler ($O(|K|^2 + |K|\cdot |V|)$ bellek karmaşıklığı, `S01–S06` sonuçları ve Release performans ölçümleri) giderildikten sonra tamamlandı (`Docs/DijkstraAndDistanceMatrix.md`).
+- **Task 06 geliştirmesine geçiş:** Onaylandı.
+
+### 3.3. Gelecek Görevlere Bırakılan Kapsam Sınırları (Task 05 Dışı)
+- [x] **Dijkstra En Kısa Yol Algoritması, Mesafe Matrisi & DP Sürekli Rota Değerlendiricisi (Task 05):** Teknik kabul onaylandı (kullanıcı manuel kabulü Task 07 sonuna ertelendi).
+- [ ] **Baseline ve Sezgisel Rota Optimizasyon Algoritmaları:** Baseline referans rota, Nearest Neighbor (NN) ve 2-opt yerel arama (Task 06).
+- [ ] **Rota Görselleştirme, Deney ve Kıyaslama Motoru + Bütünleşik Kabul:** WebUI rota ekranları, kalıcılık, toplu simülasyon koşuları ve ertelenmiş kullanıcı manuel kabulü (Task 07).
