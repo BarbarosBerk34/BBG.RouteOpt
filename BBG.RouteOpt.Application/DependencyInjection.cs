@@ -17,6 +17,7 @@ public static class DependencyInjection
         services.AddSingleton<IDijkstraShortestPathService, DijkstraShortestPathService>();
         services.AddSingleton<IDistanceMatrixService, DistanceMatrixService>();
         services.AddSingleton<IRoutePathEvaluator, DynamicProgrammingRouteEvaluator>();
+        services.AddSingleton<IRouteOptimizationService, RouteOptimizationService>();
 
         return services;
     }

@@ -17,6 +17,7 @@ Bu doküman, RouteOpt akademik rota optimizasyon sisteminde tamamlanan **Task 01
 | **Demo Veri Tohumlama** | ✅ Tamamlandı | Development ve Test ortamları için 5 rol, 7 kullanıcı, 3 depo, 45 toplama noktası, 72 ürün ve 25 siparişlik (15 Ready, 5 InProgress, 3 Completed, 2 Cancelled) tam ilişkisel tohumlama sağlandı. |
 | **Topoloji & Graf Analizi**| ✅ Tamamlandı | 3 demo depo üzerinde toplam 792 hücre, 460 düğüm, 538 kenar ve 60 toplama noktası %100 BFS erişilebilirliği ve sıfır hata ile doğrulandı. |
 | **Dijkstra, Mesafe Matrisi & DP Değerlendirici (Task 05)** | ✅ Teknik Kabul Onaylandı | `Application/Routing` katmanı tamamlandı, 30/30 algoritmik doğrulama (`D01–D18`, `DP01–DP12`) ve `WEB-01–WEB-07` regresyonu geçti. Kullanıcı manuel kabulü Task 07 sonuna ertelendi; Task 06'ya geçiş onaylandı. |
+| **Baseline, Nearest Neighbor & 2-opt (Task 06)** | ✅ Teknik Kabul Onaylandı | `IRouteOptimizationService`, `RouteOptimizationService` (Alternatif B NN + Best Improvement 2-opt) ve `Docs/RoutingOptimizationAlgorithms.md` tamamlandı. `O01–O25` (25/25 PASS), Task 05 regresyonu (30/30 PASS) ve `S01–S06` (18/18 rota, toplam `%20,20` tasarruf, `S06`'da `%42,40`) doğrulandı. Kullanıcı manuel kabulü Task 07 sonuna ertelendi. |
 
 ---
 
@@ -47,6 +48,7 @@ Domain varlıkları hiçbir harici veritabanı veya web kütüphanesine bağıml
 - `Routing/ShortestPathResult.cs`, `IDijkstraShortestPathService.cs`, `DijkstraShortestPathService.cs`: `.NET 10 PriorityQueue` tabanlı deterministik Dijkstra en kısa yol motoru ve yol yeniden oluşturma (Task 05).
 - `Routing/DistanceMatrix.cs`, `IDistanceMatrixService.cs`, `DistanceMatrixService.cs`: Cache'siz, yaklaşım düğümü seviyesinde depo/sipariş mesafe matrisi üreticisi (Task 05).
 - `Routing/RouteEvaluationModels.cs`, `IRoutePathEvaluator.cs`, `DynamicProgrammingRouteEvaluator.cs`: Sabit ziyaret sırası için katmanlı DP sürekli yaklaşım seçici ve rota değerlendiricisi (Task 05).
+- `Routing/RouteOptimizationModels.cs`, `IRouteOptimizationService.cs`, `RouteOptimizationService.cs`: Baseline (`InitialOrder`), Nearest Neighbor (Alternatif B) ve Best Improvement 2-opt rota optimizasyon motoru (Task 06).
 - `Common/ServiceResult.cs`: Standart sonuç ve hata sarmalayıcısı.
 - `Common/IDemoDataSeeder.cs`: İdempotent demo veri tohumlama servis sözleşmesi.
 - `Warehouses/IWarehouseService.cs` & `*Dto.cs`: Depo CRUD servis sözleşmesi ve DTO'ları.
@@ -108,7 +110,14 @@ Kullanıcı arayüzü ve yetki denetimli MVC controller yapısı:
 - **Akademik dokümantasyon:** Eksiklikler ($O(|K|^2 + |K|\cdot |V|)$ bellek karmaşıklığı, `S01–S06` sonuçları ve Release performans ölçümleri) giderildikten sonra tamamlandı (`Docs/DijkstraAndDistanceMatrix.md`).
 - **Task 06 geliştirmesine geçiş:** Onaylandı.
 
-### 3.3. Gelecek Görevlere Bırakılan Kapsam Sınırları (Task 05 Dışı)
+### 3.3. Task 06 Kabul ve Takip Durumu
+- **Implementasyon:** Tamamlandı (`RouteOptimizationModels.cs`, `IRouteOptimizationService.cs`, `RouteOptimizationService.cs`, `DependencyInjection.cs`).
+- **Teknik doğrulama:** Tamamlandı (`O01–O25` 25/25 PASS; `O15` gerçek maks fark `0,0000E+000 <= 1e-4`; Task 05 regresyonu `30/30 PASS`; `S01–S06` 18/18 geçerli rota; Debug & Release build 0 hata).
+- **Teknik kabul:** Onaylandı.
+- **Akademik dokümantasyon:** Tamamlandı (`Docs/RoutingOptimizationAlgorithms.md`).
+- **Kullanıcı manuel kabulü:** Task 07 sonundaki bütünleşik uygulama kabulüne ertelendi *(gerçekleştirilmemiştir)*.
+
+### 3.4. Gelecek Görevlere Bırakılan Kapsam Sınırları (Task 06 Dışı)
 - [x] **Dijkstra En Kısa Yol Algoritması, Mesafe Matrisi & DP Sürekli Rota Değerlendiricisi (Task 05):** Teknik kabul onaylandı (kullanıcı manuel kabulü Task 07 sonuna ertelendi).
-- [ ] **Baseline ve Sezgisel Rota Optimizasyon Algoritmaları:** Baseline referans rota, Nearest Neighbor (NN) ve 2-opt yerel arama (Task 06).
-- [ ] **Rota Görselleştirme, Deney ve Kıyaslama Motoru + Bütünleşik Kabul:** WebUI rota ekranları, kalıcılık, toplu simülasyon koşuları ve ertelenmiş kullanıcı manuel kabulü (Task 07).
+- [x] **Baseline ve Sezgisel Rota Optimizasyon Algoritmaları (Task 06):** Baseline, Nearest Neighbor (Alternatif B) ve Best Improvement 2-opt teknik kabulü onaylandı (kullanıcı manuel kabulü Task 07 sonuna ertelendi).
+- [ ] **Rota Görselleştirme, Kalıcılık, Deney ve Kıyaslama Motoru + Bütünleşik Kabul (Task 07):** WebUI rota optimizasyon & karşılaştırma ekranları, `OptimizationRun`/`OptimizationResult` kalıcılığı ve ertelenmiş kullanıcı manuel kabulü.
