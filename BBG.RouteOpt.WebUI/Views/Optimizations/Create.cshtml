@@ -1,0 +1,234 @@
+@model BBG.RouteOpt.WebUI.Models.Optimizations.OptimizationCreateViewModel
+@using System.Globalization
+@{
+    ViewData["Title"] = "Rota Optimizasyonu Çalıştır";
+    var tr = CultureInfo.GetCultureInfo("tr-TR");
+}
+
+<section class="section">
+    <div class="section-header d-flex flex-wrap justify-content-between align-items-center gap-2">
+        <div>
+            <h1>Yeni Rota Optimizasyonu Çalıştır</h1>
+            <div class="section-header-breadcrumb">
+                <div class="breadcrumb-item"><a asp-controller="Home" asp-action="Index">Dashboard</a></div>
+                @if (Model.CanViewHistory)
+                {
+                    <div class="breadcrumb-item"><a asp-action="Index">Optimizasyon Sonuçları</a></div>
+                }
+                <div class="breadcrumb-item active">Yeni Çalışma</div>
+            </div>
+        </div>
+        @if (Model.CanViewHistory)
+        {
+            <a asp-action="Index" class="btn btn-outline-secondary">
+                <i class="fas fa-history me-1"></i> Geçmiş Sonuçlar
+            </a>
+        }
+    </div>
+
+    <div class="section-body">
+        @if (TempData["SuccessMessage"] != null)
+        {
+            <div class="alert alert-success alert-dismissible show fade">
+                <div class="alert-body">
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Kapat"></button>
+                    <i class="fas fa-check-circle me-2"></i>@TempData["SuccessMessage"]
+                </div>
+            </div>
+        }
+        @if (TempData["ErrorMessage"] != null)
+        {
+            <div class="alert alert-danger alert-dismissible show fade">
+                <div class="alert-body">
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Kapat"></button>
+                    <i class="fas fa-exclamation-triangle me-2"></i>@TempData["ErrorMessage"]
+                </div>
+            </div>
+        }
+
+        <div class="row">
+            <div class="col-12 col-lg-7">
+                <div class="card shadow-sm">
+                    <div class="card-header">
+                        <h4><i class="fas fa-sliders-h text-primary me-2"></i>Sipariş ve Depo Seçimi</h4>
+                    </div>
+                    <div class="card-body">
+                        <form asp-action="Execute" method="post" id="executeOptimizationForm">
+                            @Html.AntiForgeryToken()
+                            <input type="hidden" name="IdempotencyKey" value="@Model.IdempotencyKey" />
+
+                            <div class="mb-3">
+                                <label for="warehouseSelect" class="form-label font-weight-600">Depo</label>
+                                <select id="warehouseSelect" name="WarehouseId" class="form-control select2" data-width="100%" required>
+                                    <option value="">-- Depo Seçiniz --</option>
+                                    @foreach (var wh in Model.AvailableWarehouses)
+                                    {
+                                        <option value="@wh.Value" selected="@wh.Selected">@wh.Text</option>
+                                    }
+                                </select>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="orderSelect" class="form-label font-weight-600">Hazır (Ready) Sipariş</label>
+                                <select id="orderSelect" name="OrderId" class="form-control select2" data-width="100%" required>
+                                    <option value="">-- Sipariş Seçiniz --</option>
+                                    @foreach (var ord in Model.ReadyOrders)
+                                    {
+                                        var isSel = Model.SelectedOrderId.HasValue && ord.OrderId == Model.SelectedOrderId.Value;
+                                        <option value="@ord.OrderId" selected="@isSel">@ord.DisplayText</option>
+                                    }
+                                </select>
+                                <small class="form-text text-muted">
+                                    Yalnızca <strong>Hazır (Ready)</strong> durumundaki ve en az 1 kalem içeren siparişler optimize edilebilir. Optimizasyon sipariş durumunu değiştirmez.
+                                </small>
+                            </div>
+
+                            <!-- Sipariş Özet Kutusu -->
+                            <div id="orderSummaryCard" class="border rounded p-3 bg-light mb-4" style="display:none;">
+                                <div class="d-flex justify-content-between align-items-center mb-2">
+                                    <span class="font-weight-bold text-primary" id="summaryOrderNo">-</span>
+                                    <span class="badge badge-success">Hazır (Ready)</span>
+                                </div>
+                                <div class="row text-center g-2">
+                                    <div class="col-4">
+                                        <div class="text-muted text-small">Ürün Kalemi</div>
+                                        <div class="h5 mb-0" id="summaryLineCount">0</div>
+                                    </div>
+                                    <div class="col-4">
+                                        <div class="text-muted text-small">Tekil Durak</div>
+                                        <div class="h5 mb-0" id="summaryStopCount">0</div>
+                                    </div>
+                                    <div class="col-4">
+                                        <div class="text-muted text-small">Toplam Miktar</div>
+                                        <div class="h5 mb-0" id="summaryTotalQty">0</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <button type="submit" id="btnRunOptimization" class="btn btn-primary btn-lg w-100">
+                                <span id="btnRunIcon"><i class="fas fa-route me-2"></i></span>
+                                <span id="btnRunText">Üç Algoritmayı Çalıştır</span>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12 col-lg-5">
+                <div class="card shadow-sm">
+                    <div class="card-header">
+                        <h4><i class="fas fa-microchip text-primary me-2"></i>Çalıştırılacak Algoritmalar ve Parametreler</h4>
+                    </div>
+                    <div class="card-body">
+                        <ul class="list-group list-group-flush text-small mb-3">
+                            <li class="list-group-item px-0 d-flex justify-content-between">
+                                <span>1. Baseline (Referans Sıra)</span>
+                                <span class="badge badge-secondary">InitialOrder + DP</span>
+                            </li>
+                            <li class="list-group-item px-0 d-flex justify-content-between">
+                                <span>2. Nearest Neighbor</span>
+                                <span class="badge badge-info">Alternatif B + DP</span>
+                            </li>
+                            <li class="list-group-item px-0 d-flex justify-content-between">
+                                <span>3. Nearest Neighbor + 2-opt</span>
+                                <span class="badge badge-success">Best Improvement + DP</span>
+                            </li>
+                            <li class="list-group-item px-0 d-flex justify-content-between">
+                                <span>En Kısa Yol Altyapısı</span>
+                                <strong>Dijkstra + Mesafe Matrisi</strong>
+                            </li>
+                            <li class="list-group-item px-0 d-flex justify-content-between">
+                                <span>2-opt İyileştirme Toleransı</span>
+                                <code>1e-6 m</code>
+                            </li>
+                            <li class="list-group-item px-0 d-flex justify-content-between">
+                                <span>2-opt Maksimum İterasyon</span>
+                                <code>@Model.DefaultMaxIterations.ToString("N0", tr)</code>
+                            </li>
+                        </ul>
+                        <div class="alert alert-light border text-small mb-0">
+                            <i class="fas fa-info-circle text-primary me-1"></i>
+                            Üç algoritma aynı graf ve tek mesafe matrisi üzerinde birlikte çalıştırılır; sonuçlar dondurulmuş snapshot ile atomik olarak kaydedilir.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <script>
+        $(document).ready(function () {
+            let currentOrders = @Json.Serialize(Model.ReadyOrders);
+            let ajaxRequestCounter = 0;
+            let isSubmitting = false;
+
+            function renderOrderSummary() {
+                const selectedOrderId = $('#orderSelect').val();
+                const found = currentOrders.find(o => o.orderId === selectedOrderId);
+                if (!found) {
+                    $('#orderSummaryCard').hide();
+                    return;
+                }
+                $('#summaryOrderNo').text(`${found.orderNumber} (${found.warehouseCode})`);
+                $('#summaryLineCount').text(found.lineCount);
+                $('#summaryStopCount').text(found.distinctLocationCount);
+                $('#summaryTotalQty').text(found.totalQuantity);
+                $('#orderSummaryCard').show();
+            }
+
+            $('#orderSelect').on('change', renderOrderSummary);
+
+            $('#warehouseSelect').on('change', function () {
+                const whId = $(this).val();
+                const requestId = ++ajaxRequestCounter;
+                const $orderSelect = $('#orderSelect');
+
+                $orderSelect.empty().append('<option value="">-- Yükleniyor... --</option>').trigger('change');
+                $('#orderSummaryCard').hide();
+
+                if (!whId) {
+                    currentOrders = [];
+                    $orderSelect.empty().append('<option value="">-- Sipariş Seçiniz --</option>').trigger('change');
+                    return;
+                }
+
+                $.getJSON('@Url.Action("ReadyOrdersByWarehouse", "Optimizations")', { warehouseId: whId })
+                    .done(function (data) {
+                        // Eski AJAX yanıtlarının güncel seçimi bozmasını engelle
+                        if (requestId !== ajaxRequestCounter) return;
+                        currentOrders = Array.isArray(data) ? data : [];
+                        $orderSelect.empty().append('<option value="">-- Sipariş Seçiniz --</option>');
+                        currentOrders.forEach(o => {
+                            $orderSelect.append(new Option(o.displayText, o.orderId, false, false));
+                        });
+                        $orderSelect.trigger('change');
+                    })
+                    .fail(function () {
+                        if (requestId !== ajaxRequestCounter) return;
+                        currentOrders = [];
+                        $orderSelect.empty().append('<option value="">-- Siparişler yüklenemedi --</option>').trigger('change');
+                    });
+            });
+
+            // Double-submit önleme ve spinner gösterimi
+            $('#executeOptimizationForm').on('submit', function (e) {
+                if (isSubmitting) {
+                    e.preventDefault();
+                    return false;
+                }
+                if (!$('#warehouseSelect').val() || !$('#orderSelect').val()) {
+                    return true;
+                }
+                isSubmitting = true;
+                $('#btnRunOptimization').prop('disabled', true);
+                $('#btnRunIcon').html('<span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>');
+                $('#btnRunText').text('Algoritmalar Çalıştırılıyor...');
+                return true;
+            });
+
+            renderOrderSummary();
+        });
+    </script>
+}

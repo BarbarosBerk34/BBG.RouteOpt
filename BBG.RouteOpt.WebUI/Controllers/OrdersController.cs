@@ -89,7 +89,8 @@ public class OrdersController : Controller
             AvailablePriorities = priorities,
             CanCreate = _permissionEvaluator.HasPermission(User, AppPermissions.Orders.Create),
             CanEdit = _permissionEvaluator.HasPermission(User, AppPermissions.Orders.Edit),
-            CanCancel = _permissionEvaluator.HasPermission(User, AppPermissions.Orders.Cancel)
+            CanCancel = _permissionEvaluator.HasPermission(User, AppPermissions.Orders.Cancel),
+            CanExecuteOptimization = _permissionEvaluator.HasPermission(User, AppPermissions.Optimizations.Execute)
         };
 
         return View(viewModel);
@@ -110,7 +111,8 @@ public class OrdersController : Controller
         {
             Order = order,
             CanEdit = _permissionEvaluator.HasPermission(User, AppPermissions.Orders.Edit) && order.CanEdit,
-            CanCancel = _permissionEvaluator.HasPermission(User, AppPermissions.Orders.Cancel) && order.CanCancel
+            CanCancel = _permissionEvaluator.HasPermission(User, AppPermissions.Orders.Cancel) && order.CanCancel,
+            CanExecuteOptimization = _permissionEvaluator.HasPermission(User, AppPermissions.Optimizations.Execute) && order.IsReadyForRouting
         };
 
         return View(viewModel);

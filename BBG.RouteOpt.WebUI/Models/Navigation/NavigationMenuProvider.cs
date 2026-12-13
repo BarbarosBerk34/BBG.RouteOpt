@@ -130,17 +130,15 @@ public static class NavigationMenuProvider
                             new MenuItemViewModel
                             {
                                 Title = "Optimizasyon Çalışmaları",
-                                Controller = "Home",
-                                Action = "ComingSoon",
-                                RouteValues = new { page = "Optimizasyon Çalışmaları", module = "Rota Optimizasyonu" },
-                                RequiredPermission = Permissions.Optimizations.View
+                                Controller = "Optimizations",
+                                Action = "Create",
+                                RequiredPermission = Permissions.Optimizations.Execute
                             },
                             new MenuItemViewModel
                             {
                                 Title = "Optimizasyon Sonuçları",
-                                Controller = "Home",
-                                Action = "ComingSoon",
-                                RouteValues = new { page = "Optimizasyon Sonuçları", module = "Rota Optimizasyonu" },
+                                Controller = "Optimizations",
+                                Action = "Index",
                                 RequiredPermission = Permissions.Optimizations.View
                             }
                         }

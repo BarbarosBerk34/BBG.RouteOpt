@@ -31,6 +31,7 @@ public class OrderListViewModel
     public bool CanCreate { get; set; }
     public bool CanEdit { get; set; }
     public bool CanCancel { get; set; }
+    public bool CanExecuteOptimization { get; set; }
 }
 
 public class OrderDetailsViewModel
@@ -38,6 +39,7 @@ public class OrderDetailsViewModel
     public OrderDetailDto Order { get; set; } = null!;
     public bool CanEdit { get; set; }
     public bool CanCancel { get; set; }
+    public bool CanExecuteOptimization { get; set; }
 }
 
 public class OrderLineItemInputModel

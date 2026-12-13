@@ -1,5 +1,6 @@
 using BBG.RouteOpt.Application.Common;
 using BBG.RouteOpt.Application.Graph;
+using BBG.RouteOpt.Application.Optimizations;
 using BBG.RouteOpt.Application.Orders;
 using BBG.RouteOpt.Application.PickingLocations;
 using BBG.RouteOpt.Application.Products;
@@ -53,6 +54,7 @@ public static class DependencyInjection
         services.AddScoped<IProductService, ProductService>();
         services.AddScoped<IOrderService, OrderService>();
         services.AddScoped<IWarehouseGraphService, WarehouseGraphService>();
+        services.AddScoped<IOptimizationPersistenceService, OptimizationPersistenceService>();
         services.AddScoped<IDemoDataSeeder, DemoDataSeeder>();
 
         return services;

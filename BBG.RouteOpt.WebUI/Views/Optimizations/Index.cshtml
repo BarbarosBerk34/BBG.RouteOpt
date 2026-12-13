@@ -1,0 +1,200 @@
+@model BBG.RouteOpt.WebUI.Models.Optimizations.OptimizationIndexViewModel
+@using System.Globalization
+@using BBG.RouteOpt.Domain.Enums
+@{
+    ViewData["Title"] = "Optimizasyon Sonuçları";
+    var tr = CultureInfo.GetCultureInfo("tr-TR");
+}
+
+<section class="section">
+    <div class="section-header d-flex flex-wrap justify-content-between align-items-center gap-2">
+        <div>
+            <h1>Optimizasyon Sonuçları ve Geçmişi</h1>
+            <div class="section-header-breadcrumb">
+                <div class="breadcrumb-item"><a asp-controller="Home" asp-action="Index">Dashboard</a></div>
+                <div class="breadcrumb-item active">Optimizasyon Sonuçları</div>
+            </div>
+        </div>
+        @if (Model.CanExecute)
+        {
+            <a asp-action="Create" asp-route-warehouseId="@Model.SelectedWarehouseId" class="btn btn-primary">
+                <i class="fas fa-play-circle me-1"></i> Yeni Optimizasyon Çalıştır
+            </a>
+        }
+    </div>
+
+    <div class="section-body">
+        @if (TempData["SuccessMessage"] != null)
+        {
+            <div class="alert alert-success alert-dismissible show fade">
+                <div class="alert-body">
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Kapat"></button>
+                    <i class="fas fa-check-circle me-2"></i>@TempData["SuccessMessage"]
+                </div>
+            </div>
+        }
+        @if (TempData["ErrorMessage"] != null)
+        {
+            <div class="alert alert-danger alert-dismissible show fade">
+                <div class="alert-body">
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Kapat"></button>
+                    <i class="fas fa-exclamation-triangle me-2"></i>@TempData["ErrorMessage"]
+                </div>
+            </div>
+        }
+
+        <!-- Filtre Kartı -->
+        <div class="card shadow-sm mb-4">
+            <div class="card-body">
+                <form method="get" asp-action="Index" class="row g-2 align-items-end">
+                    <div class="col-12 col-md-6 col-lg-3">
+                        <label for="warehouseFilter" class="form-label text-small mb-1">Depo</label>
+                        <select id="warehouseFilter" name="warehouseId" class="form-control select2" data-width="100%">
+                            <option value="">-- Tüm Depolar --</option>
+                            @foreach (var wh in Model.AvailableWarehouses)
+                            {
+                                <option value="@wh.Value" selected="@wh.Selected">@wh.Text</option>
+                            }
+                        </select>
+                    </div>
+                    <div class="col-12 col-md-6 col-lg-2">
+                        <label for="orderNumberFilter" class="form-label text-small mb-1">Sipariş No</label>
+                        <input type="text" id="orderNumberFilter" name="orderNumber" value="@Model.OrderNumber" class="form-control" placeholder="SIP-2026-..." />
+                    </div>
+                    <div class="col-6 col-md-4 col-lg-2">
+                        <label for="startDateFilter" class="form-label text-small mb-1">Başlangıç Tarihi</label>
+                        <input type="date" id="startDateFilter" name="startDate" value="@Model.StartDate?.ToString("yyyy-MM-dd")" class="form-control" />
+                    </div>
+                    <div class="col-6 col-md-4 col-lg-2">
+                        <label for="endDateFilter" class="form-label text-small mb-1">Bitiş Tarihi</label>
+                        <input type="date" id="endDateFilter" name="endDate" value="@Model.EndDate?.ToString("yyyy-MM-dd")" class="form-control" />
+                    </div>
+                    <div class="col-12 col-md-4 col-lg-2">
+                        <label for="statusFilter" class="form-label text-small mb-1">Durum</label>
+                        <select id="statusFilter" name="status" class="form-control">
+                            <option value="">-- Tümü --</option>
+                            @foreach (var st in Model.AvailableStatuses)
+                            {
+                                <option value="@st.Value" selected="@st.Selected">@st.Text</option>
+                            }
+                        </select>
+                    </div>
+                    <div class="col-12 col-lg-1 d-flex gap-1">
+                        <button type="submit" class="btn btn-primary w-100" title="Filtrele"><i class="fas fa-search"></i></button>
+                        @if (Model.SelectedWarehouseId.HasValue || !string.IsNullOrEmpty(Model.OrderNumber) || Model.StartDate.HasValue || Model.EndDate.HasValue || Model.SelectedStatus.HasValue)
+                        {
+                            <a asp-action="Index" class="btn btn-outline-secondary" title="Temizle"><i class="fas fa-times"></i></a>
+                        }
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Geçmiş Çalışmalar Tablosu -->
+        <div class="card shadow-sm">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h4><i class="fas fa-history text-primary me-2"></i>Kayıtlı Optimizasyon Çalışmaları (@Model.Runs.Count)</h4>
+            </div>
+            <div class="card-body p-0">
+                @if (Model.Runs.Count == 0)
+                {
+                    <div class="p-5 text-center text-muted">
+                        <i class="fas fa-route fa-3x mb-3 opacity-50"></i>
+                        <h6>Henüz kayıtlı optimizasyon çalışması bulunmuyor.</h6>
+                        @if (Model.CanExecute)
+                        {
+                            <a asp-action="Create" class="btn btn-primary mt-2">
+                                <i class="fas fa-play-circle me-1"></i> İlk Optimizasyonu Çalıştır
+                            </a>
+                        }
+                    </div>
+                }
+                else
+                {
+                    <div class="table-responsive">
+                        <table class="table table-striped table-hover mb-0 align-middle">
+                            <thead class="thead-light">
+                                <tr>
+                                    <th class="text-center">Run #</th>
+                                    <th>Sipariş No</th>
+                                    <th>Depo</th>
+                                    <th>Çalıştırma Tarihi</th>
+                                    <th>En İyi Algoritma</th>
+                                    <th class="text-end">En Kısa Mesafe</th>
+                                    <th class="text-end">İyileştirme</th>
+                                    <th>Çalıştıran</th>
+                                    <th class="text-center">İşlem</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var run in Model.Runs)
+                                {
+                                    var algoLabel = run.BestAlgorithm switch
+                                    {
+                                        RoutingAlgorithmType.InitialOrder => "Baseline",
+                                        RoutingAlgorithmType.NearestNeighbor => "Nearest Neighbor",
+                                        RoutingAlgorithmType.NearestNeighbor2Opt => "NN + 2-opt",
+                                        _ => "-"
+                                    };
+                                    <tr>
+                                        <td class="text-center"><span class="badge badge-light border">#@run.RunNumber</span></td>
+                                        <td>
+                                            <code class="font-weight-bold text-primary">@run.OrderNumber</code>
+                                            <div class="text-muted text-small">@run.UniqueStopCount durak</div>
+                                        </td>
+                                        <td>
+                                            <strong>@run.WarehouseCode</strong>
+                                            <div class="text-muted text-small">@run.WarehouseName</div>
+                                        </td>
+                                        <td>@run.ExecutedAt.ToLocalTime().ToString("dd.MM.yyyy HH:mm:ss", tr)</td>
+                                        <td>
+                                            @if (run.BestAlgorithm == RoutingAlgorithmType.NearestNeighbor2Opt)
+                                            {
+                                                <span class="badge badge-success">@algoLabel</span>
+                                            }
+                                            else if (run.BestAlgorithm == RoutingAlgorithmType.NearestNeighbor)
+                                            {
+                                                <span class="badge badge-info">@algoLabel</span>
+                                            }
+                                            else
+                                            {
+                                                <span class="badge badge-secondary">@algoLabel</span>
+                                            }
+                                        </td>
+                                        <td class="text-end font-weight-bold">
+                                            @(run.BestDistance.HasValue ? $"{run.BestDistance.Value.ToString("N4", tr)} m" : "-")
+                                        </td>
+                                        <td class="text-end">
+                                            @if (!run.BestImprovementPercentage.HasValue)
+                                            {
+                                                <span class="text-muted">N/A</span>
+                                            }
+                                            else if (run.BestImprovementPercentage.Value > 0)
+                                            {
+                                                <span class="badge badge-success">+%@run.BestImprovementPercentage.Value.ToString("N2", tr)</span>
+                                            }
+                                            else if (run.BestImprovementPercentage.Value < 0)
+                                            {
+                                                <span class="badge badge-danger">%@run.BestImprovementPercentage.Value.ToString("N2", tr)</span>
+                                            }
+                                            else
+                                            {
+                                                <span class="badge badge-light border">%0,00</span>
+                                            }
+                                        </td>
+                                        <td>@run.ExecutedByUserName</td>
+                                        <td class="text-center">
+                                            <a asp-action="Details" asp-route-id="@run.Id" class="btn btn-sm btn-outline-primary">
+                                                <i class="fas fa-eye me-1"></i> Detay
+                                            </a>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</section>

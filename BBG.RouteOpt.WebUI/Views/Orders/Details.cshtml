@@ -278,7 +278,13 @@
                         <a asp-action="Index" class="btn btn-outline-secondary">
                             <i class="fas fa-arrow-left me-1"></i> Listeye Dön
                         </a>
-                        <div>
+                        <div class="d-flex flex-wrap gap-1">
+                            @if (Model.CanExecuteOptimization)
+                            {
+                                <a asp-controller="Optimizations" asp-action="Create" asp-route-warehouseId="@order.WarehouseId" asp-route-orderId="@order.Id" class="btn btn-success">
+                                    <i class="fas fa-route me-1"></i> Rota Optimize Et
+                                </a>
+                            }
                             @if (Model.CanEdit)
                             {
                                 <a asp-action="Edit" asp-route-id="@order.Id" class="btn btn-outline-primary">

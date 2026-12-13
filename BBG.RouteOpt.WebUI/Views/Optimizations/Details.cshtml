@@ -1,0 +1,722 @@
+@model BBG.RouteOpt.WebUI.Models.Optimizations.OptimizationDetailsViewModel
+@using System.Globalization
+@using BBG.RouteOpt.Application.Routing
+@using BBG.RouteOpt.Domain.Enums
+@{
+    var d = Model.Detail;
+    var snap = d.InputSnapshot;
+    var prm = d.Parameters;
+    var best = d.BestResult;
+    var baseline = d.BaselineResult;
+    var tr = CultureInfo.GetCultureInfo("tr-TR");
+    ViewData["Title"] = $"Optimizasyon Detayı — {snap.OrderNumber} (Run #{d.RunNumber})";
+
+    var defaultAlgoType = (int)(best?.AlgorithmType ?? RoutingAlgorithmType.InitialOrder);
+
+    string FormatTermination(TwoOptTerminationReason r) => r switch
+    {
+        TwoOptTerminationReason.NoImprovementFound => "Yerel optimum (iyileştirme yok)",
+        TwoOptTerminationReason.MaxIterationsReached => "Maks. iterasyon sınırı",
+        TwoOptTerminationReason.InsufficientStops => "Yetersiz durak (k < 2)",
+        TwoOptTerminationReason.InfeasibleInitialRoute => "Geçersiz başlangıç",
+        _ => "-"
+    };
+}
+
+@section Styles {
+    <style>
+        .opt-kpi-card { border-left: 4px solid #6777ef; }
+        .opt-kpi-card.kpi-success { border-left-color: #47c363; }
+        .opt-kpi-card.kpi-info { border-left-color: #3abaf4; }
+        .opt-kpi-card.kpi-warning { border-left-color: #ffa426; }
+
+        .route-canvas-container {
+            position: relative;
+            overflow: auto;
+            max-height: 70vh;
+            background: #ffffff;
+            border: 1px solid #e4e6fc;
+            border-radius: 6px;
+            padding: 18px;
+        }
+        .route-grid-wrapper {
+            position: relative;
+            display: inline-block;
+            margin: 0 auto;
+        }
+        .route-table {
+            border-collapse: separate;
+            border-spacing: 2px;
+        }
+        .r-cell {
+            width: 46px;
+            height: 46px;
+            min-width: 46px;
+            min-height: 46px;
+            text-align: center;
+            vertical-align: middle;
+            font-size: 9px;
+            font-weight: 600;
+            border-radius: 3px;
+            position: relative;
+            user-select: none;
+        }
+        .r-cell.c-walkway { background: #fdfdff; border: 1px solid #dcdfe8; color: #8c93a0; }
+        .r-cell.c-rack { background: #e8ecfd; border: 1px solid #b8c4f9; color: #394eea; }
+        .r-cell.c-obstacle { background: #ffe9e8; border: 1px solid #f9b4b0; color: #fc544b; }
+        .r-cell.c-depot { background: #d4edda; border: 2px solid #28a745; color: #155724; font-weight: 700; }
+        .r-cell.c-packing { background: #fff3cd; border: 1px solid #ffeeba; color: #856404; }
+        .r-cell.c-stop-rack { background: #fff4e0; border: 2px solid #fd7e14; color: #b85000; }
+
+        .route-svg-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 6;
+        }
+        .svg-walk-step {
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            pointer-events: stroke;
+            cursor: pointer;
+            transition: opacity 0.15s, stroke-width 0.15s;
+        }
+        .svg-walk-step:hover {
+            stroke-width: 5 !important;
+            opacity: 1 !important;
+        }
+        .svg-approach-conn {
+            stroke: #fd7e14;
+            stroke-width: 2;
+            stroke-dasharray: 4, 3;
+            opacity: 0.9;
+        }
+        .legend-pill {
+            display: inline-flex;
+            align-items: center;
+            font-size: 12px;
+            font-weight: 600;
+            margin-right: 14px;
+            margin-bottom: 4px;
+        }
+        .legend-swatch {
+            width: 14px;
+            height: 14px;
+            border-radius: 3px;
+            margin-right: 6px;
+            display: inline-block;
+        }
+    </style>
+}
+
+<section class="section">
+    <div class="section-header d-flex flex-wrap justify-content-between align-items-center gap-2">
+        <div>
+            <h1>Optimizasyon Sonucu: <code class="text-primary">@snap.OrderNumber</code> <span class="badge badge-light border">Run #@d.RunNumber</span></h1>
+            <div class="section-header-breadcrumb">
+                <div class="breadcrumb-item"><a asp-controller="Home" asp-action="Index">Dashboard</a></div>
+                <div class="breadcrumb-item"><a asp-action="Index">Optimizasyon Sonuçları</a></div>
+                <div class="breadcrumb-item active">@snap.OrderNumber (#@d.RunNumber)</div>
+            </div>
+        </div>
+        <div class="d-flex flex-wrap gap-2">
+            @if (Model.CanExecute && d.OrderId.HasValue && d.CurrentOrderStatus == OrderStatus.Ready)
+            {
+                <form asp-action="Execute" method="post" class="d-inline" id="reRunForm">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" name="WarehouseId" value="@d.WarehouseId" />
+                    <input type="hidden" name="OrderId" value="@d.OrderId.Value" />
+                    <input type="hidden" name="IdempotencyKey" value="@Model.ReRunIdempotencyKey" />
+                    <button type="submit" id="btnReRun" class="btn btn-primary">
+                        <i class="fas fa-redo me-1"></i> Yeniden Çalıştır
+                    </button>
+                </form>
+            }
+            @if (Model.CanViewOrders && d.OrderId.HasValue)
+            {
+                <a asp-controller="Orders" asp-action="Details" asp-route-id="@d.OrderId.Value" class="btn btn-outline-info">
+                    <i class="fas fa-shopping-cart me-1"></i> Sipariş Detayı
+                </a>
+            }
+            <a asp-action="Index" class="btn btn-outline-secondary">
+                <i class="fas fa-history me-1"></i> Geçmiş
+            </a>
+        </div>
+    </div>
+
+    <div class="section-body">
+        @if (TempData["SuccessMessage"] != null)
+        {
+            <div class="alert alert-success alert-dismissible show fade">
+                <div class="alert-body">
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Kapat"></button>
+                    <i class="fas fa-check-circle me-2"></i>@TempData["SuccessMessage"]
+                </div>
+            </div>
+        }
+
+        @if (d.IsOrderModifiedSinceRun)
+        {
+            <div class="alert alert-warning shadow-sm mb-3">
+                <i class="fas fa-exclamation-triangle me-2"></i>
+                <strong>Sipariş Değişikliği Uyarısı:</strong> Bu optimizasyon çalışmasından sonra sipariş güncellenmiştir (Güncel durum: <strong>@(d.CurrentOrderStatus?.ToString() ?? "Bilinmiyor")</strong>). Aşağıdaki sonuçlar ve rota, çalıştırma anında dondurulmuş <strong>snapshot</strong> verisinden görüntülenmektedir.
+            </div>
+        }
+
+        @if (d.IsWarehouseLayoutModifiedSinceRun)
+        {
+            <div class="alert alert-info shadow-sm mb-3">
+                <i class="fas fa-layer-group me-2"></i>
+                <strong>Yerleşim Snapshot Bilgisi:</strong> Depo yerleşimi bu optimizasyondan sonra değiştirilmiştir. Harita, geçmiş rotanın doğruluğunu korumak için çalıştırma anındaki dondurulmuş yerleşim üzerinden çizilmektedir.
+            </div>
+        }
+
+        <!-- 1. Özet KPI Kartları -->
+        <div class="row mb-2">
+            <div class="col-lg-3 col-md-6 col-12">
+                <div class="card card-statistic-1 opt-kpi-card kpi-success shadow-sm">
+                    <div class="card-icon bg-success"><i class="fas fa-trophy"></i></div>
+                    <div class="card-wrap">
+                        <div class="card-header"><h4>En İyi Algoritma</h4></div>
+                        <div class="card-body" style="font-size:16px;">@(best?.AlgorithmDisplayName ?? "-")</div>
+                        <div class="text-muted text-small px-3 pb-2">@snap.WarehouseCode • @d.ExecutedAt.ToLocalTime().ToString("dd.MM.yyyy HH:mm", tr)</div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6 col-12">
+                <div class="card card-statistic-1 opt-kpi-card kpi-info shadow-sm">
+                    <div class="card-icon bg-info"><i class="fas fa-ruler-horizontal"></i></div>
+                    <div class="card-wrap">
+                        <div class="card-header"><h4>En Kısa Mesafe</h4></div>
+                        <div class="card-body">@(best != null ? $"{best.TotalDistance.ToString("N4", tr)} m" : "-")</div>
+                        <div class="text-muted text-small px-3 pb-2">Baseline: @(baseline != null ? $"{baseline.TotalDistance.ToString("N4", tr)} m" : "-")</div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6 col-12">
+                <div class="card card-statistic-1 opt-kpi-card kpi-warning shadow-sm">
+                    <div class="card-icon bg-warning"><i class="fas fa-percentage"></i></div>
+                    <div class="card-wrap">
+                        <div class="card-header"><h4>Baseline'a Göre Tasarruf</h4></div>
+                        <div class="card-body">
+                            @if (best?.ImprovementOverInitialPercentage.HasValue == true)
+                            {
+                                <span>%@best.ImprovementOverInitialPercentage.Value.ToString("N2", tr)</span>
+                            }
+                            else
+                            {
+                                <span>N/A</span>
+                            }
+                        </div>
+                        <div class="text-muted text-small px-3 pb-2">
+                            @(d.DistanceSavedMeters.HasValue ? $"{d.DistanceSavedMeters.Value.ToString("N4", tr)} m tasarruf" : "-")
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6 col-12">
+                <div class="card card-statistic-1 opt-kpi-card shadow-sm">
+                    <div class="card-icon bg-primary"><i class="fas fa-map-pin"></i></div>
+                    <div class="card-wrap">
+                        <div class="card-header"><h4>Tekil Toplama Noktası</h4></div>
+                        <div class="card-body">@prm.UniqueStopCount <small class="text-muted font-normal">Durak</small></div>
+                        <div class="text-muted text-small px-3 pb-2">@snap.OrderItems.Count ürün kalemi • @snap.OrderItems.Sum(i => i.Quantity) adet</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 2. Algoritma Karşılaştırma Tablosu -->
+        <div class="card shadow-sm mb-4">
+            <div class="card-header d-flex flex-wrap justify-content-between align-items-center gap-2">
+                <h4><i class="fas fa-balance-scale text-primary me-2"></i>Üç Algoritmalı Karşılaştırma Tablosu</h4>
+                <span class="text-small text-muted">
+                    Ortak Hazırlık — Graf: <strong>@prm.GraphBuildTimeMs.ToString("N4", tr) ms</strong> |
+                    Mesafe Matrisi (@prm.MatrixSize×@prm.MatrixSize, @prm.DijkstraExecutionCount Dijkstra): <strong>@prm.MatrixBuildTimeMs.ToString("N4", tr) ms</strong>
+                </span>
+            </div>
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-striped table-hover mb-0 align-middle text-small">
+                        <thead class="thead-light">
+                            <tr>
+                                <th>Algoritma</th>
+                                <th class="text-end">Toplam Mesafe</th>
+                                <th class="text-end">Baseline'a Göre</th>
+                                <th class="text-end">NN'ye Göre Ek</th>
+                                <th class="text-end">Algoritma Süresi</th>
+                                <th>2-opt Sayaçları &amp; Sonlanma</th>
+                                <th class="text-center">Durum</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var res in d.Results)
+                            {
+                                <tr class="@(res.IsBestResult ? "table-success" : "")">
+                                    <td class="font-weight-bold">
+                                        @res.AlgorithmDisplayName
+                                        @if (res.IsBestResult)
+                                        {
+                                            <span class="badge badge-success ms-1"><i class="fas fa-star me-1"></i>En İyi</span>
+                                        }
+                                    </td>
+                                    <td class="text-end font-weight-bold">@res.TotalDistance.ToString("N4", tr) m</td>
+                                    <td class="text-end">
+                                        @if (!res.ImprovementOverInitialPercentage.HasValue)
+                                        {
+                                            <span class="text-muted">N/A</span>
+                                        }
+                                        else if (res.ImprovementOverInitialPercentage.Value > 0)
+                                        {
+                                            <span class="badge badge-success">+%@res.ImprovementOverInitialPercentage.Value.ToString("N2", tr)</span>
+                                        }
+                                        else if (res.ImprovementOverInitialPercentage.Value < 0)
+                                        {
+                                            <span class="badge badge-danger">%@res.ImprovementOverInitialPercentage.Value.ToString("N2", tr)</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge badge-light border">%0,00</span>
+                                        }
+                                    </td>
+                                    <td class="text-end">
+                                        @if (res.AlgorithmType != RoutingAlgorithmType.NearestNeighbor2Opt)
+                                        {
+                                            <span class="text-muted">—</span>
+                                        }
+                                        else if (!res.AdditionalImprovementOverNearestNeighborPercentage.HasValue)
+                                        {
+                                            <span class="text-muted">N/A</span>
+                                        }
+                                        else if (res.AdditionalImprovementOverNearestNeighborPercentage.Value > 0)
+                                        {
+                                            <span class="badge badge-info">+%@res.AdditionalImprovementOverNearestNeighborPercentage.Value.ToString("N2", tr)</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge badge-light border">%@res.AdditionalImprovementOverNearestNeighborPercentage.Value.ToString("N2", tr)</span>
+                                        }
+                                    </td>
+                                    <td class="text-end">
+                                        <strong>@res.ExecutionTimeMs.ToString("N4", tr) ms</strong>
+                                        @if (res.AlgorithmType == RoutingAlgorithmType.NearestNeighbor2Opt && res.CombinedWithNearestNeighborTimeMs.HasValue)
+                                        {
+                                            <div class="text-muted" style="font-size:11px;">(NN + 2-opt: @res.CombinedWithNearestNeighborTimeMs.Value.ToString("N4", tr) ms)</div>
+                                        }
+                                    </td>
+                                    <td>
+                                        @if (res.AlgorithmType == RoutingAlgorithmType.NearestNeighbor2Opt)
+                                        {
+                                            <span>
+                                                <strong>@res.AcceptedImprovementCount</strong> iyileştirme /
+                                                <strong>@res.CompletedScanCount</strong> tarama /
+                                                <strong>@res.EvaluatedCandidateCount</strong> aday
+                                            </span>
+                                            <div class="text-muted" style="font-size:11px;">@FormatTermination(res.TerminationReason)</div>
+                                        }
+                                        else
+                                        {
+                                            <span class="text-muted">—</span>
+                                        }
+                                    </td>
+                                    <td class="text-center">
+                                        @if (res.IsFeasible)
+                                        {
+                                            <span class="badge badge-success">Geçerli</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge badge-danger">Geçersiz</span>
+                                        }
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3. İnteraktif 2D Rota Görselleştirme + Toplama Sırası Tablosu -->
+        <div class="row">
+            <div class="col-12 col-xl-7 mb-4">
+                <div class="card shadow-sm h-100">
+                    <div class="card-header d-flex flex-wrap justify-content-between align-items-center gap-2">
+                        <h4><i class="fas fa-map-marked-alt text-primary me-2"></i>2D Fiziksel Yürüyüş Rotası</h4>
+                        <div class="btn-group" role="group" id="algoSwitcher">
+                            @foreach (var res in d.Results)
+                            {
+                                var isDef = (int)res.AlgorithmType == defaultAlgoType;
+                                var shortLabel = res.AlgorithmType switch
+                                {
+                                    RoutingAlgorithmType.InitialOrder => "Baseline",
+                                    RoutingAlgorithmType.NearestNeighbor => "NN",
+                                    RoutingAlgorithmType.NearestNeighbor2Opt => "NN + 2-opt",
+                                    _ => res.AlgorithmType.ToString()
+                                };
+                                <button type="button"
+                                        class="btn btn-sm @(isDef ? "btn-primary active" : "btn-outline-primary") algo-tab-btn"
+                                        data-algo="@((int)res.AlgorithmType)">
+                                    @shortLabel (@res.TotalDistance.ToString("N2", tr) m)
+                                </button>
+                            }
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="mb-2 d-flex flex-wrap justify-content-between align-items-center gap-2">
+                            <div>
+                                <span class="legend-pill"><span class="legend-swatch" style="background:#28a745;"></span> Depot</span>
+                                <span class="legend-pill"><span class="legend-swatch" style="background:#394eea;"></span> Raf</span>
+                                <span class="legend-pill"><span class="legend-swatch" style="background:#fc544b;"></span> Engel</span>
+                                <span class="legend-pill"><span class="legend-swatch" style="background:#2563eb;"></span> Yürüyüş Yolu (Ok: Yön)</span>
+                                <span class="legend-pill"><span class="legend-swatch" style="background:#fd7e14;"></span> Raf Yaklaşım &amp; Durak No</span>
+                            </div>
+                            <div class="text-small text-muted" id="routeHoverInfo">
+                                <i class="fas fa-info-circle me-1"></i>Koridor adımı üzerine gelerek geçiş sırasını görebilirsiniz.
+                            </div>
+                        </div>
+
+                        <div class="route-canvas-container text-center">
+                            <div class="route-grid-wrapper" id="routeGridWrapper">
+                                <table class="route-table" id="routeGridTable">
+                                    <tbody>
+                                        @{
+                                            var cellLookup = snap.GridCells.ToDictionary(c => (c.Row, c.Column));
+                                        }
+                                        @for (int r = 0; r < snap.RowCount; r++)
+                                        {
+                                            <tr>
+                                                @for (int c = 0; c < snap.ColumnCount; c++)
+                                                {
+                                                    cellLookup.TryGetValue((r, c), out var cell);
+                                                    var cls = (cell?.CellType ?? WarehouseCellType.Walkway) switch
+                                                    {
+                                                        WarehouseCellType.StorageRack => "c-rack",
+                                                        WarehouseCellType.Obstacle => "c-obstacle",
+                                                        WarehouseCellType.Depot => "c-depot",
+                                                        WarehouseCellType.PackingStation => "c-packing",
+                                                        _ => "c-walkway"
+                                                    };
+                                                    <td class="r-cell @cls"
+                                                        id="rcell_@(r)_@(c)"
+                                                        data-row="@r"
+                                                        data-col="@c"
+                                                        data-type="@(cell?.CellType.ToString() ?? "Walkway")">
+                                                        @if (cell?.CellType == WarehouseCellType.Depot)
+                                                        {
+                                                            <i class="fas fa-home text-success" style="font-size:13px;"></i>
+                                                            <div style="font-size:8px;">DEPOT</div>
+                                                        }
+                                                        else if (cell?.CellType == WarehouseCellType.Obstacle)
+                                                        {
+                                                            <i class="fas fa-ban" style="font-size:11px;"></i>
+                                                        }
+                                                        else if (cell?.CellType == WarehouseCellType.PackingStation)
+                                                        {
+                                                            <i class="fas fa-box-open" style="font-size:11px;"></i>
+                                                        }
+                                                        else if (cell?.CellType == WarehouseCellType.StorageRack)
+                                                        {
+                                                            <span style="font-size:8px;">@r,@c</span>
+                                                        }
+                                                        else
+                                                        {
+                                                            <span style="font-size:7px;">@r,@c</span>
+                                                        }
+                                                    </td>
+                                                }
+                                            </tr>
+                                        }
+                                    </tbody>
+                                </table>
+                                <svg class="route-svg-overlay" id="routeSvg"></svg>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-footer bg-whitesmoke text-small text-muted d-flex flex-wrap justify-content-between">
+                        <span id="activeAlgoSummary">-</span>
+                        <span>Izgara: <strong>@snap.RowCount × @snap.ColumnCount</strong> (@snap.CellWidth.ToString("N4", tr) m × @snap.CellHeight.ToString("N4", tr) m)</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4. Toplama Sırası Tablosu -->
+            <div class="col-12 col-xl-5 mb-4">
+                <div class="card shadow-sm h-100">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <h4><i class="fas fa-list-ol text-primary me-2"></i>Toplama Sırası (<span id="seqAlgoTitle">-</span>)</h4>
+                        <span class="badge badge-primary" id="seqStopBadge">@prm.UniqueStopCount Durak</span>
+                    </div>
+                    <div class="card-body p-0">
+                        <div class="table-responsive" style="max-height: 70vh;">
+                            <table class="table table-striped table-hover mb-0 text-small align-middle">
+                                <thead class="thead-light">
+                                    <tr>
+                                        <th class="text-center">#</th>
+                                        <th>Lokasyon &amp; Yaklaşım</th>
+                                        <th>Ürünler &amp; Miktar</th>
+                                        <th class="text-end">Kümülatif</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="pickingSequenceBody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <script>
+        $(document).ready(function () {
+            const resultsData = @Json.Serialize(d.Results);
+            const depotNodeId = @Json.Serialize(snap.DepotNodeId);
+            let activeAlgoType = @defaultAlgoType;
+
+            function formatTrNumber(val, digits) {
+                return Number(val).toLocaleString('tr-TR', {
+                    minimumFractionDigits: digits,
+                    maximumFractionDigits: digits
+                });
+            }
+
+            function getCellCenter(row, col, wrapperRect) {
+                const el = document.getElementById(`rcell_${row}_${col}`);
+                if (!el) return null;
+                const rect = el.getBoundingClientRect();
+                return {
+                    x: (rect.left - wrapperRect.left) + rect.width / 2,
+                    y: (rect.top - wrapperRect.top) + rect.height / 2
+                };
+            }
+
+            function renderActiveAlgorithm() {
+                const algo = resultsData.find(r => r.algorithmType === activeAlgoType) || resultsData[0];
+                if (!algo) return;
+
+                // Sekme butonları
+                $('.algo-tab-btn').removeClass('btn-primary active').addClass('btn-outline-primary');
+                $(`.algo-tab-btn[data-algo="${algo.algorithmType}"]`).removeClass('btn-outline-primary').addClass('btn-primary active');
+
+                // Özet metinler
+                $('#seqAlgoTitle').text(algo.algorithmDisplayName);
+                const stops = (algo.visitSequence && algo.visitSequence.stops) ? algo.visitSequence.stops : [];
+                const steps = (algo.routePath && algo.routePath.walkedSteps) ? algo.routePath.walkedSteps : [];
+                const coordsList = (algo.routePath && algo.routePath.nodeCoordinates) ? algo.routePath.nodeCoordinates : [];
+                $('#seqStopBadge').text(`${stops.length} Durak`);
+                $('#activeAlgoSummary').html(
+                    `<strong>${algo.algorithmDisplayName}</strong> | Mesafe: <strong>${formatTrNumber(algo.totalDistance, 4)} m</strong> | Yürüyüş Adımı: <strong>${steps.length}</strong>`
+                );
+
+                // Toplama sırası tablosu
+                const tbody = $('#pickingSequenceBody');
+                tbody.empty();
+                $('.r-cell').removeClass('c-stop-rack');
+
+                stops.forEach(st => {
+                    const rackCellEl = document.getElementById(`rcell_${st.rackRow}_${st.rackColumn}`);
+                    if (rackCellEl) rackCellEl.classList.add('c-stop-rack');
+
+                    const productsHtml = (st.products || []).map(p =>
+                        `<div><code>${p.productSku}</code> — ${p.productName} <span class="badge badge-light border">x${p.quantity}</span></div>`
+                    ).join('');
+
+                    tbody.append(`
+                        <tr>
+                            <td class="text-center"><span class="badge badge-warning text-dark font-weight-bold">${st.visitOrder}</span></td>
+                            <td>
+                                <code class="font-weight-bold text-primary">${st.locationCode}</code>
+                                <div class="text-muted" style="font-size:11px;">Yaklaşım: <code>${st.selectedApproachNodeId}</code></div>
+                            </td>
+                            <td>${productsHtml}</td>
+                            <td class="text-end font-weight-600">${formatTrNumber(st.cumulativeDistance, 4)} m</td>
+                        </tr>
+                    `);
+                });
+
+                // Depot dönüş satırı
+                tbody.append(`
+                    <tr class="table-light">
+                        <td class="text-center"><span class="badge badge-success"><i class="fas fa-home"></i></span></td>
+                        <td><strong>Depot Dönüşü</strong><div class="text-muted" style="font-size:11px;"><code>${depotNodeId}</code></div></td>
+                        <td class="text-muted">Rota tamamlandı</td>
+                        <td class="text-end font-weight-bold text-success">${formatTrNumber(algo.totalDistance, 4)} m</td>
+                    </tr>
+                `);
+
+                // SVG çizimi
+                drawRouteSvg(stops, steps, coordsList);
+            }
+
+            function drawRouteSvg(stops, steps, coordsList) {
+                const svg = document.getElementById('routeSvg');
+                const wrapper = document.getElementById('routeGridWrapper');
+                if (!svg || !wrapper) return;
+
+                svg.innerHTML = '';
+                const wrapperRect = wrapper.getBoundingClientRect();
+
+                // SVG Ok tanımları (çoklu geçişler için farklı tonlar)
+                const passColors = ['#2563eb', '#0d9488', '#7c3aed', '#db2777', '#ea580c'];
+                const defs = document.createElementNS('http://www.w3.org/2000/svg', 'defs');
+                passColors.forEach((col, idx) => {
+                    const marker = document.createElementNS('http://www.w3.org/2000/svg', 'marker');
+                    marker.setAttribute('id', `arrow_${idx}`);
+                    marker.setAttribute('viewBox', '0 0 10 10');
+                    marker.setAttribute('refX', '7');
+                    marker.setAttribute('refY', '5');
+                    marker.setAttribute('markerWidth', '5');
+                    marker.setAttribute('markerHeight', '5');
+                    marker.setAttribute('orient', 'auto-start-reverse');
+                    const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+                    path.setAttribute('d', 'M 0 1 L 10 5 L 0 9 z');
+                    path.setAttribute('fill', col);
+                    marker.appendChild(path);
+                    defs.appendChild(marker);
+                });
+                svg.appendChild(defs);
+
+                // Düğüm merkezlerini haritala
+                const nodePtMap = {};
+                coordsList.forEach(nc => {
+                    const pt = getCellCenter(nc.row, nc.column, wrapperRect);
+                    if (pt) nodePtMap[nc.nodeId] = pt;
+                });
+
+                // 1. Aynı yönsüz koridor kenarından geçen adımları grupla (çoklu geçiş desteği)
+                const edgeGroups = {};
+                steps.forEach(st => {
+                    const key = st.fromNodeId < st.toNodeId
+                        ? `${st.fromNodeId}|${st.toNodeId}`
+                        : `${st.toNodeId}|${st.fromNodeId}`;
+                    if (!edgeGroups[key]) edgeGroups[key] = [];
+                    edgeGroups[key].push(st);
+                });
+
+                Object.values(edgeGroups).forEach(group => {
+                    const totalPasses = group.length;
+                    const spacing = totalPasses <= 2 ? 6 : Math.max(3, 14 / totalPasses);
+                    const allStepNums = group.map(g => `#${g.stepIndex}`).join(', ');
+
+                    group.forEach((st, passIdx) => {
+                        const p1 = nodePtMap[st.fromNodeId];
+                        const p2 = nodePtMap[st.toNodeId];
+                        if (!p1 || !p2) return;
+
+                        const dx = p2.x - p1.x;
+                        const dy = p2.y - p1.y;
+                        const len = Math.hypot(dx, dy) || 1;
+                        // Kanonik yön üzerinden paralel normal vektör
+                        const isCanonical = st.fromNodeId < st.toNodeId;
+                        const nx = (isCanonical ? -dy : dy) / len;
+                        const ny = (isCanonical ? dx : -dx) / len;
+                        const offset = (passIdx - (totalPasses - 1) / 2) * spacing;
+
+                        const x1 = p1.x + nx * offset;
+                        const y1 = p1.y + ny * offset;
+                        const x2 = p2.x + nx * offset;
+                        const y2 = p2.y + ny * offset;
+
+                        // Okun hücre ortasına temiz düşmesi için hafifçe kısalt
+                        const mx = x1 + (x2 - x1) * 0.82;
+                        const my = y1 + (y2 - y1) * 0.82;
+
+                        const colorIdx = passIdx % passColors.length;
+                        const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+                        line.setAttribute('x1', x1);
+                        line.setAttribute('y1', y1);
+                        line.setAttribute('x2', mx);
+                        line.setAttribute('y2', my);
+                        line.setAttribute('stroke', passColors[colorIdx]);
+                        line.setAttribute('stroke-width', totalPasses > 2 ? '2.2' : '2.8');
+                        line.setAttribute('opacity', '0.88');
+                        line.setAttribute('marker-end', `url(#arrow_${colorIdx})`);
+                        line.setAttribute('class', 'svg-walk-step');
+
+                        const infoText = `Adım #${st.stepIndex}: ${st.fromNodeId} → ${st.toNodeId} (${formatTrNumber(st.weight, 4)} m)` +
+                            (totalPasses > 1 ? ` | Çoklu geçiş (${totalPasses}×): ${allStepNums}` : '');
+                        line.addEventListener('mouseenter', () => {
+                            $('#routeHoverInfo').html(`<strong class="text-primary">${infoText}</strong>`);
+                        });
+                        line.addEventListener('mouseleave', () => {
+                            $('#routeHoverInfo').html('<i class="fas fa-info-circle me-1"></i>Koridor adımı üzerine gelerek geçiş sırasını görebilirsiniz.');
+                        });
+                        svg.appendChild(line);
+                    });
+                });
+
+                // 2. Seçilen yaklaşım düğümünden rafa kesikli bağlantı + çakışmasız durak numarası rozeti
+                const rackStopCounts = {};
+                stops.forEach(st => {
+                    const rKey = `${st.rackRow}_${st.rackColumn}`;
+                    const dupIdx = rackStopCounts[rKey] || 0;
+                    rackStopCounts[rKey] = dupIdx + 1;
+
+                    const rackPt = getCellCenter(st.rackRow, st.rackColumn, wrapperRect);
+                    const appPt = getCellCenter(st.approachRow, st.approachColumn, wrapperRect);
+
+                    if (rackPt && appPt) {
+                        const conn = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+                        conn.setAttribute('x1', appPt.x);
+                        conn.setAttribute('y1', appPt.y);
+                        conn.setAttribute('x2', rackPt.x);
+                        conn.setAttribute('y2', rackPt.y);
+                        conn.setAttribute('class', 'svg-approach-conn');
+                        svg.appendChild(conn);
+
+                        // Yaklaşım düğümü küçük nokta
+                        const appDot = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+                        appDot.setAttribute('cx', appPt.x);
+                        appDot.setAttribute('cy', appPt.y);
+                        appDot.setAttribute('r', '4');
+                        appDot.setAttribute('fill', '#fd7e14');
+                        appDot.setAttribute('stroke', '#ffffff');
+                        appDot.setAttribute('stroke-width', '1.5');
+                        svg.appendChild(appDot);
+                    }
+
+                    if (rackPt) {
+                        const bx = rackPt.x + (dupIdx * 10);
+                        const by = rackPt.y - (dupIdx * 6);
+
+                        const badge = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+                        badge.setAttribute('cx', bx);
+                        badge.setAttribute('cy', by);
+                        badge.setAttribute('r', '10');
+                        badge.setAttribute('fill', '#fd7e14');
+                        badge.setAttribute('stroke', '#ffffff');
+                        badge.setAttribute('stroke-width', '2');
+                        svg.appendChild(badge);
+
+                        const lbl = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+                        lbl.setAttribute('x', bx);
+                        lbl.setAttribute('y', by + 3.5);
+                        lbl.setAttribute('fill', '#ffffff');
+                        lbl.setAttribute('font-size', '10');
+                        lbl.setAttribute('font-weight', '700');
+                        lbl.setAttribute('text-anchor', 'middle');
+                        lbl.textContent = st.visitOrder;
+                        svg.appendChild(lbl);
+                    }
+                });
+            }
+
+            $('.algo-tab-btn').on('click', function () {
+                activeAlgoType = parseInt($(this).data('algo'), 10);
+                renderActiveAlgorithm();
+            });
+
+            $('#reRunForm').on('submit', function () {
+                $('#btnReRun').prop('disabled', true).html('<span class="spinner-border spinner-border-sm me-1"></span> Çalıştırılıyor...');
+            });
+
+            setTimeout(renderActiveAlgorithm, 120);
+            $(window).on('resize', function () { renderActiveAlgorithm(); });
+        });
+    </script>
+}

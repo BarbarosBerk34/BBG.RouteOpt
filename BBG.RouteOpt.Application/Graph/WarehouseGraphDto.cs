@@ -32,7 +32,7 @@ public class GraphPickingLocationDto
     public int CellRow { get; set; }
     public int CellColumn { get; set; }
     public bool IsActive { get; set; }
-    public List<string> AccessibleNodeIds { get; set; } = new();
+    public List<string> AccessibleNodeIds { get; set; } = [];
     public bool IsReachable { get; set; }
 }
 
@@ -58,10 +58,10 @@ public class WarehouseGraphDto
     public double CellHeight { get; set; }
     public string? DepotNodeId { get; set; }
 
-    public List<GraphNodeDto> Nodes { get; set; } = new();
-    public List<GraphEdgeDto> Edges { get; set; } = new();
-    public List<GraphPickingLocationDto> PickingLocations { get; set; } = new();
-    public List<GraphGridCellDto> GridCells { get; set; } = new();
+    public List<GraphNodeDto> Nodes { get; set; } = [];
+    public List<GraphEdgeDto> Edges { get; set; } = [];
+    public List<GraphPickingLocationDto> PickingLocations { get; set; } = [];
+    public List<GraphGridCellDto> GridCells { get; set; } = [];
 
     public WarehouseGraphStatistics Statistics { get; set; } = null!;
     public GraphValidationResult Validation { get; set; } = null!;
