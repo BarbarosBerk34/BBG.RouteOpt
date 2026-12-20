@@ -157,7 +157,7 @@ Her graf modeli için aşağıdaki topolojik parametreler hesaplanır:
 
 ## 8. WebUI ve Stitch Ekran Tasarımı
 
-Otika Light Mode (`light light-sidebar theme-white`) standartlarında geliştirilen analiz ekranı [Views/WarehouseLayouts/Graph.cshtml](file:///C:/Users/berkg/Projects/Dotnet/BBG.RouteOpt/BBG.RouteOpt.WebUI/Views/WarehouseLayouts/Graph.cshtml) üzerinden hizmet verir:
+Otika Light Mode (`light light-sidebar theme-white`) standartlarında geliştirilen analiz ekranı [Views/WarehouseLayouts/Graph.cshtml](../BBG.RouteOpt.WebUI/Views/WarehouseLayouts/Graph.cshtml) üzerinden hizmet verir:
 
 1. **Topoloji Durum Bildirimi:** Üst kısımda yeşil (Geçerli) veya kırmızı (Geçersiz) detaylı hata/uyarı listesi.
 2. **KPI İstatistik Kartları:** Yürünebilir Düğüm, Yönsüz Kenar, Toplama Noktaları ve Bağlantılı Bileşen sayaçları.

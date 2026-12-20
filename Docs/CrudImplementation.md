@@ -156,9 +156,9 @@ Tüm endpoint'ler `[Authorize]` koruması altındadır ve `Permissions` kataloğ
 ## 4. Detaylı Modül Dokümantasyonu
 
 Her bir modülün veri modeli, DTO yapısı, ekran görüntüleri/arayüz tasarımı ve hata senaryoları için ilgili kılavuzlara başvurunuz:
-- [Depo Yönetimi (Warehouse Management)](file:///C:/Users/berkg/Projects/Dotnet/BBG.RouteOpt/Docs/WarehouseLayoutManagement.md)
-- [Toplama Noktası Yönetimi (Picking Location Management)](file:///C:/Users/berkg/Projects/Dotnet/BBG.RouteOpt/Docs/PickingLocationManagement.md)
-- [Ürün Yönetimi (Product Management)](file:///C:/Users/berkg/Projects/Dotnet/BBG.RouteOpt/Docs/ProductManagement.md)
-- [Sipariş Yönetimi (Order Management)](file:///C:/Users/berkg/Projects/Dotnet/BBG.RouteOpt/Docs/OrderManagement.md)
-- [Sipariş Yaşam Döngüsü (Order Lifecycle)](file:///C:/Users/berkg/Projects/Dotnet/BBG.RouteOpt/Docs/OrderLifecycle.md)
-- [Depo Graf Modeli (Warehouse Graph Model)](file:///C:/Users/berkg/Projects/Dotnet/BBG.RouteOpt/Docs/WarehouseGraphModel.md)
+- [Depo Yönetimi (Warehouse Management)](WarehouseLayoutManagement.md)
+- [Toplama Noktası Yönetimi (Picking Location Management)](PickingLocationManagement.md)
+- [Ürün Yönetimi (Product Management)](ProductManagement.md)
+- [Sipariş Yönetimi (Order Management)](OrderManagement.md)
+- [Sipariş Yaşam Döngüsü (Order Lifecycle)](OrderLifecycle.md)
+- [Depo Graf Modeli (Warehouse Graph Model)](WarehouseGraphModel.md)

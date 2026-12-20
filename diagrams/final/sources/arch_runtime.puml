@@ -1,0 +1,37 @@
+@startuml arch_runtime
+' Şekil 3.2 – Bileşenler ve optimizasyon çalışma zamanı akışı
+' (UML dışı bileşen/iletişim şeması; rapordaki Şekil 3.2 içeriği korunmuş, görsel sorunlar giderilmiştir)
+' Numaralar çağrı sırasını gösterir: 3 = okuma, 6 = transaction içinde kayıt.
+' Stereotip, bileşenin bulunduğu katmanı (tarayıcı veya proje) belirtir.
+!pragma layout elk
+!include _style.iuml
+skinparam rectangle {
+  BackgroundColor white
+  BorderColor black
+}
+skinparam database {
+  BackgroundColor white
+  BorderColor black
+}
+
+rectangle "Optimizasyon formu\n(Razor + JS)" <<Tarayıcı>> as FORM
+rectangle "Detay: SVG rota\nharitası + tablo" <<Tarayıcı>> as DET
+rectangle "OptimizationsController\nHasPermission + CSRF" <<WebUI>> as CTRL
+rectangle "Optimization\nPersistenceService" <<Persistence>> as OPS
+rectangle "RouteOptDbContext (EF Core 10)\n6: RepeatableRead, sp_getapplock,\nRowVersion ve imza kontrolü;\nhata → rollback" <<Persistence>> as CTX
+rectangle "RouteOptimization\nService\nBaseline, NN, 2-opt" <<Application>> as ROS
+rectangle "WarehouseGraph\nBuilder\ngraf + BFS" <<Application>> as GB
+rectangle "DistanceMatrix\nService\nDijkstra" <<Application>> as DMS
+rectangle "DynamicProgramming\nRouteEvaluator (DP)" <<Application>> as DP
+database "SQL Server\nRouteOpt veritabanı" as SQL
+
+FORM ..> CTRL : 1 POST Execute
+DET <.. CTRL : 7 Details\n(snapshot'tan)
+CTRL ..> OPS : 2 ExecuteAndSaveAsync
+OPS ..> GB : 4 Build
+OPS ..> ROS : 5 CompareAll
+OPS ..> CTX : 3 okuma, 6 kayıt
+ROS ..> DMS : matris (1 kez)
+ROS ..> DP : değerlendirme
+CTX ..> SQL
+@enduml

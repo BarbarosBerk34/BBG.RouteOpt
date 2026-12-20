@@ -8,7 +8,7 @@ Bu doküman, RouteOpt projesinde ASP.NET Core MVC (WebUI) katmanına gerçekleş
 
 Otika Template kaynak dosyaları aşağıdaki konumda incelenmiştir:
 
-`C:\Users\berkg\Downloads\themeforest-H5qemcFX-otika-bootstrap-4-admin-dashboard-template\otika\source`
+Otika Bootstrap 4 Admin Dashboard Template paketinin `otika/source` klasörü (yerel indirme dizini)
 
 Kaynak klasör yapısı:
 - `source/dark`: Dark mode özgü sayfalar ve kaynaklar

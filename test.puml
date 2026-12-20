@@ -1,7 +1,0 @@
-@startuml
-skinparam monochrome true
-class Test {
-  +int Id
-  +String Name
-}
-@enduml

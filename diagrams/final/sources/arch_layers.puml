@@ -1,0 +1,35 @@
+@startuml arch_layers
+' Şekil 3.1 – Katmanlı mimari: proje bağımlılıkları (UML paket diyagramı gösterimi)
+' Kaynak: *.csproj ProjectReference kayıtları (BBG.RouteOpt.slnx).
+!pragma layout elk
+!include _style.iuml
+skinparam packageStyle rectangle
+skinparam package {
+  BackgroundColor white
+  BorderColor black
+}
+
+package "BBG.RouteOpt.WebUI" as WEB {
+  rectangle "Controller ve Razor görünümleri\nIdentity, izin tabanlı\nyetkilendirme, DI kökü" as W1
+}
+package "BBG.RouteOpt.Infrastructure" as INF {
+  rectangle "Boş proje (harici servisler\niçin ayrılmıştır)" as I1
+}
+package "BBG.RouteOpt.Persistence" as PER {
+  rectangle "RouteOptDbContext (EF Core)\nMigration'lar, Identity\nCRUD ve kalıcılık servisleri" as P1
+}
+package "BBG.RouteOpt.Application" as APP {
+  rectangle "Servis arayüzleri, DTO'lar\nGraf, BFS, Dijkstra, matris\nDP, Baseline, NN, 2-opt" as A1
+}
+package "BBG.RouteOpt.Domain" as DOM {
+  rectangle "Entity'ler (12) ve enum'lar\nBaseEntity" as D1
+}
+
+WEB ..> APP : <<import>>
+WEB ..> PER : <<import>>
+WEB ..> INF : <<import>>
+INF ..> APP : <<import>>
+PER ..> APP : <<import>>
+PER ..> DOM : <<import>>
+APP ..> DOM : <<import>>
+@enduml

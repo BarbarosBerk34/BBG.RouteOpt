@@ -1,0 +1,54 @@
+@startuml activity_optimization
+' Şekil 3.6 – Rota optimizasyonu etkinlik diyagramı (UML Activity)
+' Algoritmalar sıralı çalışır: Baseline -> Nearest Neighbor -> NN sırasının 2-opt ile iyileştirilmesi.
+' Uygulanamaz bir sonuç tüm çalıştırmanın kaydını engeller (OptimizationPersistenceService).
+' IdempotencyKey ile kayıtlı bir çalıştırma varsa yeni kayıt yapılmaz, mevcut çalıştırma döndürülür.
+' Hata dallarındaki her akış sonu (activity final) kullanıcıya hata mesajı gösterilmesini ifade eder.
+!include _style.iuml
+skinparam activity {
+  BackgroundColor white
+  BorderColor black
+  DiamondBackgroundColor white
+  DiamondBorderColor black
+  DiamondFontSize 14
+}
+
+start
+:Sipariş ve depo yüklenir, graf oluşturulur\nve Depot'tan BFS ile doğrulanır;
+if (Ön koşullar ve graf geçerli mi?) then ([hayır])
+  stop
+else ([evet])
+endif
+:Mesafe matrisi Dijkstra ile bir kez oluşturulur;
+:Baseline sırası DP ile değerlendirilir;
+:NN sırası üretilir ve DP ile değerlendirilir;
+if (NN uygulanabilir mi?) then ([evet])
+  :NN sırası 2-opt ile iyileştirilir;
+else ([hayır])
+  :2-opt uygulanamaz işaretlenir;
+endif
+if (Üç sonuç da uygulanabilir mi?) then ([hayır])
+  stop
+else ([evet])
+endif
+:Snapshot hazırlanır, transaction açılır;
+if (Kilitler alındı mı?) then ([hayır])
+  stop
+else ([evet])
+endif
+if (Anahtarla kayıtlı çalıştırma var mı?) then ([evet])
+  :Mevcut çalıştırma döndürülür;
+else ([hayır])
+  if (Eşzamanlı değişiklik var mı?) then ([evet])
+    stop
+  else ([hayır])
+    :Çalıştırma ve üç sonuç kaydedilir;
+  endif
+endif
+:Sonuç ve rota haritası gösterilir;
+stop
+legend left
+Hata dallarının akış sonlarında kullanıcıya hata
+mesajı gösterilir; açık transaction geri alınır.
+endlegend
+@enduml

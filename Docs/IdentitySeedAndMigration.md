@@ -77,10 +77,10 @@ Başlangıç kullanıcılarının parolaları ASP.NET Core Identity `PasswordHas
 
 | UserName | FullName | Rolü | Sabit Guid (`Id`) | Sabit SecurityStamp | İlk Parola |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **`admin`** | Sistem Yöneticisi | Admin | `aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa` | `10000000-0000-0000-0000-000000000001` | `admin_123*-*` |
-| **`warehousemanager`** | Depo Yöneticisi | WarehouseManager | `bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb` | `10000000-0000-0000-0000-000000000002` | `warehousemanager_123*-*` |
-| **`researcher`** | Araştırmacı | Researcher | `cccccccc-cccc-cccc-cccc-cccccccccccc` | `10000000-0000-0000-0000-000000000003` | `researcher_123*-*` |
-| **`picker`** | Depo Toplama Personeli | Picker | `dddddddd-dddd-dddd-dddd-dddddddddddd` | `10000000-0000-0000-0000-000000000004` | `picker_123*-*` |
+| **`admin`** | Sistem Yöneticisi | Admin | `aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa` | `10000000-0000-0000-0000-000000000001` | *(yayımlanmaz)* |
+| **`warehousemanager`** | Depo Yöneticisi | WarehouseManager | `bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb` | `10000000-0000-0000-0000-000000000002` | *(yayımlanmaz)* |
+| **`researcher`** | Araştırmacı | Researcher | `cccccccc-cccc-cccc-cccc-cccccccccccc` | `10000000-0000-0000-0000-000000000003` | *(yayımlanmaz)* |
+| **`picker`** | Depo Toplama Personeli | Picker | `dddddddd-dddd-dddd-dddd-dddddddddddd` | `10000000-0000-0000-0000-000000000004` | *(yayımlanmaz)* |
 
 ---
 

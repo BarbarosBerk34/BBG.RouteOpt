@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="15.5cm" height="24.07cm" viewBox="0 0 585.83 909.73" style="background:#FFFFFF">
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<g fill="none" stroke="#000000" stroke-width="0.94" font-family="Arial, Helvetica, sans-serif">
+<rect x="109.61" y="17.01" width="343.94" height="716.6"/>
+<text x="281.57" y="34.02" font-size="13.33" text-anchor="middle" dominant-baseline="central" fill="#000000" stroke="none" font-weight="bold">RouteOpt</text>
+<ellipse cx="281.57" cy="75.59" rx="147.03" ry="23.43"/>
+<text x="281.57" y="67.46" font-size="13.33" text-anchor="middle" dominant-baseline="central" fill="#000000" stroke="none">UC-001 Depo yerleşimi</text>
+<text x="281.57" y="83.72" font-size="13.33" text-anchor="middle" dominant-baseline="central" fill="#000000" stroke="none">oluşturma [G]</text>
+<ellipse cx="281.57" cy="127.75" rx="147.03" ry="23.43"/>
+<text x="281.57" y="119.62" font-size="13.33" text-anchor="middle" dominant-baseline="central" fill="#000000" stroke="none">UC-010 Depo yerleşimi düzenleme</text>
+<text x="281.57" y="135.87" font-size="13.33" text-anchor="middle" dominant-baseline="central" fill="#000000" stroke="none">ve doğrulama [G]</text>
+<ellipse cx="281.57" cy="179.91" rx="147.03" ry="23.43"/>
+<text x="281.57" y="171.78" font-size="13.33" text-anchor="middle" dominant-baseline="central" fill="#000000" stroke="none">UC-002 Ürün ve toplama</text>
+<text x="281.57" y="188.03" font-size="13.33" text-anchor="middle" dominant-baseline="central" fill="#000000" stroke="none">noktası tanımlama [G]</text>
+<ellipse cx="281.57" cy="232.06" rx="147.03" ry="23.43"/>
+<text x="281.57" y="223.94" font-size="13.33" text-anchor="middle" dominant-baseline="central" fill="#000000" stroke="none">UC-003 Sipariş</text>
+<text x="281.57" y="240.19" font-size="13.33" text-anchor="middle" dominant-baseline="central" fill="#000000" stroke="none">oluşturma [G]</text>
+<ellipse cx="281.57" cy="284.22" rx="147.03" ry="23.43"/>
+<text x="281.57" y="276.09" font-size="13.33" text-anchor="middle" dominant-baseline="central" fill="#000000" stroke="none">UC-011 Ürün ve sipariş</text>
+<text x="281.57" y="292.35" font-size="13.33" text-anchor="middle" dominant-baseline="central" fill="#000000" stroke="none">güncelleme [G]</text>
+<ellipse cx="281.57" cy="336.38" rx="147.03" ry="23.43"/>
+<text x="281.57" y="328.25" font-size="13.33" text-anchor="middle" dominant-baseline="central" fill="#000000" stroke="none">UC-004 Sipariş için rota</text>
+<text x="281.57" y="344.5" font-size="13.33" text-anchor="middle" dominant-baseline="central" fill="#000000" stroke="none">hesaplama [G+D]</text>
+<ellipse cx="281.57" cy="388.54" rx="147.03" ry="23.43"/>
+<text x="281.57" y="380.41" font-size="13.33" text-anchor="middle" dominant-baseline="central" fill="#000000" stroke="none">UC-005 Optimizasyon sonuçlarını</text>
+<text x="281.57" y="396.66" font-size="13.33" text-anchor="middle" dominant-baseline="central" fill="#000000" stroke="none">karşılaştırma [G+D]</text>
+<ellipse cx="281.57" cy="440.69" rx="147.03" ry="23.43"/>
+<text x="281.57" y="432.57" font-size="13.33" text-anchor="middle" dominant-baseline="central" fill="#000000" stroke="none">UC-006 Depo haritasında</text>
+<text x="281.57" y="448.82" font-size="13.33" text-anchor="middle" dominant-baseline="central" fill="#000000" stroke="none">güzergâh görüntüleme [K]</text>
+<ellipse cx="281.57" cy="492.85" rx="147.03" ry="23.43" stroke-dasharray="6,4"/>
+<text x="281.57" y="484.72" font-size="13.33" text-anchor="middle" dominant-baseline="central" fill="#000000" stroke="none">UC-007 Deney senaryosu</text>
+<text x="281.57" y="500.98" font-size="13.33" text-anchor="middle" dominant-baseline="central" fill="#000000" stroke="none">çalıştırma [Y]</text>
+<ellipse cx="281.57" cy="545.01" rx="147.03" ry="23.43" stroke-dasharray="6,4"/>
+<text x="281.57" y="536.88" font-size="13.33" text-anchor="middle" dominant-baseline="central" fill="#000000" stroke="none">UC-012 Kayıtlı deneyleri toplu</text>
+<text x="281.57" y="553.13" font-size="13.33" text-anchor="middle" dominant-baseline="central" fill="#000000" stroke="none">çalıştırma ve inceleme [Y]</text>
+<ellipse cx="281.57" cy="597.17" rx="147.03" ry="23.43" stroke-dasharray="6,4"/>
+<text x="281.57" y="589.04" font-size="13.33" text-anchor="middle" dominant-baseline="central" fill="#000000" stroke="none">UC-013 Sonuçları dışa</text>
+<text x="281.57" y="605.29" font-size="13.33" text-anchor="middle" dominant-baseline="central" fill="#000000" stroke="none">aktarma [Y]</text>
+<ellipse cx="281.57" cy="649.32" rx="147.03" ry="23.43"/>
+<text x="281.57" y="641.2" font-size="13.33" text-anchor="middle" dominant-baseline="central" fill="#000000" stroke="none">UC-009 Kullanıcı ve</text>
+<text x="281.57" y="657.45" font-size="13.33" text-anchor="middle" dominant-baseline="central" fill="#000000" stroke="none">rol yönetimi [G]</text>
+<ellipse cx="281.57" cy="701.48" rx="147.03" ry="23.43"/>
+<text x="281.57" y="693.35" font-size="13.33" text-anchor="middle" dominant-baseline="central" fill="#000000" stroke="none">UC-008 Sisteme giriş</text>
+<text x="281.57" y="709.61" font-size="13.33" text-anchor="middle" dominant-baseline="central" fill="#000000" stroke="none">ve çıkış [G+D]</text>
+<circle cx="54.8" cy="183.31" r="7.56"/>
+<polyline points="54.8,190.87 54.8,214.3"/>
+<polyline points="40.44,202.2 69.17,202.2"/>
+<polyline points="54.8,214.3 43.46,232.44"/>
+<polyline points="54.8,214.3 66.14,232.44"/>
+<text x="54.8" y="246.43" font-size="13.33" text-anchor="middle" dominant-baseline="central" fill="#000000" stroke="none">Depo</text>
+<text x="54.8" y="262.68" font-size="13.33" text-anchor="middle" dominant-baseline="central" fill="#000000" stroke="none">Yöneticisi</text>
+<circle cx="54.8" cy="521.57" r="7.56"/>
+<polyline points="54.8,529.13 54.8,552.57"/>
+<polyline points="40.44,540.47 69.17,540.47"/>
+<polyline points="54.8,552.57 43.46,570.71"/>
+<polyline points="54.8,552.57 66.14,570.71"/>
+<text x="54.8" y="584.69" font-size="13.33" text-anchor="middle" dominant-baseline="central" fill="#000000" stroke="none">Araştırmacı</text>
+<circle cx="519.69" cy="353.76" r="7.56"/>
+<polyline points="519.69,361.32 519.69,384.76"/>
+<polyline points="505.32,372.66 534.05,372.66"/>
+<polyline points="519.69,384.76 508.35,402.9"/>
+<polyline points="519.69,384.76 531.02,402.9"/>
+<text x="519.69" y="416.88" font-size="13.33" text-anchor="middle" dominant-baseline="central" fill="#000000" stroke="none">Görüntüleyici</text>
+<circle cx="519.69" cy="489.07" r="7.56"/>
+<polyline points="519.69,496.63 519.69,520.06"/>
+<polyline points="505.32,507.97 534.05,507.97"/>
+<polyline points="519.69,520.06 508.35,538.2"/>
+<polyline points="519.69,520.06 531.02,538.2"/>
+<text x="519.69" y="552.19" font-size="13.33" text-anchor="middle" dominant-baseline="central" fill="#000000" stroke="none">Sipariş Toplama</text>
+<text x="519.69" y="568.44" font-size="13.33" text-anchor="middle" dominant-baseline="central" fill="#000000" stroke="none">Personeli</text>
+<circle cx="519.69" cy="637.23" r="7.56"/>
+<polyline points="519.69,644.79 519.69,668.22"/>
+<polyline points="505.32,656.13 534.05,656.13"/>
+<polyline points="519.69,668.22 508.35,686.36"/>
+<polyline points="519.69,668.22 531.02,686.36"/>
+<text x="519.69" y="700.35" font-size="13.33" text-anchor="middle" dominant-baseline="central" fill="#000000" stroke="none">Sistem</text>
+<text x="519.69" y="716.6" font-size="13.33" text-anchor="middle" dominant-baseline="central" fill="#000000" stroke="none">Yöneticisi</text>
+<circle cx="281.57" cy="770.65" r="7.56"/>
+<polyline points="281.57,778.2 281.57,801.64"/>
+<polyline points="267.21,789.54 295.94,789.54"/>
+<polyline points="281.57,801.64 270.24,819.78"/>
+<polyline points="281.57,801.64 292.91,819.78"/>
+<text x="281.57" y="833.76" font-size="13.33" text-anchor="middle" dominant-baseline="central" fill="#000000" stroke="none" font-style="italic">Kullanıcı (soyut)</text>
+<polyline points="69.17,202.2 134.54,75.59"/>
+<polyline points="69.17,202.2 134.54,127.75"/>
+<polyline points="69.17,202.2 134.54,179.91"/>
+<polyline points="69.17,202.2 134.54,232.06"/>
+<polyline points="69.17,202.2 134.54,284.22"/>
+<polyline points="69.17,202.2 134.54,336.38"/>
+<polyline points="69.17,202.2 134.54,388.54"/>
+<polyline points="69.17,540.47 134.54,336.38"/>
+<polyline points="69.17,540.47 134.54,388.54"/>
+<polyline points="69.17,540.47 134.54,492.85"/>
+<polyline points="69.17,540.47 134.54,545.01"/>
+<polyline points="69.17,540.47 134.54,597.17"/>
+<polyline points="505.32,372.66 428.61,388.54"/>
+<polyline points="505.32,507.97 428.61,440.69"/>
+<polyline points="505.32,656.13 428.61,649.32"/>
+<polyline points="281.57,763.09 281.57,724.91"/>
+<polyline points="40.44,202.2 11.34,202.2"/>
+<polyline points="40.44,540.47 11.34,540.47"/>
+<polygon points="265.7,789.54 253.61,795.97 253.61,783.12" fill="#FFFFFF"/>
+<polyline points="11.34,202.2 11.34,789.54 253.61,789.54"/>
+<polyline points="534.05,372.66 574.49,372.66"/>
+<polyline points="534.05,507.97 574.49,507.97"/>
+<polyline points="534.05,656.13 574.49,656.13"/>
+<polygon points="297.45,789.54 309.54,783.12 309.54,795.97" fill="#FFFFFF"/>
+<polyline points="574.49,372.66 574.49,789.54 309.54,789.54"/>
+<text x="11.34" y="865.89" font-size="13.33" text-anchor="start" dominant-baseline="central" fill="#000000" stroke="none">G = gerçekleştirildi, G+D = gerçekleştirildi ve doğrulandı,</text>
+<text x="11.34" y="882.14" font-size="13.33" text-anchor="start" dominant-baseline="central" fill="#000000" stroke="none">K = kısmen, Y = gerçekleştirilmedi (kesik çizgili)</text>
+</g></svg>

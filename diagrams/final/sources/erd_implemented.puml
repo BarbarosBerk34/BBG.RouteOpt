@@ -1,0 +1,116 @@
+@startuml erd_implemented
+' Şekil 3.3 – Gerçekleştirilmiş veritabanı şeması (ERD, crow's foot gösterimi; UML diyagramı değildir)
+' Kaynak: RouteOptDbContextModelSnapshot.cs. Identity tabloları (Users, Roles, ...) gösterilmemiştir.
+' Deney tablolarının (servis yok) FK sütunları yalnızca ilişki çizgileriyle gösterilmiştir.
+' Tüm tablolarda Id PK ve CreatedAt/CreatedBy/UpdatedAt/UpdatedBy denetim sütunları bulunur.
+!pragma layout elk
+!include _style.iuml
+hide circle
+skinparam linetype ortho
+skinparam class {
+  BackgroundColor white
+  BorderColor black
+}
+
+entity WarehouseTemplates {
+  * Id PK
+  --
+  Code, Name
+}
+entity Warehouses {
+  * Id PK
+  --
+  WarehouseTemplateId FK
+  Code, RowCount,
+  ColumnCount
+}
+entity WarehouseCells {
+  * Id PK
+  --
+  * WarehouseId FK
+  Row, Column
+  CellType
+}
+entity PickingLocations {
+  * Id PK
+  --
+  * WarehouseId FK
+  * WarehouseCellId FK
+  LocationCode
+  IsActive
+}
+entity Products {
+  * Id PK
+  --
+  * WarehouseId FK
+  * PickingLocationId FK
+  Sku, Name
+}
+entity Orders {
+  * Id PK
+  --
+  * WarehouseId FK
+  OrderNumber
+  Status
+  RowVersion
+}
+entity OrderLines {
+  * Id PK
+  --
+  * OrderId FK
+  * ProductId FK
+  * PickingLocationId FK
+  Quantity
+  InitialSequence
+}
+entity OptimizationRuns {
+  * Id PK
+  --
+  OrderId FK
+  * WarehouseId FK
+  RunNumber, Status
+  InputSnapshotJson
+  ParametersJson
+}
+entity OptimizationResults {
+  * Id PK
+  --
+  * OptimizationRunId FK
+  AlgorithmType UQ
+  TotalDistance
+  IsBestResult
+}
+entity ExperimentScenarios <<servis yok>> {
+  * Id PK
+  --
+  Name
+}
+entity ExperimentRuns <<servis yok>> {
+  * Id PK
+  --
+  RunNumber
+}
+entity ExperimentResults <<servis yok>> {
+  * Id PK
+  --
+  AlgorithmType
+}
+
+WarehouseTemplates |o--o{ Warehouses
+Warehouses ||--o{ WarehouseCells
+Warehouses ||--o{ PickingLocations
+WarehouseCells ||--o{ PickingLocations
+Warehouses ||--o{ Products
+PickingLocations ||--o{ Products
+Warehouses ||--o{ Orders
+Orders ||--o{ OrderLines
+Products ||--o{ OrderLines
+PickingLocations ||--o{ OrderLines
+Orders |o--o{ OptimizationRuns
+Warehouses ||--o{ OptimizationRuns
+OptimizationRuns ||--o{ OptimizationResults
+Warehouses |o--o{ ExperimentScenarios
+WarehouseTemplates |o--o{ ExperimentScenarios
+ExperimentScenarios ||--o{ ExperimentRuns
+ExperimentRuns ||--o{ ExperimentResults
+@enduml

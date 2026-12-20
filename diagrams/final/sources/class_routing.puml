@@ -1,0 +1,81 @@
+@startuml class_routing
+' Şekil 3.4 – Rota optimizasyonu çekirdeği sınıf diyagramı (UML Class)
+' Akademik sadeleştirme: yalnızca rota hesaplama akışını açıklayan türler, temel işlemler ve
+' ilişkiler gösterilmiştir; parametre listeleri kısaltılmıştır. Stereotip, türün bulunduğu
+' projeyi belirtir; stereotipsiz türler Application projesindedir. Giriş noktası OptimizationsController'dır (Şekil 3.5).
+!pragma layout elk
+!include _style.iuml
+skinparam classAttributeIconSize 0
+skinparam nodesep 18
+skinparam ranksep 22
+hide empty members
+hide circle
+skinparam class {
+  BackgroundColor white
+  BorderColor black
+}
+
+interface "IOptimization\nPersistenceService" as IOptimizationPersistenceService <<interface>> {
+  +ExecuteAndSaveAsync(...)
+}
+class "Optimization\nPersistenceService" as OptimizationPersistenceService <<Persistence>>
+
+interface "IWarehouse\nGraphBuilder" as IWarehouseGraphBuilder <<interface>> {
+  +Build(...)
+}
+class "Warehouse\nGraphBuilder" as WarehouseGraphBuilder
+class WarehouseGraph
+
+interface "IRouteOptimization\nService" as IRouteOptimizationService <<interface>> {
+  +EvaluateBaseline(...)
+  +RunNearestNeighbor(...)
+  +RunTwoOpt(...)
+  +CompareAll(...)
+}
+class "RouteOptimization\nService" as RouteOptimizationService
+class "OrderOptimization\nComparisonResult" as OrderOptimizationComparisonResult {
+  +BestAlgorithm
+}
+class "RouteOptimization\nResult" as RouteOptimizationResult {
+  +IsFeasible
+  +TotalDistance
+}
+
+interface "IDistanceMatrix\nService" as IDistanceMatrixService <<interface>> {
+  +BuildForPickingLocations(...)
+}
+class "DistanceMatrix\nService" as DistanceMatrixService
+class DistanceMatrix {
+  +Size: int
+}
+interface "IDijkstraShortest\nPathService" as IDijkstraShortestPathService <<interface>> {
+  +ComputeSingleSource(...)
+}
+class "DijkstraShortest\nPathService" as DijkstraShortestPathService
+
+interface "IRoutePath\nEvaluator" as IRoutePathEvaluator <<interface>> {
+  +EvaluateRoute(...)
+  +EvaluateCostOnly(...)
+}
+class "DynamicProgramming\nRouteEvaluator" as DynamicProgrammingRouteEvaluator
+
+IOptimizationPersistenceService <|.. OptimizationPersistenceService
+OptimizationPersistenceService ..> IWarehouseGraphBuilder : <<use>>
+OptimizationPersistenceService ..> IRouteOptimizationService : <<use>>
+
+IWarehouseGraphBuilder <|.. WarehouseGraphBuilder
+WarehouseGraphBuilder ..> WarehouseGraph : <<create>>
+
+IRouteOptimizationService <|.. RouteOptimizationService
+RouteOptimizationService ..> IDistanceMatrixService : <<use>>
+RouteOptimizationService ..> IRoutePathEvaluator : <<use>>
+RouteOptimizationService ..> OrderOptimizationComparisonResult : <<create>>
+OrderOptimizationComparisonResult *-- "3" RouteOptimizationResult
+
+IDistanceMatrixService <|.. DistanceMatrixService
+DistanceMatrixService ..> DistanceMatrix : <<create>>
+DistanceMatrixService ..> IDijkstraShortestPathService : <<use>>
+IDijkstraShortestPathService <|.. DijkstraShortestPathService
+
+IRoutePathEvaluator <|.. DynamicProgrammingRouteEvaluator
+@enduml

@@ -281,17 +281,17 @@ Dijkstra en kısa mesafeleri: $d(D,A1)=2,\ d(D,A2)=4,\ d(A2,B1)=1,\ d(B1,D)=5$ (
 
 ## 6. Gerçek C# İmplementasyonunun Açıklaması
 
-Tüm yeni sınıflar EF Core bağımsız olarak `BBG.RouteOpt.Application/Routing/` altında oluşturulmuş ve [DependencyInjection.cs](file:///c:/Users/berkg/Projects/Dotnet/BBG.RouteOpt/BBG.RouteOpt.Application/DependencyInjection.cs#L16-L18) içerisinde `Singleton` olarak kaydedilmiştir:
+Tüm yeni sınıflar EF Core bağımsız olarak `BBG.RouteOpt.Application/Routing/` altında oluşturulmuş ve [DependencyInjection.cs](../BBG.RouteOpt.Application/DependencyInjection.cs#L16-L18) içerisinde `Singleton` olarak kaydedilmiştir:
 
 1. **Dijkstra ve Yol Yeniden Oluşturma:**
-   - [DijkstraShortestPathService.cs](file:///c:/Users/berkg/Projects/Dotnet/BBG.RouteOpt/BBG.RouteOpt.Application/Routing/DijkstraShortestPathService.cs):
+   - [DijkstraShortestPathService.cs](../BBG.RouteOpt.Application/Routing/DijkstraShortestPathService.cs):
      - `ComputeSingleSource` (satır 15) ve `FindShortestPath` (satır 23) metotları ortak `RunDijkstra` (satır 35) çekirdeğini kullanır.
      - Distance ve previous sözlükleri (satır 40-41), `.NET 10` `PriorityQueue<string, (double Distance, string NodeId)>` (satır 50), stale entry kontrolü (satır 59-60), negatif/geçersiz ağırlık koruması (satır 68-72) ve eşit maliyetli deterministik tie-break (satır 84-91) pseudocode ile birebir eşleşir.
-   - [ShortestPathResult.cs](file:///c:/Users/berkg/Projects/Dotnet/BBG.RouteOpt/BBG.RouteOpt.Application/Routing/ShortestPathResult.cs): `SingleSourceShortestPathTree.ReconstructPath` (satır 81-147) `previous` haritasından ters izleme ile sıralı düğümleri ve `PathStep` kenar listesini üretir.
+   - [ShortestPathResult.cs](../BBG.RouteOpt.Application/Routing/ShortestPathResult.cs): `SingleSourceShortestPathTree.ReconstructPath` (satır 81-147) `previous` haritasından ters izleme ile sıralı düğümleri ve `PathStep` kenar listesini üretir.
 2. **Yaklaşım Düğümü Seviyesinde Mesafe Matrisi:**
-   - [DistanceMatrixService.cs](file:///c:/Users/berkg/Projects/Dotnet/BBG.RouteOpt/BBG.RouteOpt.Application/Routing/DistanceMatrixService.cs): `BuildForWarehouse` (satır 17), `BuildForPickingLocations` (satır 23) ve ortak çekirdek `BuildForNodes` (satır 51). Kilit düğümleri `SortedSet<string>` ile tekilleştirir, her kilit düğüm için `ComputeSingleSource` metodunu yalnızca 1 kez çalıştırır ve yol ağaçlarını [DistanceMatrix.cs](file:///c:/Users/berkg/Projects/Dotnet/BBG.RouteOpt/BBG.RouteOpt.Application/Routing/DistanceMatrix.cs) içinde saklayarak `GetPath(u, v)` çağrılarında Dijkstra'yı tekrar etmeden yol üretir.
+   - [DistanceMatrixService.cs](../BBG.RouteOpt.Application/Routing/DistanceMatrixService.cs): `BuildForWarehouse` (satır 17), `BuildForPickingLocations` (satır 23) ve ortak çekirdek `BuildForNodes` (satır 51). Kilit düğümleri `SortedSet<string>` ile tekilleştirir, her kilit düğüm için `ComputeSingleSource` metodunu yalnızca 1 kez çalıştırır ve yol ağaçlarını [DistanceMatrix.cs](../BBG.RouteOpt.Application/Routing/DistanceMatrix.cs) içinde saklayarak `GetPath(u, v)` çağrılarında Dijkstra'yı tekrar etmeden yol üretir.
 3. **Katmanlı DP Rota Değerlendiricisi:**
-   - [DynamicProgrammingRouteEvaluator.cs](file:///c:/Users/berkg/Projects/Dotnet/BBG.RouteOpt/BBG.RouteOpt.Application/Routing/DynamicProgrammingRouteEvaluator.cs): `SolveLayeredDp` (satır 99-236) katmanları kurar, $F_i(b)$ geçişlerini (satır 153-199) ve Depot dönüşünü (satır 202-227) hesaplar, backtracking (satır 230-236) ile optimum yaklaşım düğümlerini çıkarır; `EvaluateRoute` (satır 12-80) her ardışık parça için `currentNode = targetApproach` atamasıyla fiziksel sürekliliği zorunlu kılar ve `AppendLegToWalk` ile tam yürüyüş dizisini birleştirir.
+   - [DynamicProgrammingRouteEvaluator.cs](../BBG.RouteOpt.Application/Routing/DynamicProgrammingRouteEvaluator.cs): `SolveLayeredDp` (satır 99-236) katmanları kurar, $F_i(b)$ geçişlerini (satır 153-199) ve Depot dönüşünü (satır 202-227) hesaplar, backtracking (satır 230-236) ile optimum yaklaşım düğümlerini çıkarır; `EvaluateRoute` (satır 12-80) her ardışık parça için `currentNode = targetApproach` atamasıyla fiziksel sürekliliği zorunlu kılar ve `AppendLegToWalk` ile tam yürüyüş dizisini birleştirir.
 
 ---
 

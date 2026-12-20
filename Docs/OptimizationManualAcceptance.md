@@ -7,12 +7,12 @@
 
 ## 1. Başlatma ve Giriş Bilgileri
 
-- **Solution:** `C:\Users\berkg\Projects\Dotnet\BBG.RouteOpt\BBG.RouteOpt.slnx`
+- **Solution:** `BBG.RouteOpt.slnx` (depo kök dizini)
 - **Startup Project:** `BBG.RouteOpt.WebUI` | **Launch Profile:** `http` (`http://localhost:5080`)
 - **Canlı URL (Manuel inceleme için açık bırakıldı):** `http://localhost:5080` (`SeedSettings__EnableDemoData=false`)
-- **Admin Hesabı (`View` + `Execute`):** `berk.gelenbe` / `RouteOpt_Dev2026!`
-- **Viewer Hesabı (Yalnızca `Optimizations.View`):** `ayse.kaya` / `RouteOpt_Dev2026!`
-- **Picker Hesabı (`View` ve `Execute` yok):** `deniz.hancer` / `RouteOpt_Dev2026!`
+- **Admin Hesabı (`View` + `Execute`):** `berk.gelenbe` / *(parola yayımlanmaz)*
+- **Viewer Hesabı (Yalnızca `Optimizations.View`):** `ayse.kaya` / *(parola yayımlanmaz)*
+- **Picker Hesabı (`View` ve `Execute` yok):** `deniz.hancer` / *(parola yayımlanmaz)*
 
 ---
 

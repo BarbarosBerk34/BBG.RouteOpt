@@ -1,0 +1,42 @@
+@startuml seq_layout_save
+' Yalnızca depo dokümantasyonu – Depo yerleşimi kaydetme ve doğrulama (UML Sequence)
+' Kaynak: WarehouseLayoutsController.Save, WarehouseLayoutService.SaveLayoutAsync
+' İlgili gereksinimler: FR-002, FR-021, FR-022, FR-033, UC-001, UC-010, BR-011
+!include _style.iuml
+skinparam sequenceMessageAlign left
+skinparam ParticipantPadding 2
+skinparam sequence {
+  LifeLineBorderColor black
+  ParticipantBackgroundColor white
+  GroupBackgroundColor white
+}
+hide footbox
+
+actor "Depo\nYöneticisi" as U
+participant ":Yerleşim\neditörü (JS)" as JS
+participant ":Warehouse\nLayouts\nController" as C
+participant ":Warehouse\nLayout\nService" as S
+database ":RouteOpt\nDbContext" as DB
+
+U -> JS : düzenler,\nKaydet
+JS -> C : POST Save
+note over C : WarehouseLayouts\n.Manage izni, CSRF
+C -> S : SaveLayoutAsync
+S -> DB : hücreleri oku
+S -> S : kurallar: sınır,\ntekrar, tek Depot,\nnokta koruma
+alt kural ihlali
+  S --> C : Failure(hatalar)
+else geçerli
+  S -> DB : BeginTransaction
+  S -> DB : hücreleri ekle,\ngüncelle, kaldır;\nSaveChanges
+  alt veritabanı hatası
+    S -> DB : Rollback
+    S --> C : Failure
+  else başarılı
+    S -> DB : Commit
+    S --> C : Success
+  end
+end
+C --> JS : JSON sonuç
+JS --> U : sonuç mesajı
+@enduml

@@ -120,6 +120,6 @@ catch (Exception)
 ## 6. Topolojik Rota Grafı ve Gelecek Görev Bağlantısı
 
 Task 04 kapsamında, bu yerleşimde oluşturulan `Walkway` ve `Depot` hücreleri komşuluk ilişkilerine göre düğümlere (`GraphNode`) ve 4 yönlü fiziksel mesafeli yönsüz kenarlara (`GraphEdge`) dönüştürülmüştür:
-- **Graf Modeli & Analiz Ekranı:** Ayrıntılı bilgi ve görselleştirme için [Depo Graf Modeli (Warehouse Graph Model)](file:///C:/Users/berkg/Projects/Dotnet/BBG.RouteOpt/Docs/WarehouseGraphModel.md) dokümanına bakınız.
+- **Graf Modeli & Analiz Ekranı:** Ayrıntılı bilgi ve görselleştirme için [Depo Graf Modeli (Warehouse Graph Model)](WarehouseGraphModel.md) dokümanına bakınız.
 - **Task 05 (Dijkstra & Mesafe Matrisi):** Depot ve tüm toplama noktaları arasındaki en kısa yol ve mesafe matrisi graf üzerinden hesaplanacaktır.
 - **Task 06 (NN & 2-Opt):** Depot noktasından başlayıp siparişteki tüm ürün lokasyonlarını dolaşarak Depot'a dönen rotalar hesaplanacaktır.

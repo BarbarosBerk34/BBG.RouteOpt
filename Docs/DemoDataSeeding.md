@@ -80,7 +80,7 @@ Bu sayede geliştiriciler veritabanını sıfırlamak zorunda kalmadan uygulamay
    ```json
    "SeedSettings": {
      "EnableDemoData": true,
-     "DefaultPassword": "RouteOpt_Dev2026!"
+     "DefaultPassword": "<yerel-demo-parolası>"
    }
    ```
 4. **Veritabanı Çökme Koruması:**

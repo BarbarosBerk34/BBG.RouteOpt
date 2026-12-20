@@ -1,0 +1,14 @@
+' RouteOpt nihai diyagramları için ortak görünüm ayarları.
+' Beyaz arka plan, siyah-beyaz baskı uyumlu, gölgesiz, A4 dikey sayfaya göre boyutlandırılmış.
+skinparam backgroundColor white
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 14
+skinparam roundCorner 4
+skinparam ArrowColor black
+skinparam ArrowFontSize 14
+skinparam NoteFontSize 14
+skinparam NoteBackgroundColor white
+skinparam NoteBorderColor black
+skinparam TitleFontSize 15

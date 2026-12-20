@@ -9,11 +9,11 @@ Bu doküman, Task 05 (Dijkstra + Mesafe Matrisi + DP) ve Task 06 (Baseline + Nea
 Yeni bir migration veya veritabanı şema değişikliği yapılmadan mevcut `OptimizationRuns` ve `OptimizationResults` tabloları kullanılmıştır:
 
 - **Application Katmanı (`BBG.RouteOpt.Application/Optimizations/`):**
-  - [OptimizationSnapshotModels.cs](file:///c:/Users/berkg/Projects/Dotnet/BBG.RouteOpt/BBG.RouteOpt.Application/Optimizations/OptimizationSnapshotModels.cs): Versiyonlanabilir (`SchemaVersion = "1.0"`) JSON sözleşmeleri (`OptimizationInputSnapshot`, `OptimizationParametersSnapshot`, `OptimizationVisitSequenceSnapshot`, `OptimizationRoutePathSnapshot`).
-  - [OptimizationDtos.cs](file:///c:/Users/berkg/Projects/Dotnet/BBG.RouteOpt/BBG.RouteOpt.Application/Optimizations/OptimizationDtos.cs): Çalıştırma isteği, geçmiş filtresi, liste/detay DTO'ları ve hazır sipariş lookup modeli.
-  - [IOptimizationPersistenceService.cs](file:///c:/Users/berkg/Projects/Dotnet/BBG.RouteOpt/BBG.RouteOpt.Application/Optimizations/IOptimizationPersistenceService.cs): Orkestrasyon ve geçmiş sorgulama sözleşmesi.
+  - [OptimizationSnapshotModels.cs](../BBG.RouteOpt.Application/Optimizations/OptimizationSnapshotModels.cs): Versiyonlanabilir (`SchemaVersion = "1.0"`) JSON sözleşmeleri (`OptimizationInputSnapshot`, `OptimizationParametersSnapshot`, `OptimizationVisitSequenceSnapshot`, `OptimizationRoutePathSnapshot`).
+  - [OptimizationDtos.cs](../BBG.RouteOpt.Application/Optimizations/OptimizationDtos.cs): Çalıştırma isteği, geçmiş filtresi, liste/detay DTO'ları ve hazır sipariş lookup modeli.
+  - [IOptimizationPersistenceService.cs](../BBG.RouteOpt.Application/Optimizations/IOptimizationPersistenceService.cs): Orkestrasyon ve geçmiş sorgulama sözleşmesi.
 - **Persistence Katmanı (`BBG.RouteOpt.Persistence/Services/`):**
-  - [OptimizationPersistenceService.cs](file:///c:/Users/berkg/Projects/Dotnet/BBG.RouteOpt/BBG.RouteOpt.Persistence/Services/OptimizationPersistenceService.cs): `Scoped` olarak [DependencyInjection.cs](file:///c:/Users/berkg/Projects/Dotnet/BBG.RouteOpt/BBG.RouteOpt.Persistence/DependencyInjection.cs#L57) içinde kayıtlıdır. Mevcut `IWarehouseGraphBuilder` ve `IRouteOptimizationService.CompareAll` servislerini doğrudan tüketir; Persistence veya WebUI katmanında algoritma tekrarı bulunmaz.
+  - [OptimizationPersistenceService.cs](../BBG.RouteOpt.Persistence/Services/OptimizationPersistenceService.cs): `Scoped` olarak [DependencyInjection.cs](../BBG.RouteOpt.Persistence/DependencyInjection.cs#L57) içinde kayıtlıdır. Mevcut `IWarehouseGraphBuilder` ve `IRouteOptimizationService.CompareAll` servislerini doğrudan tüketir; Persistence veya WebUI katmanında algoritma tekrarı bulunmaz.
 
 ---
 
@@ -52,7 +52,7 @@ Tüm JSON sözleşmeleri `SchemaVersion = "1.0"` ile versiyonlanmıştır ve **d
 
 ## 5. Controller, Yetkilendirme ve Kullanıcı Akışı
 
-- [OptimizationsController.cs](file:///c:/Users/berkg/Projects/Dotnet/BBG.RouteOpt/BBG.RouteOpt.WebUI/Controllers/OptimizationsController.cs):
+- [OptimizationsController.cs](../BBG.RouteOpt.WebUI/Controllers/OptimizationsController.cs):
   - `GET /Optimizations/Index` (`Permissions.Optimizations.View`) — Depo, sipariş no, tarih aralığı ve durum filtreli geçmiş listesi.
   - `GET /Optimizations/Create` & `GET /Optimizations/ReadyOrdersByWarehouse` (`Permissions.Optimizations.Execute`) — Depo/sipariş seçimi (stale AJAX korumalı), sipariş özet kartı ve algoritma parametre önizlemesi.
   - `POST /Optimizations/Execute` (`[ValidateAntiForgeryToken]`, `Permissions.Optimizations.Execute`) — Post/Redirect/Get ile detay ekranına (View izni varsa) yönlendirme.
@@ -63,7 +63,7 @@ Tüm JSON sözleşmeleri `SchemaVersion = "1.0"` ile versiyonlanmıştır ve **d
 
 ## 6. Rota Görselleştirme Yaklaşımı (HTML Grid + SVG Overlay)
 
-[Details.cshtml](file:///c:/Users/berkg/Projects/Dotnet/BBG.RouteOpt/BBG.RouteOpt.WebUI/Views/Optimizations/Details.cshtml) ekranı Task 04'ün 2D grid + SVG overlay yaklaşımını genişletir:
+[Details.cshtml](../BBG.RouteOpt.WebUI/Views/Optimizations/Details.cshtml) ekranı Task 04'ün 2D grid + SVG overlay yaklaşımını genişletir:
 - **Fiziksel Doğruluk:** Yalnızca `WalkedSteps` üzerindeki geçerli koridor kenarları çizilir; raf merkezleri arası doğrudan çizgi çizilmez. Seçilen yaklaşım düğümünden rafa kesikli turuncu bağlantı ve numaralı durak rozeti yerleştirilir.
 - **Çoklu Koridor Geçişleri (K3-A):** Aynı yönsüz koridor kenarından geçen adımlar gruplanır; her geçişe paralel normal kaydırma (`±3 px` / ölçekli), farklı geçiş rengi ve `<marker>` yön oku uygulanır. Hover anında adım numarası ve toplam geçiş listesi gösterilir.
 - **İstemci Tarafı Algoritma Geçişi:** `Baseline`, `NN` ve `NN + 2-opt` sekmeleri arasında geçiş yapıldığında SVG haritası ve toplama sırası tablosu veritabanına gitmeden anında güncellenir.

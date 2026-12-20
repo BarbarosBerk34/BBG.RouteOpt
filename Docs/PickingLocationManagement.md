@@ -141,4 +141,4 @@ Task 04 kapsamında geliştirilen depo graf modelinde, toplama noktaları sabit 
 - **Çoklu Koridor Bağlantısı:** Bir raf hücresinin 4 yönündeki tüm yürünebilir komşu koridor düğümleri (`PickingLocationConnections[loc.Id]`) tespit edilir.
 - **Dinamik Yaklaşım:** Toplayıcı rafın hangi koridorundan geliyorsa o koridor düğümünden ürünü toplayabilir.
 - **Topoloji Güvencesi:** Aktif bir toplama noktasının hiçbir koridor komşusuna Depot'tan ulaşılamıyorsa sistem bloklayıcı hata üretir ve graf rota motoruna sunulmaz.
-- Ayrıntılı bilgi için: [Depo Graf Modeli (Warehouse Graph Model)](file:///C:/Users/berkg/Projects/Dotnet/BBG.RouteOpt/Docs/WarehouseGraphModel.md).
+- Ayrıntılı bilgi için: [Depo Graf Modeli (Warehouse Graph Model)](WarehouseGraphModel.md).

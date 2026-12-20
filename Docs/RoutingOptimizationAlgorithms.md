@@ -3,7 +3,7 @@
 Bu doküman, RouteOpt yüksek lisans dönem uygulama projesinde **Task 06** kapsamında geliştirilen **Baseline (`InitialOrder`)**, **Nearest Neighbor (`NearestNeighbor`)** ve **Nearest Neighbor + 2-opt (`NearestNeighbor2Opt`)** rota optimizasyon algoritmalarının teorik/matematiksel temelini, çoklu raf yaklaşım düğümü modeline uyarlanmasını, gerçek C# (.NET 10) implementasyonunu, Gayrettepe Deposu (`WH-34-0002`) deneysel sonuçlarını ve danışman savunma hazırlığını sunmaktadır.
 
 > [!NOTE]
-> Tüm algoritmalar, Task 05 kapsamında doğrulanmış olan [WarehouseGraph](file:///c:/Users/berkg/Projects/Dotnet/BBG.RouteOpt/BBG.RouteOpt.Application/Graph/WarehouseGraph.cs), [DistanceMatrix](file:///c:/Users/berkg/Projects/Dotnet/BBG.RouteOpt/BBG.RouteOpt.Application/Routing/DistanceMatrix.cs) ve [DynamicProgrammingRouteEvaluator](file:///c:/Users/berkg/Projects/Dotnet/BBG.RouteOpt/BBG.RouteOpt.Application/Routing/DynamicProgrammingRouteEvaluator.cs) altyapısı üzerinde aynı graf ve aynı mesafe matrisini paylaşarak çalışır.
+> Tüm algoritmalar, Task 05 kapsamında doğrulanmış olan [WarehouseGraph](../BBG.RouteOpt.Application/Graph/WarehouseGraph.cs), [DistanceMatrix](../BBG.RouteOpt.Application/Routing/DistanceMatrix.cs) ve [DynamicProgrammingRouteEvaluator](../BBG.RouteOpt.Application/Routing/DynamicProgrammingRouteEvaluator.cs) altyapısı üzerinde aynı graf ve aynı mesafe matrisini paylaşarak çalışır.
 
 ---
 
@@ -163,15 +163,15 @@ flowchart TD
 
 Tüm Task 06 kodu EF Core bağımsız, tamamen durumsuz (`Singleton`) olarak `BBG.RouteOpt.Application/Routing/` altında konumlandırılmıştır:
 
-- [RouteOptimizationModels.cs](file:///c:/Users/berkg/Projects/Dotnet/BBG.RouteOpt/BBG.RouteOpt.Application/Routing/RouteOptimizationModels.cs): `OrderStopInput`, `RouteOptimizationRequest`, `TwoOptOptions` (parametre doğrulamalı), `TwoOptTerminationReason`, `RouteOptimizationResult` ve `OrderOptimizationComparisonResult`.
-- [IRouteOptimizationService.cs](file:///c:/Users/berkg/Projects/Dotnet/BBG.RouteOpt/BBG.RouteOpt.Application/Routing/IRouteOptimizationService.cs): `EvaluateBaseline`, `RunNearestNeighbor`, `RunTwoOpt`, `CompareAll` sözleşmeleri.
-- [RouteOptimizationService.cs](file:///c:/Users/berkg/Projects/Dotnet/BBG.RouteOpt/BBG.RouteOpt.Application/Routing/RouteOptimizationService.cs):
+- [RouteOptimizationModels.cs](../BBG.RouteOpt.Application/Routing/RouteOptimizationModels.cs): `OrderStopInput`, `RouteOptimizationRequest`, `TwoOptOptions` (parametre doğrulamalı), `TwoOptTerminationReason`, `RouteOptimizationResult` ve `OrderOptimizationComparisonResult`.
+- [IRouteOptimizationService.cs](../BBG.RouteOpt.Application/Routing/IRouteOptimizationService.cs): `EvaluateBaseline`, `RunNearestNeighbor`, `RunTwoOpt`, `CompareAll` sözleşmeleri.
+- [RouteOptimizationService.cs](../BBG.RouteOpt.Application/Routing/RouteOptimizationService.cs):
   - `ExtractCanonicalUniqueStops` (satır 352-373): `InitialSequence` + `PickingLocationId` + giriş sırasıyla deterministik tekilleştirme.
   - `EvaluateBaseline` (satır 27-82): Mevcut sırayı değiştirmeden `EvaluateRoute` çağırır.
   - `RunNearestNeighbor` (satır 84-187): Alternatif B greedy seçimi, 3 seviyeli deterministik tie-break (`IsBetterNearestNeighborCandidate`, satır 387-412) ve nihai `EvaluateRoute`.
   - `RunTwoOpt` (satır 189-330): `TwoOptOptions.Validate()`, Best Improvement taraması (`qualificationThreshold = currentCost - options.ImprovementEpsilon`, gerçek minimum seçimi `CandidateTieEpsilon = 1e-12`), `AcceptedImprovementCount` / `CompletedScanCount` / `EvaluatedCandidateCount` ayrımı ve tek seferlik nihai `EvaluateRoute`.
   - `CompareAll` (satır 332-406): `DistanceMatrix`'i çalışma başına **yalnızca 1 kez** oluşturur (`O24`), üç algoritmayı aynı matris üzerinde koşar ve geçerli sonuçlar arasından en iyisini deterministik seçer.
-- [DependencyInjection.cs](file:///c:/Users/berkg/Projects/Dotnet/BBG.RouteOpt/BBG.RouteOpt.Application/DependencyInjection.cs#L19): `services.AddSingleton<IRouteOptimizationService, RouteOptimizationService>();`.
+- [DependencyInjection.cs](../BBG.RouteOpt.Application/DependencyInjection.cs#L19): `services.AddSingleton<IRouteOptimizationService, RouteOptimizationService>();`.
 
 ---
 

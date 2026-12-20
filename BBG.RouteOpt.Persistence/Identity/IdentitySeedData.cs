@@ -22,13 +22,10 @@ public static class IdentitySeedData
     public static readonly Guid PickerUserId = Guid.Parse("dddddddd-dddd-dddd-dddd-dddddddddddd");
 
     // ASP.NET Core Identity PasswordHasher<AppUser> ile önceden hesaplanmış sabit parola hash'leri
-    // admin: admin_123*-*
+    // (yalnızca yerel geliştirme/demo amaçlıdır; üretim ortamında kullanılmamalıdır)
     public const string AdminPasswordHash = "AQAAAAIAAYagAAAAENig/FW4y6NnDSOuhEY7a+PWWaRJmQqr5Ny1Bu/JDHxFY8KezTrCawyKsa5Nj1P/JA==";
-    // warehousemanager: warehousemanager_123*-*
     public const string WarehouseManagerPasswordHash = "AQAAAAIAAYagAAAAEFItkRWL5FclpDWvtD7ozAYbcVaFdJZ8ZwQAZF7OXvQx4zsBQABIXP8WuRJvwHaU0w==";
-    // researcher: researcher_123*-*
     public const string ResearcherPasswordHash = "AQAAAAIAAYagAAAAEMeMlMO48hzQ5SyBx1c9ObbPCv0w+UDVMEy079qpq5TsspA9L+49EATvp0NefT0a5A==";
-    // picker: picker_123*-*
     public const string PickerPasswordHash = "AQAAAAIAAYagAAAAEG2iHyaNpryhOtspkCUkS9brtvpZAiDMdEpRXPkAqwTsRzv4wCVxmR1woSmdDeUAkg==";
 
     public static void SeedIdentityData(ModelBuilder builder)

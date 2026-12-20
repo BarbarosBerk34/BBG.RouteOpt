@@ -1,0 +1,63 @@
+@startuml seq_optimization_execute
+' Şekil 3.5 – Optimizasyon çalıştırma ve kayıt akışı (UML Sequence)
+' Kaynak: OptimizationsController.Execute, OptimizationPersistenceService.ExecuteAndSaveAsync,
+'         RouteOptimizationService.CompareAll. Akademik sadeleştirme: doğrulama ayrıntıları özetlenmiştir.
+' Veritabanı transaction'ı UML critical fragment'ı ile değil, Begin/Commit/Rollback mesajlarıyla
+' gösterilir. Execute eylemi [HasPermission(Optimizations.Execute)] ve [ValidateAntiForgeryToken] ile korunur.
+' ParametersJson IdempotencyKey değerini içerir; sp_getapplock önce anahtar, sonra sipariş kilidini alır.
+' Kullanıcı isteği diyagram sınırından gelen (found) mesajla gösterilir.
+' Aynı süreçteki bellek içi idempotency önbelleği (erken dönüş) okunabilirlik için gösterilmemiştir;
+' kalıcı idempotency kontrolü transaction içindeki [anahtarla kayıt var] dalıdır.
+' break fragment'ı, koşulu sağlandığında etkileşimin geri kalanının atlandığını belirtir.
+!include _style.iuml
+skinparam sequenceMessageAlign left
+skinparam ParticipantPadding 0
+skinparam BoxPadding 0
+skinparam sequence {
+  LifeLineBorderColor black
+  ParticipantBackgroundColor white
+  GroupBackgroundColor white
+}
+hide footbox
+
+participant ":Optimizations\nController" as C
+participant ":Optimization\nPersistence\nService" as P
+participant ":Route\nOptimization\nService" as R
+participant ":Warehouse\nGraph\nBuilder" as G
+database ":RouteOpt\nDbContext" as DB
+
+[-> C : Execute\n[izin, CSRF]
+C -> P : ExecuteAndSaveAsync
+P -> DB : sipariş ve depo oku
+P -> G : Build (BFS dahil)
+break ön koşul/graf geçersiz
+  P --> C : Failure
+end
+P -> R : CompareAll
+activate R
+R -> R : matris (1 kez)\nBaseline, NN
+opt NN geçerli
+  R -> R : 2-opt (NN)
+end
+R --> P : üç sonuç
+deactivate R
+break biri uygulanamaz
+  P --> C : Failure
+end
+P -> P : snapshot oluştur
+P -> DB : Begin(RepeatableRead), sp_getapplock
+alt kilit alınamadı
+  P -> DB : Rollback
+  P --> C : Failure
+else anahtarla kayıt var
+  P -> DB : Rollback
+  P --> C : mevcut runId
+else RowVersion/imza farklı
+  P -> DB : Rollback
+  P --> C : Failure
+else değişiklik yok
+  P -> DB : Run + 3 sonuç, Commit
+  P --> C : Success(runId)
+end
+[<-- C : Details veya hata
+@enduml

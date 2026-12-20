@@ -146,7 +146,7 @@ A network-related or instance-specific error occurred while establishing a conne
 
 ### Kontrol Listesi:
 1. SQL Server servisinin (`MSSQLSERVER` veya `SQL Server Express`) çalıştığından emin olun.
-2. `BBG.RouteOpt.WebUI/appsettings.json` içerisindeki sunucu adını (`NETGONB-ADMBBG`, `localhost` veya `(localdb)\mssqllocaldb`) yerel SQL Server örneğinizle eşleştirin.
+2. `BBG.RouteOpt.WebUI/appsettings.json` içerisindeki varsayılan sunucu değerini (`(localdb)\MSSQLLocalDB`) gerekiyorsa kendi yerel SQL Server örneğinizle eşleştirin.
 3. SQL Server Authentication (Karma Mod) ve `sa` kullanıcısının şifresinin aktif olduğunu doğrulayın.
 
 ---

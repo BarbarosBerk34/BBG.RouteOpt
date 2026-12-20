@@ -1,0 +1,80 @@
+@startuml class_domain_entities
+' Yalnızca depo dokümantasyonu – Domain entity sınıf diyagramı (UML Class)
+' Kaynak: BBG.RouteOpt.Domain/Entities. Öznitelikler sadeleştirilmiştir; gezinme özellikleri ilişki olarak gösterilmiştir.
+' Deney Yönetimi entity'leri veritabanında tablo olarak bulunur; servis, controller ve ekranları gerçekleştirilmemiştir.
+!pragma layout elk
+!include _style.iuml
+skinparam classAttributeIconSize 0
+hide circle
+hide empty methods
+skinparam class {
+  BackgroundColor white
+  BorderColor black
+}
+
+abstract class BaseEntity {
+  +Id: Guid
+  +CreatedAt: DateTime
+  +UpdatedAt: DateTime?
+}
+class WarehouseTemplate {
+  +Code: string
+}
+class Warehouse {
+  +Code: string
+  +RowCount: int
+  +ColumnCount: int
+}
+class WarehouseCell {
+  +Row: int
+  +Column: int
+  +CellType: WarehouseCellType
+}
+class PickingLocation {
+  +LocationCode: string
+  +IsActive: bool
+}
+class Product {
+  +Sku: string
+}
+class Order {
+  +OrderNumber: string
+  +Status: OrderStatus
+  +RowVersion: byte[]
+}
+class OrderLine {
+  +Quantity: int
+  +InitialSequence: int
+}
+class OptimizationRun {
+  +RunNumber: int
+  +InputSnapshotJson: string
+}
+class OptimizationResult {
+  +AlgorithmType
+  +TotalDistance: double
+}
+class ExperimentScenario <<servis yok>>
+class ExperimentRun <<servis yok>>
+class ExperimentResult <<servis yok>>
+
+note "Tüm entity'ler BaseEntity'den türetilir\n(okunabilirlik için yalnızca Warehouse\nkalıtımı çizilmiştir)." as N1
+BaseEntity <|-- Warehouse
+N1 .. BaseEntity
+
+WarehouseTemplate "0..1" -- "*" Warehouse
+Warehouse "1" *-- "*" WarehouseCell
+Warehouse "1" -- "*" PickingLocation
+WarehouseCell "1" -- "*" PickingLocation
+PickingLocation "1" -- "*" Product
+Warehouse "1" -- "*" Order
+Order "1" *-- "*" OrderLine
+OrderLine "*" -- "1" Product
+OrderLine "*" -- "1" PickingLocation
+Order "0..1" -- "*" OptimizationRun
+Warehouse "1" -- "*" OptimizationRun
+OptimizationRun "1" *-- "*" OptimizationResult
+Warehouse "0..1" -- "*" ExperimentScenario
+ExperimentScenario "1" *-- "*" ExperimentRun
+ExperimentRun "1" *-- "*" ExperimentResult
+@enduml
